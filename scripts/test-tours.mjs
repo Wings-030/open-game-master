@@ -74,6 +74,21 @@ test("the complete GM tour has German copy without replacing English or French",
   assert.doesNotMatch(readFileSync(new URL("../src/lib/tours/table.ts", import.meta.url), "utf8"), /titleDe|bodyDe/, "no language but French has fields in the tour");
 });
 
+test("Chinese covers both halves of every table and workshop step", () => {
+  installCatalog("zh", JSON.parse(readFileSync(new URL("../src/lib/i18n/zh.json", import.meta.url), "utf8")));
+  const zh = (english, vars) => translate("zh", english, vars);
+  const workshop = [...SHELF_TOUR, ...HUB_TOUR, ...Object.values(SYSTEM_TOURS).flat()];
+  for (const step of [...FIRST_TURN_TOUR, ...PLAYER_TOUR, ...DM_TOUR, ...workshop]) {
+    const copy = tourCopy(step, "zh", zh);
+    assert.match(copy.title, /\p{Script=Han}/u, step.title);
+    assert.match(copy.body, /\p{Script=Han}/u, step.body);
+  }
+  const action = tourCopy(FIRST_TURN_TOUR[1], "zh", zh);
+  for (const label of [zh("Do", { context: "table.composer.mode.do" }), zh("Say"), zh("Send"), "@"]) {
+    assert.ok(action.body.includes(label), label);
+  }
+});
+
 test("the GM speaker menu translates its own labels but keeps character names", () => {
   const component = readFileSync(new URL("../src/app/campaigns/[campaignId]/SpeakerPicker.tsx", import.meta.url), "utf8");
   for (const label of ["Speaking as", "The narrator", "The cast", "On the board"]) {
