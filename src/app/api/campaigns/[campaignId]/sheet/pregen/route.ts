@@ -10,6 +10,7 @@ import { seatAddedSheet } from "@/lib/character-seat";
 import { publishPersisted } from "@/lib/events";
 import { queueLibraryPortrait } from "@/lib/portrait";
 import { pregenById } from "@/lib/starter/pregens";
+import { starterStorageLocale } from "@/lib/starter/locale";
 import { seatPicksSchema } from "@/lib/characters/seat-picks";
 import { bookLocaleOf } from "@/lib/rulebook/book";
 import { translate } from "@/lib/messages-logic";
@@ -52,7 +53,7 @@ export async function POST(
     return Response.json({ error: t("Those picks could not be read.") }, { status: 400 });
   }
   const pregen = parsed.success
-    ? pregenById(parsed.data.id, bookLocaleOf(request))
+    ? pregenById(parsed.data.id, starterStorageLocale(bookLocaleOf(request)))
     : null;
   if (!pregen) {
     return Response.json({ error: t("No such hero.") }, { status: 404 });

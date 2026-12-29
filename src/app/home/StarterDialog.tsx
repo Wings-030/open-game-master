@@ -1,15 +1,11 @@
 "use client";
 
 import { Loader2, Play, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useStarterPreview } from "@/lib/starter/use-starter-preview";
 import { ui } from "@/lib/ui";
 import { odmLocaleHeaders, useT } from "@/lib/locale";
 import { Dialog } from "@/components/ui/Dialog";
-
-type Starter = {
-  oneShot: { id: string; title: string; tagline: string; description: string };
-  pregens: Array<{ id: string; name: string; tagline: string; blurb: string }>;
-};
 
 // The quick start: one evening's adventure with ready-made heroes, for a
 // table that wants to play in ten minutes (src/lib/starter/one-shot.ts).
@@ -24,23 +20,9 @@ export function StarterDialog({
   onCreated: (campaignId: string) => void;
 }) {
   const t = useT();
-  const [starter, setStarter] = useState<Starter | null>(null);
+  const starter = useStarterPreview(open);
   const [busy, setBusy] = useState<"" | "solo" | "friends">("");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (!open || starter) {
-      return;
-    }
-    fetch("/api/starter", { headers: odmLocaleHeaders() })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: Starter | null) => {
-        if (data) {
-          setStarter(data);
-        }
-      })
-      .catch(() => undefined);
-  }, [open, starter]);
 
   async function start(solo: boolean) {
     setBusy(solo ? "solo" : "friends");
@@ -58,6 +40,8 @@ export function StarterDialog({
       }
       onOpenChange(false);
       onCreated(data.campaign.id);
+    } catch {
+      setError(t("Could not start the adventure."));
     } finally {
       setBusy("");
     }
@@ -69,7 +53,7 @@ export function StarterDialog({
         <div>
           <p className="font-display text-lg tracking-wide text-amber-50">{starter?.oneShot.title ?? t("A one-evening adventure")}</p>
           <p className="mt-1 text-sm leading-6 text-stone-400">
-            {starter?.oneShot.description ?? t("Loading the adventure...")}
+            {starter === null ? t("Could not load the adventure.") : starter?.oneShot.description ?? t("Loading the adventure...")}
           </p>
         </div>
         <div>

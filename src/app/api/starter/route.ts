@@ -10,9 +10,8 @@ import { bookLocaleOf, requestT } from "@/lib/request-locale";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// The starter one-shot (src/lib/starter/one-shot.ts): what it is, and the
-// heroes that come with it — in the request's language, so the card a
-// French reader sees is the table they will get.
+// The public preview follows the reader, even for an interface language
+// that cannot yet be the story's language.
 export async function GET(request: Request) {
   const user = await currentUser();
   if (!user) {
@@ -56,7 +55,7 @@ export async function POST(request: Request) {
     return Response.json({ error: requestT(request)(NO_STORYTELLER_MESSAGE), reason: "no_storyteller" }, { status: 409 });
   }
   // Narration starts on only where the server can read aloud (issue 275).
-  // The premise and the DM's spine are written in the creator's language.
+  // createStarterCampaign chooses the stored premise and outline together.
   const campaign = createStarterCampaign(user.id, {
     solo: parsed.data.solo,
     narration: await narrationAvailable(),

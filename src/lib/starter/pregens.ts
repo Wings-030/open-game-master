@@ -195,11 +195,8 @@ export function pregenById(id: string, locale: Locale = "en"): Pregen | null {
   return pregen && text ? { ...pregen, tagline: text.tagline, blurb: text.blurb, sheet: { ...pregen.sheet, backstory: text.backstory } } : pregen;
 }
 
-// The heroes' own words in French: the picker's line, the card's pitch and
-// the backstory the character keeps, chosen when the hero takes a seat, so
-// a French table's library reads French and an English table's stays as it
-// was. Equipment, spells and traits are not here: those translate at render
-// (src/lib/content/names.ts).
+// A translated hero only changes the card and the backstory. Equipment,
+// spells and traits translate at render time (src/lib/content/names.ts).
 const PREGEN_TEXT_FR: Record<string, { tagline: string; blurb: string; backstory: string }> = {
   brakk: {
     tagline: "Brakk, barbare humain",
@@ -225,6 +222,28 @@ const PREGEN_TEXT_FR: Record<string, { tagline: string; blurb: string; backstory
 
 const PREGEN_TEXT: Partial<Record<Locale, typeof PREGEN_TEXT_FR>> = {
   fr: PREGEN_TEXT_FR,
+  zh: {
+    brakk: {
+      tagline: "Brakk，人类野蛮人",
+      blurb: "先抡斧头，再问缘由。挥起巨斧，扛下重击，挡在队友身前护住他们。",
+      backstory: "Brakk 在高山隘口长大。牧群死光后，他下到低地，从此再没找到回去的理由。",
+    },
+    kara: {
+      tagline: "Kara，人类战士",
+      blurb: "长剑、盾牌、链甲，队里最稳的一道防线。很难打中她，更难让她退半步。遇到一扇紧闭的门，她总有办法。",
+      backstory: "Kara 在河畔一位男爵的卫队里干了十年，直到男爵发不出军饷才退役。如今她还会习惯性地敬礼。",
+    },
+    vex: {
+      tagline: "Vex，人类游荡者",
+      blurb: "擅长开锁，身藏暗影，手持刺剑。走在队伍前头侦察，抢先发现陷阱，出手直取要害。",
+      backstory: "债主找上门的前一刻，Vex 离开了城里的公会。Vex 手里有两份名单，一份记着谁是债主，短得多的那份记着自己欠了谁的钱。",
+    },
+    sera: {
+      tagline: "Sera，人类牧师（生命领域）",
+      blurb: "一手持钉头锤，一手举盾，还有一身医术。用疗伤术和祝福术支援队友，必要时也能独自守住前线。",
+      backstory: "Sera 是在小教堂里长大的孤儿。她早早就懂得，沉着的嗓音加上一双更稳的手，比讲一篇道更管用。",
+    },
+  },
   tr: {
     brakk: {
       tagline: "Brakk, insan barbar",

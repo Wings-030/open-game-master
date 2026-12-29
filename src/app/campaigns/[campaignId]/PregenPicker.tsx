@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { odmLocaleHeaders } from "@/lib/locale";
+import { useState } from "react";
+import { useStarterPreview } from "@/lib/starter/use-starter-preview";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { JoinConfirmDialog, type JoinHero } from "@/app/campaigns/[campaignId]/JoinConfirmDialog";
-
-type Hero = { id: string; name: string; tagline: string; blurb: string };
 
 // Ready-made heroes for a seat with no character yet
 // (src/lib/starter/pregens.ts). A click opens the confirm sheet
@@ -16,24 +14,17 @@ type Hero = { id: string; name: string; tagline: string; blurb: string };
 // who joined with a room code and ten minutes to spare is who it is for.
 export function PregenPicker({
   campaignId,
-  heading = "Or take a ready-made hero",
+  heading,
   onSeated,
 }: {
   campaignId: string;
   // The line above the heroes; null where the card around it already says.
-  heading?: string | null;
+  heading: string | null;
   // Called once the hero has its seat (the join page goes back to the table).
   onSeated?: () => void;
 }) {
-  const [heroes, setHeroes] = useState<Hero[] | null>(null);
+  const heroes = useStarterPreview()?.pregens;
   const [picked, setPicked] = useState<JoinHero | null>(null);
-
-  useEffect(() => {
-    fetch("/api/starter", { headers: odmLocaleHeaders() })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { pregens?: Hero[] } | null) => setHeroes(data?.pregens ?? []))
-      .catch(() => setHeroes([]));
-  }, []);
 
   if (!heroes?.length) {
     return null;

@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n/translate.ts";
+import { starterStorageLocale } from "./locale.ts";
 import { createCampaign, getCampaignForUser, setDmOutline, type Campaign } from "@/lib/db/campaigns";
 import { getClock, setClockInstant } from "@/lib/db/clock";
 import { MINUTES_PER_DAY, MINUTES_PER_HOUR } from "@/lib/dm/calendar";
@@ -67,9 +68,26 @@ const STARTER_ONE_SHOT_TR = {
   ].join("\n\n"),
 };
 
-// The seed the creator reads: the request’s language, English by default,
-// so an English table’s stored premise and spine stay English.
+const STARTER_ONE_SHOT_ZH = {
+  title: "髓骨渡口的沉默之钟",
+  tagline: "为新手准备的短篇冒险，选好预设英雄，一晚就能玩完。",
+  description:
+    "髓骨渡口是个临河的小村，村里只有四十口人。两百年来，山坡上的小教堂每到整点就会响起钟声。三天前的夜里，钟声停了。从那以后，谁也没见过守堂人，渡船一到天黑就停航。村议会悬赏查明缘由，酬金每人二十枚金币。你们在黄昏时分抵达村口，河面上正升起薄雾。",
+  theme: "浓雾笼罩的河村、山坡上的小教堂和教堂下的地窖墓室",
+  outline: [
+    "这是一晚玩完的三幕短篇冒险。场景要短，每隔几段就让队伍做一次决定，第三幕收尾。全程保持 1 级，不升级。",
+    "真相是守堂人阿尔多·梅林偷走了教堂的钟，想卖掉它来还欠走私贩的债。他的姻亲、摆渡人塔姆帮他把钟放进教堂下积水的墓室，准备运到下游去卖。第二天夜里，阿尔多独自回来搬钟，惊动了长眠于此的亡者，丢了性命。如今他已变成食尸鬼，在墓室里游荡。塔姆既恐惧又内疚，一直在撒谎。",
+    "第一幕，黄昏的村庄。精明而疲惫的赫斯克大娘代表村议会开出报酬。守堂人的小屋空无一人，账本上有划掉的欠款和走私贩的鱼钩记号。渡口的塔姆不敢和任何人对视。对塔姆的游说或洞悉检定成功就能得知债务，失败则让队伍只带着账本去教堂。鼓励追查，别让线索中断。",
+    "第二幕，教堂与墓室。钟楼的绳索被齐齐割断，拖痕一直延伸到墓室的台阶，下层的黑水深及膝盖。依次安排藏骨室里的一群巨鼠、台阶上的绳套陷阱（察觉检定 DC 12 可发现，触发时造成 1d6 点伤害），最后是藏钟室里守在钟旁的食尸鬼阿尔多。四名 1 级英雄足以应付食尸鬼。若只有两三人，要给他们机会把它引进水里或闩上门。守堂人的钥匙还用绳子挂在阿尔多身上。提前暗示食尸鬼能让人麻痹。",
+    "第三幕，如何交代。英雄们找到了钟，由他们决定回村怎么说。若揭发塔姆，村议会就会放逐他，渡口也得另找人手。若替他隐瞒，钟声会再次响起，而这笔债会一路追到下游，给下一晚的冒险留个引子。无论如何，黎明时钟声响起。以钟声掠过水面收尾，问每位玩家打算让自己的英雄怎么花那二十枚金币。",
+    "基调是带些寒意的河畔哥特故事，多用雾气和灯影，避免血腥描写。人物有村议会的赫斯克大娘、摆渡人塔姆·里尔、守堂人阿尔多·梅林和开旅店的佩尔寡妇。佩尔寡妇知道全村的闲事，谁帮她修炉子，她就说给谁听。",
+  ].join("\n\n"),
+};
+
+// Keep the whole translation together, but only expose the public fields
+// to the picker. The reader can preview more languages than a table plays.
 export function starterSeedFor(locale: Locale) {
+  if (locale === "zh") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_ZH };
   if (locale === "fr") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_FR };
   if (locale === "tr") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_TR };
   return STARTER_ONE_SHOT;
@@ -78,7 +96,7 @@ export function starterSeedFor(locale: Locale) {
 // narration: whether the server can read aloud (narrationAvailable in
 // src/lib/capabilities.ts); unsaid, the table's switch starts on.
 export function createStarterCampaign(userId: string, options: { solo: boolean; narration?: boolean; locale?: Locale }): Campaign {
-  const seed = starterSeedFor(options.locale ?? "en");
+  const seed = starterSeedFor(starterStorageLocale(options.locale ?? "en"));
   const campaign = createCampaign(userId, {
     title: seed.title,
     description: seed.description,
