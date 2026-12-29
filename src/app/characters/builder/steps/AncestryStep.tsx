@@ -31,7 +31,7 @@ import { StepPanel, inputClass } from "./shared";
 
 function languageHelp(t: (key: string, vars?: Record<string, string | number>) => string, race: RaceOption, background: BackgroundOption | undefined, locale: Locale = "en"): string {
   const langs = race.languages.map((language) => trainingLanguageLabel(language, locale)).join(locale === "zh" ? "、" : locale === "fr" ? " et " : " and ");
-  const parts = [t("{race} speaks {langs}", { race: contentName("species", race.name, locale), langs })];
+  const parts = [t("{race} speaks {langs}", { race: contentName("species", { name: race.name, slug: race.id }, locale), langs })];
   const choice = race.languageChoice;
   const open = race.bonusLanguages - (choice?.count ?? 0);
   if (choice) {
@@ -119,12 +119,12 @@ export function AncestryStep({
         title={t("Where are they from?")}
         ornate
         anchor="race"
-        help={race ? t("{race} is chosen. Every lineage grants its own ability bumps, senses and tongues: tap a card to choose it, or its ? to read what it hands you first.", { race: contentName("species", race.name, locale) }) : t("Tap a card to choose a lineage, or its ? to read what it hands you first.")}
+        help={race ? t("{race} is chosen. Every lineage grants its own ability bumps, senses and tongues: tap a card to choose it, or its ? to read what it hands you first.", { race: contentName("species", { name: race.name, slug: race.id }, locale) }) : t("Tap a card to choose a lineage, or its ? to read what it hands you first.")}
       >
         {state.revisedSpecies ? (
           <p role="note" className="mb-3 rounded border border-amber-700/40 bg-amber-950/30 p-2 text-xs text-amber-100">
             {race ? (
-              t("This character was made with the 2024 rules’ {race}. This server plays the 2014 rules, so they now have the 2014 {race}’s traits, and their ability scores stay as they were. Save to keep it, or choose another lineage.", { race: contentName("species", race.name, locale) })
+              t("This character was made with the 2024 rules’ {race}. This server plays the 2014 rules, so they now have the 2014 {race}’s traits, and their ability scores stay as they were. Save to keep it, or choose another lineage.", { race: contentName("species", { name: race.name, slug: race.id }, locale) })
             ) : (
               // A content pack that offers no such lineage: its id, written
               // as a name, and the pick it now owes.
@@ -135,13 +135,13 @@ export function AncestryStep({
         {race?.note ? (
           <span className="mb-3 flex items-start gap-1 text-xs text-stone-500">
             <span className="line-clamp-2 grow">
-              <span className="text-amber-200">{contentName("species", race.name, locale)}</span>
+              <span className="text-amber-200">{contentName("species", { name: race.name, slug: race.id }, locale)}</span>
               {race.source ? <span className="font-mono text-[0.875rem] text-stone-500"> · {race.source}</span> : null}
               <span className="text-amber-200">: </span>
               {race.note.split(" · ").map((trait) => speciesTraitName(race.id, trait, locale)).join(" · ")}
             </span>
             <InfoButton
-              label={contentName("species", race.name, locale)}
+              label={contentName("species", { name: race.name, slug: race.id }, locale)}
               text={describeRace(race.id, locale) ?? race.note}
               reference={{ kind: "races", slug: race.slug ?? race.id }}
             />

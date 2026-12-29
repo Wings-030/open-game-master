@@ -138,7 +138,7 @@ export function AbilitiesStep({
         asiCount={asiToPick}
         who={
           race && klass
-            ? `${contentName("species", race.name, locale)} ${contentName("classes", klass.name, locale)}`.toLowerCase()
+            ? `${contentName("species", { name: race.name, slug: race.id }, locale)} ${contentName("classes", klass.name, locale)}`.toLowerCase()
             : ""
         }
         hp={hpExplainerInput(derived, klass, locale)}

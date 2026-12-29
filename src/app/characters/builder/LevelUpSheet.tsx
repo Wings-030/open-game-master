@@ -533,7 +533,7 @@ function LevelUpSheetForm({
         {showSpells && klass ? <CasterSpells state={state} derived={derived} klass={klass} pack={null} opensOn={levelled?.classId} /> : null}
 
         {showRacialCantrips && race ? (
-          <StepPanel title={t("{race} choices", { race: contentName("species", race.name, locale) })}>
+          <StepPanel title={t("{race} choices", { race: contentName("species", { name: race.name, slug: race.id }, locale) })}>
             <RacialCantripPicker race={race} cantrips={state.racialCantrips} onChange={state.setRacialCantrips} />
           </StepPanel>
         ) : null}

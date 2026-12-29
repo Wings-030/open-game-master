@@ -39,6 +39,36 @@ assert.equal(classFeatureName("fighter", "Second Wind", "zh"), "回气");
 assert.equal(subclassName("cleric", "life", "zh"), "生命领域");
 assert.equal(backgroundFeatureName("Shelter of the Faithful (Acolyte)", "zh"), "信众庇护 (侍僧)");
 
+const { speciesAndClassWords, speciesNameFor } = await import("../src/lib/characters/class-words.ts");
+const { resourceDisplayName } = await import("../src/lib/srd/class-resources-fr.ts");
+const { cardDisplayName } = await import("../src/lib/battlemap/hand-display.ts");
+const hero = { class: "warlock", level: 1, race: "half_elf", raceLabel: "Half-Elf" };
+assert.equal(speciesAndClassWords(hero, "zh"), "半精灵 邪术师 1");
+assert.equal(speciesNameFor({ race: "homebrew:1", raceLabel: "Half-Elf" }, "zh"), "Half-Elf");
+assert.equal(contentName("species", { slug: "homebrew:1", name: "Elf" }, "zh"), "Elf");
+assert.equal(subclassName("warlock", "hexblade", "zh"), "咒剑宗主");
+assert.equal(classFeatureName("warlock", "Hexblade's Curse", "zh"), "咒剑诅咒");
+assert.equal(resourceDisplayName("sub_hexblades_curse", "zh"), "咒剑诅咒");
+assert.equal(resourceDisplayName("custom", "zh"), null);
+for (const [id, name, label] of [
+  ["feature:sub_hexblades_curse", "Hexblade's Curse", "咒剑诅咒"],
+  ["spell:revivify", "Revivify", "回生术"],
+  ["spell:gift-of-gab", "Gift of Gab", "巧舌如簧"],
+  ["attack:weapon", "Weapon +2", "武器+2"],
+]) {
+  const card = Object.freeze({ id, name });
+  assert.equal(cardDisplayName(card, "zh"), label);
+  assert.equal(cardDisplayName(card, "en"), name);
+}
+assert.equal(contentName("items", "Acid", "zh"), "强酸");
+assert.equal(contentName("items", "Acid (vial)", "zh"), "强酸（小瓶）");
+assert.equal(contentName("items", "Shield +3", "zh"), "盾牌+3");
+assert.equal(contentName("monsters", "Ancient Red Dragon", "zh"), "远古红龙");
+assert.equal(contentName("monsters", "Adult Red Dragon", "zh"), "成年红龙");
+for (const [swarm, label] of [["Beetles", "甲虫群"], ["Centipedes", "蜈蚣群"], ["Spiders", "蜘蛛群"], ["Wasps", "黄蜂群"]]) {
+  assert.equal(contentName("monsters", "Swarm of " + swarm, "zh"), label);
+}
+
 // The Survival skill keeps one name: the sheet's, inside a sentence too.
 const survival = Object.entries(read("i18n/zh").messages).filter(([english]) => english.includes("(Survival)"));
 assert.ok(survival.length > 0);

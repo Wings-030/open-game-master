@@ -71,7 +71,7 @@ import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { StoryHopes } from "@/app/campaigns/[campaignId]/StoryHopes";
 import { SheetPersonality } from "@/app/campaigns/[campaignId]/SheetPersonality";
 import { SheetTallies } from "@/app/campaigns/[campaignId]/Tallies";
-import { classAndSubclassWords, isSplit } from "@/lib/characters/class-words";
+import { classAndSubclassWords, isSplit, speciesNameFor } from "@/lib/characters/class-words";
 import { alignmentLabel } from "@/lib/characters/alignment-labels";
 import { contentName, subclassName } from "@/lib/content/names";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
@@ -152,7 +152,7 @@ export function CharacterSheetDialog({
   // The sheet line reads its official names in the reader's language: a
   // species, one of the twelve classes, its subclass, a background it
   // carries. A workshop class or a homebrew label stays as it was written.
-  const speciesShown = contentName("species", sheet.raceLabel ?? titleCase(sheet.race), locale);
+  const speciesShown = speciesNameFor(sheet, locale);
   const classShown = (id: string) => workshopClassName(id) ?? contentName("classes", titleCase(id), locale);
   // A subclass the maps carry reads whole ("Domaine de la Vie"); one they do
   // not keeps the stored string, cased the way the line has always shown it.

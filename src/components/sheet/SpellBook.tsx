@@ -14,7 +14,7 @@ import { bundledSpellFacts, spellFlagsOf } from "@/lib/srd/spell-facts";
 import { replayAnimation } from "@/lib/motion/replay";
 import { spellSupportFor, spellSupportWord } from "@/lib/srd/spell-support";
 import { compareNames, nameSearch, textKey } from "@/lib/language/text-logic";
-import { contentName } from "@/lib/content/names";
+import { contentName, previousSpellTitle } from "@/lib/content/names";
 import {
   ANY_SPELL_FILTER,
   NO_SPELL_FILTER,
@@ -217,7 +217,7 @@ export function SpellBook({
   // stored under, read as every search box reads a name.
   const found = nameSearch(filter);
   const passes = (tile: SpellTile) =>
-    found(shownName(tile), tile.name) !== null &&
+    found(shownName(tile), tile.name, tile.homebrew ? "" : previousSpellTitle(tile.name, locale)) !== null &&
     (!filtering || matchesSpellFilter(factsByName?.get(tile.name) ?? spellDeskFacts(tile), live));
   // The level row says which level is chosen only once mounted. The travelling
   // pill (src/lib/motion/pill.ts) decorates every pill group that has a chosen

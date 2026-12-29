@@ -32,7 +32,7 @@ import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-cla
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { CharacterLoadProblem } from "./CharacterLoadProblem";
 import { loadCharacterAnswer, type CharacterLoadFailure } from "./edit/load-character";
-import { classAndSubclassWords, isSplit } from "@/lib/characters/class-words";
+import { classAndSubclassWords, isSplit, speciesNameFor } from "@/lib/characters/class-words";
 import type { WorkshopClass } from "@/lib/homebrew/class-data";
 
 // Where this character is playing; see src/lib/db/characters.ts.
@@ -330,7 +330,7 @@ export default function CharacterDetailPage({
         character: {
           name: character.name,
           level: character.level,
-          species: contentName("species", character.raceLabel ?? titleCase(character.race), locale),
+          species: speciesNameFor(character, locale),
           className: calling,
           background: character.background ? contentName("backgrounds", character.backgroundLabel ?? titleCase(character.background), locale) : undefined,
           portraitUrl,
@@ -491,7 +491,7 @@ export default function CharacterDetailPage({
                 <GameIcon icon={{ kind: "glyph", key: "rest-level-up" }} size="size-5" />
                 {t("Level {level}", { level: character.level })}
               </span>
-              {contentName("species", character.raceLabel ?? titleCase(character.race), locale)}{" "}
+              {speciesNameFor(character, locale)}{" "}
               {calling}
               {character.background
                 ? ` · ${contentName("backgrounds", character.backgroundLabel ?? titleCase(character.background), locale)}`

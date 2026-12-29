@@ -753,7 +753,7 @@ function CharacterBuilderForm({
       title: t("Choose where your hero comes from"),
       blurb: t("Their people and their past, and what each grants."),
       ...gate(blockers.ancestry),
-      continueLabel: race ? t("Continue as {name}", { name: contentName("species", race.name, locale) }) : undefined,
+      continueLabel: race ? t("Continue as {name}", { name: contentName("species", { name: race.name, slug: race.id }, locale) }) : undefined,
       content: (
         <>
           {undoBar("ancestry")}
@@ -1016,7 +1016,7 @@ function CharacterBuilderForm({
             ? [
                 // A split names each class's levels (backlog F9).
                 [
-                  race ? contentName("species", race.name, locale) : "",
+                  race ? contentName("species", { name: race.name, slug: race.id }, locale) : "",
                   derived.multiclass
                     ? classSplitWords(derived.classList, (id) => contentName("classes", classes.find((entry) => entry.id === id)?.name ?? id, locale))
                     : klass

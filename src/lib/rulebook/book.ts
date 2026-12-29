@@ -18,6 +18,7 @@ import data from "./srd-5.1.json";
 import frData from "./srd-5.1-fr.json";
 import esData from "./srd-5.1-es.json";
 import deData from "./srd-5.1-de.json";
+import zhNames from "../content/names-zh.json";
 import zhData from "./srd-5.1-zh.json";
 import trData from "./srd-5.1-tr.json";
 import ruData from "./srd-5.1-ru.json";
@@ -210,34 +211,45 @@ export function rulebookPage(id: string, locale: BookLocale = "en"): RulebookPag
 
 // Chinese writes no spaces between words, so the word index (search.ts) never
 // finds a term inside a run of Han characters: a query holding one is matched
-// as a substring of each page's text. Han has no case, so nothing is folded.
-let chinesePassages: Array<{ page: RulebookPage; text: string }> | undefined;
+// as a substring of each page's text. Match current and former titles by
+// page id so a renamed spell never steals another spell's page.
+let chinesePassages: Array<{ page: RulebookPage; text: string; english: string; former: string }> | undefined;
+const formerTitles: Record<string, string> = zhNames.spellSearchAliases;
 
-function searchChinese(query: string, limit = 24): SearchResponse {
-  const term = query.trim();
+function searchChinese(query: string, limit = 24): SearchResponse | null {
+  const term = query.trim().toLowerCase();
+  if (!term) return null;
+  const han = /\p{Script=Han}/u.test(term);
   const chapters = stateFor("zh").chapterById;
-  chinesePassages ??= books.zh.pages.map((page) => ({
-    page,
-    text: parseBook(page.md).map(blockText).join(" ").replace(/\s+/g, " "),
-  }));
-  const hits = chinesePassages.flatMap(({ page, text }) => {
-    const titleMatch = page.title.includes(term);
-    const position = text.indexOf(term);
-    if (!titleMatch && position < 0) return [];
+  chinesePassages ??= books.zh.pages.map((page) => {
+    const english = stateFor("en").byId.get(page.id)?.page.title.toLowerCase() ?? "";
+    return {
+      page, english,
+      former: page.kind === "spell" ? formerTitles[english.replace(/[^a-z0-9]+/g, "-")] ?? "" : "",
+      text: parseBook(page.md).map(blockText).join(" ").replace(/\s+/g, " "),
+    };
+  });
+  const hits = chinesePassages.flatMap(({ page, text, english, former }) => {
+    const title = han ? page.title.toLowerCase() : english;
+    const position = han ? text.indexOf(term) : -1;
+    const score = title === term ? 5 : former === term ? 4 : title.includes(term) ? 3 : former.includes(term) ? 2 : 1;
+    if (score === 1 && position < 0) return [];
     const chapter = chapters.get(page.chapter)!;
     const start = Math.max(0, position - 24);
     return [{
       page: page.id, title: page.title, kind: page.kind,
       chapter: chapter.title, numeral: chapter.numeral,
       snippet: text.slice(start, Math.max(0, position) + 75),
-      words: [term], score: titleMatch ? 2 : 1,
+      words: [term], score,
     }];
   });
+  if (!han && !hits.length) return null; // Let the word index handle terms like AC or DC.
   return { hits: hits.sort((a, b) => b.score - a.score).slice(0, limit) };
 }
 
 export function rulebookSearch(query: string, limit?: number, locale: BookLocale = "en"): SearchResponse {
-  if (locale === "zh" && /\p{Script=Han}/u.test(query)) return searchChinese(query, limit);
+  const chinese = locale === "zh" && searchChinese(query, limit);
+  if (chinese) return chinese;
   const state = stateFor(locale);
   state.index ??= buildIndex(books[locale].pages, books[locale].chapters, INDEX_LANGUAGE[locale]);
   return { hits: searchRulebook(state.index, query, limit) };
@@ -247,7 +259,8 @@ export function rulebookSearch(query: string, limit?: number, locale: BookLocale
 // (buildIndexInSlices) and every search that arrives meanwhile waits on the
 // same build.
 export async function rulebookSearchAsync(query: string, limit?: number, locale: BookLocale = "en"): Promise<SearchResponse> {
-  if (locale === "zh" && /\p{Script=Han}/u.test(query)) return searchChinese(query, limit);
+  const chinese = locale === "zh" && searchChinese(query, limit);
+  if (chinese) return chinese;
   const state = stateFor(locale);
   if (!state.index) {
     state.building ??= buildIndexInSlices(books[locale].pages, books[locale].chapters, 24, INDEX_LANGUAGE[locale]).finally(() => {

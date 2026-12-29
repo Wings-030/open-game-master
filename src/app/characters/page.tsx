@@ -68,7 +68,7 @@ function portraitPending(character: LibraryCharacter) {
 // never resolves the job.
 const PORTRAIT_POLL_LIMIT = 240;
 
-import { classWordsAfterLevel, isSplit } from "@/lib/characters/class-words";
+import { classWordsAfterLevel, isSplit, speciesNameFor } from "@/lib/characters/class-words";
 
 function titleCase(value: string) {
   return value.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -536,7 +536,7 @@ function CharacterCard({
           </div>
         </div>
         <p className="mt-2 text-sm text-stone-400">
-          {contentName("species", character.raceLabel ?? titleCase(character.race), locale)}
+          {speciesNameFor(character, locale)}
           {subclassShown ? ` (${subclassShown})` : ""}
         </p>
         {character.background ? (

@@ -195,7 +195,7 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
       ].filter(Boolean);
       return {
         id: `ability-${ability}`,
-        label: ABILITY_NAMES[ability],
+        label: t(ABILITY_NAMES[ability]),
         value: `${shownAbilities[ability]} (${formatModifier(sheet.abilityMods[ability])})`,
         working: working.join(", "),
       };

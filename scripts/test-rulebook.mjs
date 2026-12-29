@@ -19,7 +19,7 @@ process.env.SQLITE_DB_PATH = path.join(dir, "test.sqlite");
 process.env.DB_ENCRYPTION_KEY = randomBytes(32).toString("hex");
 register("./lib/register-routes.mjs", import.meta.url);
 
-const { rulebookContents, rulebookPage, rulebookPages, rulebookSearch, localeFromAcceptLanguage, QUICK_LINKS } = await import(
+const { rulebookContents, rulebookPage, rulebookPages, rulebookSearch, rulebookSearchAsync, localeFromAcceptLanguage, QUICK_LINKS } = await import(
   "../src/lib/rulebook/book.ts"
 );
 const { crosswalkFor } = await import("../src/lib/rulebook/crosswalk.ts");
@@ -737,6 +737,18 @@ try {
     const anchors = (blocks) => blocks.filter((block) => block.kind === "heading").map((block) => block.anchor);
     assert.deepEqual(anchors(combat), anchors(english));
     assert.ok(combat.filter((block) => block.kind === "heading").every((block) => !/\{#/.test(block.text)), "the anchor mark is not shown");
+  });
+
+  await test("Chinese spell titles and previous names lead to stable rulebook pages", async () => {
+    for (const [query, id] of [["回生术", "revivify"], ["Revivify", "revivify"], ["复活术", "resurrection"], ["巧舌如簧", "glibness"]]) {
+      assert.equal(rulebookSearch(query, 1, "zh").hits[0].page, id, query);
+      assert.equal((await rulebookSearchAsync(query, 1, "zh")).hits[0].page, id, query);
+    }
+    assert.deepEqual(rulebookSearch("复生术", 2, "zh").hits.map((hit) => hit.page), ["resurrection", "revivify"]);
+    assert.ok(rulebookPage("cleric", "zh").page.md.includes("回生术"));
+    assert.ok(rulebookPage("combat", "zh").page.md.includes("*回生术*"));
+    assert.ok(rulebookPage("solar-angel", "zh").page.md.includes("*复生术*"));
+    assert.ok(rulebookPage("disintegrate", "zh").page.md.includes("*完全复生术*"));
   });
 
   const topZh = (query) => rulebookSearch(query, undefined, "zh").hits[0];

@@ -3,11 +3,11 @@
 import { needsLabel, offeredInPlay } from "@/lib/content/levelup-logic";
 import type { Need } from "@/lib/content/needs-logic";
 import { GameIcon } from "@/components/ui/GameIcon";
-import { translate } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
 import { useT } from "@/lib/locale";
 import { priceText } from "@/lib/srd/currency";
 
-type T = (key: string, vars?: Record<string, string | number>) => string;
+type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 const enT: T = (key, vars) => translate("en", key, vars);
 
 // What a reference result is, at a glance: its kind, its level or rarity or
@@ -62,7 +62,10 @@ export function badgesFor(category: string, row: BadgeRow, t: T = enT): Badge[] 
   const badges: Badge[] = [];
   if (category === "spells") {
     if (typeof row.level === "number") {
-      badges.push({ key: "level", text: row.level === 0 ? "cantrip" : `level ${row.level}`, tone: "gold" });
+      const level = t.locale === "zh"
+        ? row.level === 0 ? t("cantrip") : t("level {level} spell", { level: row.level })
+        : row.level === 0 ? "cantrip" : `level ${row.level}`;
+      badges.push({ key: "level", text: level, tone: "gold" });
     }
     const school = text(row.school);
     if (school) {

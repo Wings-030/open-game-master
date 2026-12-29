@@ -72,10 +72,13 @@ export async function GET(
   // the server's language), as the Russian creature descriptions were chosen:
   // the rulebook's resolver goes from the header straight to Accept-Language,
   // which put Russian rows before a reader who had picked English.
-  const reader = publicationCatalog(readerLocaleOf(request));
+  const locale = readerLocaleOf(request);
+  const reader = publicationCatalog(locale);
+  const chinese = locale === "zh" && /\p{Script=Han}/u.test(q);
   const mechanics = url.searchParams.get("mechanics") === "1";
   const base = {
     q,
+    chinese,
     userIds: scope.userIds,
     // Browsing (the reference: all=1) and the workshop's "start from"
     // (mechanics=1) see the entries a 5.1 table is not offered for play,
@@ -124,13 +127,13 @@ export async function GET(
       // `book=1` (the rulebook's "start a copy"): the book's own rows beside
       // the pack's, for a page the pack files under no SRD row.
       if ((!packInstalled || fromBook) && mechanics) {
-        results = asOneList([...results, ...notFiled(results, bundledSpellRows(q)).slice(0, base.limit ?? 50)]);
+        results = asOneList([...results, ...notFiled(results, bundledSpellRows(q, chinese)).slice(0, base.limit ?? 50)]);
       } else if (!packInstalled && url.searchParams.get("srd") === "1") {
         // `srd=1` (a picker that only names a spell, as a workshop species'
         // spells do, issue #833): with no pack the bundled book's spells
         // answer, so a bare server still offers the SRD's, not only the
         // author's homebrew.
-        results = asOneList([...results, ...notFiled(results, bundledSpellRows(q)).slice(0, base.limit ?? 50)]);
+        results = asOneList([...results, ...notFiled(results, bundledSpellRows(q, chinese)).slice(0, base.limit ?? 50)]);
       }
       // `lite=1`: the names, levels and books a picker lists, without each
       // row's whole text, which a phone would download for nothing (the
@@ -173,8 +176,8 @@ export async function GET(
       // adventuring gear, whole, for the workshop to copy.
       if ((!packInstalled || fromBook) && mechanics) {
         const bundled = [
-          ...(!itemKind || itemKind === "magic_item" ? bundledItemRows(q) : []),
-          ...(itemKind === "magic_item" || packInstalled ? [] : bundledGearRows(q, itemKind)),
+          ...(!itemKind || itemKind === "magic_item" ? bundledItemRows(q, chinese) : []),
+          ...(itemKind === "magic_item" || packInstalled ? [] : bundledGearRows(q, itemKind, chinese)),
         ];
         results = asOneList([...results, ...notFiled(results, bundled).slice(0, base.limit ?? 50)]);
       }
@@ -262,18 +265,18 @@ export async function GET(
     // Artisan, a setting's Corpo Dropout) can be started from too, and with
     // no pack its races and subclasses.
     if (kind === "backgrounds") {
-      results = asOneList([...results, ...bundledBackgroundRows(q, results as Array<{ slug: string }>)]);
+      results = asOneList([...results, ...bundledBackgroundRows(q, results as Array<{ slug: string }>, chinese)]);
     }
     if (kind === "races" && !packInstalled) {
-      results = asOneList([...results, ...bundledRaceRows(q, results as Array<{ name: string }>)]);
+      results = asOneList([...results, ...bundledRaceRows(q, results as Array<{ name: string }>, chinese)]);
     }
     if (kind === "archetypes" && !packInstalled && !anyClass) {
-      results = asOneList([...results, ...bundledArchetypeRows(url.searchParams.get("class") ?? "", q, results as Array<{ name: string }>)]);
+      results = asOneList([...results, ...bundledArchetypeRows(url.searchParams.get("class") ?? "", q, results as Array<{ name: string }>, chinese)]);
     }
     // The bundled classes, the SRD's and the settings', whole: a workshop
     // class starts from one with its features by level.
     if (kind === "classes") {
-      results = asOneList([...results, ...bundledClassRows(q, results as Array<{ name: string }>)]);
+      results = asOneList([...results, ...bundledClassRows(q, results as Array<{ name: string }>, chinese)]);
     }
   }
   // An editor can request display fields alongside canonical mechanics.

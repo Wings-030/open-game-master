@@ -33,9 +33,9 @@ const builder = await openBuilder();
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"];
 
-function tableOf(built) {
+function tableOf(built, translator = t) {
   return buildMathSections({
-    t,
+    t: translator,
     derived: built.derived,
     scores: built.state.scores,
     klass: builder.classes.find((entry) => entry.id === built.state.classId) ?? built.klass,
@@ -469,6 +469,16 @@ await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
 await import("../src/lib/i18n/de-catalog.ts");
 await import("../src/lib/i18n/zh-catalog.ts");
+
+test("Chinese ability rows name the same six scores without changing their values", () => {
+  const fields = CASES[1].fields;
+  const built = { ...builder.build({ subclass: "", ...fields }), klass: builder.classes.find((entry) => entry.id === fields.class) };
+  const english = rowsOf(tableOf(built));
+  const chinese = rowsOf(tableOf(built, (key, vars) => translate("zh", key, vars)));
+  const keys = ABILITIES.map((ability) => "ability-" + ability);
+  assert.deepEqual(keys.map((key) => chinese.get(key).label), ["力量", "敏捷", "体质", "智力", "感知", "魅力"]);
+  for (const key of keys) assert.equal(chinese.get(key).value, english.get(key).value);
+});
 const { trainingLanguageLabel, speciesTraitName } = await import("../src/lib/content/names.ts");
 const { skillLabel } = await import("../src/lib/srd/skill-labels.ts");
 const { genderLabel } = await import("../src/lib/gender.ts");

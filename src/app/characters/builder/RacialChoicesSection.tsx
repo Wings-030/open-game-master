@@ -134,7 +134,7 @@ export function RacialChoicesSection({
   const tp = useTp();
   const locale = useLocale();
   const translateRace = locale === "zh" && !race.id.startsWith("homebrew:");
-  const raceName = translateRace ? contentName("species", race.name, locale) : race.name;
+  const raceName = translateRace ? contentName("species", { name: race.name, slug: race.id }, locale) : race.name;
   const variantLabel = (text: string) => translateRace ? translateContext(locale, text, "builder.lineage.variant") : text;
   const draconic = takesDraconicAncestry(race.id);
   const racialFeats = onFeatsChange ? racialFeatCount(race.id) : 0;

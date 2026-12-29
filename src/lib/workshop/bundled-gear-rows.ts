@@ -4,6 +4,7 @@ import { bundledPriceCopper } from "@/lib/srd/starting-wealth";
 import { ARTISANS_TOOLS, GAMING_SETS, MUSICAL_INSTRUMENTS } from "@/lib/srd/tool-choices";
 import { SRD_WEAPONS, SRD_WEAPON_WEIGHT_LB } from "@/lib/srd/weapons";
 import { bundledGearText } from "@/lib/rulebook/catalog-rows";
+import { contentSearchNames } from "@/lib/content/names";
 import { searchNamed, textKey } from "@/lib/language/text-logic";
 
 // SRD 5.1's mundane equipment with no content pack installed: the Weapons,
@@ -109,8 +110,8 @@ function allRows(): BundledGearRow[] {
   return rows;
 }
 
-export function bundledGearRows(q = "", kind?: string): BundledGearRow[] {
-  return searchNamed(allRows().filter((entry) => !kind || entry.kind === kind), q, (entry) => [entry.name]);
+export function bundledGearRows(q = "", kind?: string, chinese = false): BundledGearRow[] {
+  return searchNamed(allRows().filter((entry) => !kind || entry.kind === kind), q, (entry) => contentSearchNames("items", entry, chinese));
 }
 
 export function bundledGearRow(slug: string): BundledGearRow | null {

@@ -121,7 +121,7 @@ export function speciesName(source: { race: string; raceLabel?: string | null })
 // capitalized id the plain reading gives.
 export function speciesNameFor(source: { race: string; raceLabel?: string | null }, locale: Locale = "en"): string {
   const plain = speciesName(source);
-  if (locale !== "fr" && locale !== "tr" && locale !== "ru") {
+  if (source.race?.startsWith("homebrew:") || (locale !== "fr" && locale !== "tr" && locale !== "ru" && locale !== "zh")) {
     return plain;
   }
   const ref = source.raceLabel || spaced(source.race);

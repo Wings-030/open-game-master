@@ -1,6 +1,7 @@
 import bookJson from "@/lib/rulebook/srd-5.1.json";
 import type { RulebookData, RulebookPage } from "@/lib/rulebook/types";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
+import { contentSearchNames } from "@/lib/content/names";
 import { searchNamed, textKey } from "@/lib/language/text-logic";
 
 // The bundled book's spells and magic items as catalog rows, in the shape
@@ -88,8 +89,8 @@ export function spellFieldsFromPage(page: Pick<RulebookPage, "md" | "meta">): Re
   };
 }
 
-export function bundledSpellRows(q = ""): BundledSpellRow[] {
-  return searchNamed(PAGES.filter((page) => page.kind === "spell"), q, (page) => [page.title]).map((page) => {
+export function bundledSpellRows(q = "", chinese = false): BundledSpellRow[] {
+  return searchNamed(PAGES.filter((page) => page.kind === "spell"), q, (page) => contentSearchNames("spells", { name: page.title }, chinese)).map((page) => {
     const data = spellFieldsFromPage(page);
     const facts = bundledSpellFacts(page.title);
     return {
@@ -121,8 +122,8 @@ function itemHead(meta: string): { category: string; rarity: string; attunement:
   return { category, rarity, attunement };
 }
 
-export function bundledItemRows(q = ""): BundledItemRow[] {
-  return searchNamed(PAGES.filter((page) => page.kind === "item"), q, (page) => [page.title]).map((page) => {
+export function bundledItemRows(q = "", chinese = false): BundledItemRow[] {
+  return searchNamed(PAGES.filter((page) => page.kind === "item"), q, (page) => contentSearchNames("items", { name: page.title }, chinese)).map((page) => {
     const head = itemHead(page.meta ?? "");
     const desc = page.md.split(/\n\n+/).slice(1).join("\n\n").trim();
     return {

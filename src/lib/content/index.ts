@@ -1,4 +1,5 @@
 import { getContentDb } from "@/lib/content/db";
+import { contentSearchNames } from "@/lib/content/names";
 import { spellSlugNamed } from "@/lib/content/spell-table-names";
 import { packWeightLb } from "@/lib/content/weight";
 import { listHomebrew } from "@/lib/db/homebrew";
@@ -87,6 +88,7 @@ export type ItemEntry = ContentEntry & {
 };
 
 type SearchOptions = {
+  chinese?: boolean;
   q?: string;
   limit?: number;
   offset?: number;
@@ -127,7 +129,7 @@ function clampLimit(limit?: number) {
 // rules text read by name and keep every row.
 function foundSlugs(
   db: SqliteDatabase,
-  table: string,
+  table: Parameters<typeof contentSearchNames>[0],
   where: { clauses: string[]; params: unknown[] },
   options: SearchOptions,
 ): string[] {
@@ -135,9 +137,9 @@ function foundSlugs(
   const clauses = table === "conditions" ? where.clauses : [PLAYED_DOCUMENTS_SQL, ...where.clauses];
   const filter = clauses.length ? ` WHERE ${clauses.join(" AND ")}` : "";
   const rows = db
-    .prepare(`SELECT slug, name FROM ${table}${filter} ORDER BY name, slug`)
+    .prepare(`SELECT slug, name${table === "archetypes" ? ", class_slug" : ""} FROM ${table}${filter} ORDER BY name, slug`)
     .all(...where.params) as Array<{ slug: string; name: string }>;
-  return searchNamed(rows, options.q ?? "", (row) => [row.name])
+  return searchNamed(rows, options.q ?? "", (row) => contentSearchNames(table, row, options.chinese))
     // Level Up's version of an SRD entry never reaches a 5.1 table: the SRD
     // row answers the name (issue #570).
     .filter((row) => !isTwinSlug(table, row.slug) && (options.unoffered || offeredSlug(table, row.slug, options.levelUp)))
@@ -311,7 +313,8 @@ export function searchSpells(
   const limit = clampLimit(options.limit);
   // By the spell's name or one of the others it is printed under, the
   // nearest find first.
-  const rows = searchNamed(allPackSpells(), options.q ?? "", (row) => [row.name, ...row.aliases])
+  const spellings = (row: SpellEntry) => [...contentSearchNames("spells", row, options.chinese), ...row.aliases];
+  const rows = searchNamed(allPackSpells(), options.q ?? "", spellings)
     .filter(
       (row) =>
         // The class as a whole entry of the row's lists, as the save's check
@@ -362,7 +365,7 @@ export function searchSpells(
   const ownPage = brews.slice(offset, offset + limit);
   const packFrom = Math.max(0, offset - brews.length);
   const packRows = rows.slice(packFrom, packFrom + (limit - ownPage.length)).map((row) => withNeeds("spells", row));
-  return nearestFirst([...ownPage, ...packRows], options.q ?? "", (row) => [row.name, ...row.aliases]);
+  return nearestFirst([...ownPage, ...packRows], options.q ?? "", spellings);
 }
 
 // Every spell this server files under one class's list, the pack's and the

@@ -217,6 +217,11 @@ export function trainingLanguageLabel(language: string, locale: Locale): string 
   return label === canonical ? language : label;
 }
 
+function published(row: NamedRow): boolean {
+  return !row.slug?.startsWith("homebrew:") &&
+    (!row.source || row.source === "open5e" || row.source === "srd" || row.source === "bundled");
+}
+
 // An official name beside its English one. `ref` is a content row (matched
 // by its slug, its English name, and never when the row is homebrew) or a
 // stored English name (matched by slug or gearKey). `table` is one of the
@@ -229,7 +234,7 @@ export function contentName(
   locale: Locale,
 ): string {
   const row: NamedRow = typeof ref === "string" ? { name: ref } : ref;
-  if ((locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e" && row.source !== "srd" && row.source !== "bundled")) {
+  if ((locale !== "fr" && !nameTables(locale)) || !row.name || !published(row)) {
     return row.name;
   }
   const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
@@ -252,6 +257,26 @@ export function contentName(
     }
   }
   return row.name;
+}
+
+// Previous titles are reader search terms only. In particular, one spell's
+// old Chinese title may now name another spell of a different level.
+export function previousSpellTitle(name: string, locale: Locale): string {
+  return nameTables(locale)?.spellSearchAliases?.[slugKey(name)] ?? "";
+}
+
+// Called before the pack or bundled catalog takes a page. These extra
+// spellings never enter a row's aliases (also used to resolve casts).
+export function contentSearchNames(
+  table: FrNamesTable | "items" | "races" | "archetypes",
+  row: NamedRow & { class_slug?: string },
+  chinese = false,
+): string[] {
+  if (!chinese || !published(row)) return [row.name];
+  if (table === "archetypes") return [row.name, subclassName(row.class_slug ?? "", row.name, "zh")];
+  const label = contentName(table === "races" ? "species" : table, row, "zh");
+  const old = table === "spells" && previousSpellTitle(row.name, "zh");
+  return old ? [row.name, label, old] : [row.name, label];
 }
 
 // A class feature's name ("Channel Divinity: Turn Undead", "Bonus

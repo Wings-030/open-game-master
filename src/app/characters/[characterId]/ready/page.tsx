@@ -11,7 +11,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { useLowEffects } from "@/lib/effects-mode";
 import { freshPlaySheet, revealLine, threeThingsToTry } from "@/lib/characters/hero-tips";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
-import { classAndSubclassWords, isSplit } from "@/lib/characters/class-words";
+import { classAndSubclassWords, isSplit, speciesNameFor } from "@/lib/characters/class-words";
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { contentName, subclassName } from "@/lib/content/names";
 import { CharacterPortrait, ui } from "@/lib/ui";
@@ -167,7 +167,7 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
   }
 
   const portraitUrl = character.sheet.portrait?.url;
-  const ancestry = contentName("species", character.raceLabel ?? spaced(character.race), locale);
+  const ancestry = speciesNameFor(character, locale);
   // A split names each class's levels (backlog F9); one class reads the
   // server's name for it, a workshop class's included.
   const split = { ...character, classes: character.sheet.classes };
