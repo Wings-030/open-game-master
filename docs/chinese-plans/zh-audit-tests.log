@@ -1,0 +1,518 @@
+
+ RUN  v5.0.3 .
+
+stdout | scripts/test-tours.mjs
+test-tours: 25 passed
+
+ ✓ scripts/test-tours.mjs (0 test) 1ms
+stdout | scripts/test-story-language.mjs
+test-story-language: 8 enforced, 0 known gaps
+
+ ✓ scripts/test-story-language.mjs (0 test) 2ms
+stdout | scripts/test-halted-turn-banner-language.mjs
+test-halted-turn-banner-language: the halted-turn banner and every reason the engine and the model client give speak German, French, Spanish, Russian, Turkish and Chinese
+
+ ✓ scripts/test-halted-turn-banner-language.mjs (0 test) 2ms
+stdout | scripts/test-help-coverage.mjs
+ok - every SRD class feature has player-facing text
+ok - every authored subclass feature has player-facing text
+ok - a feature name shared by two subclasses resolves to each one's own text
+ok - every lineage and skill can be described
+ok - glossary entries are complete, unique and readable
+ok - the six abilities are all glossary terms, so ability labels can link
+ok - every glossary id used in the UI exists
+ok - no help text uses an em dash
+ok - every caster class offers opening spell suggestions
+ok - every suggested spell is a real spell in the manifest
+ok - a third caster's suggested spells are its own: real spells, from its two schools
+ok - classes that teach a secret language grant it
+ok - spell summaries read correctly for cantrips and levelled spells
+ok - a pack row's "no" is no: Light is neither concentration nor a ritual
+
+test-help-coverage: 14 passed
+
+ ✓ scripts/test-help-coverage.mjs (0 test) 2ms
+stdout | scripts/test-rulebook.mjs
+ok - Turkish contents keep page ids, rule anchors and Turkish search
+
+stdout | scripts/test-rulebook.mjs
+ok - Russian contents keep page ids, rule anchors and Russian search
+
+stdout | scripts/test-rulebook.mjs
+ok - the book holds every chapter of the SRD in order
+
+stdout | scripts/test-rulebook.mjs
+ok - the contents bind the chapters as the players', the Game Master's and the monsters' books
+
+stdout | scripts/test-rulebook.mjs
+ok - folios count every page once, from 1
+
+stdout | scripts/test-rulebook.mjs
+ok - page ids are unique and safe for an address
+
+stdout | scripts/test-rulebook.mjs
+ok - spells are grouped by level, cantrips first
+
+stdout | scripts/test-rulebook.mjs
+ok - a monster keeps its family beside a plain name
+
+stdout | scripts/test-rulebook.mjs
+ok - a page knows its chapter and the pages either side
+
+stdout | scripts/test-rulebook.mjs
+ok - the legal notice carries the CC-BY-4.0 attribution
+
+stdout | scripts/test-rulebook.mjs
+ok - every quick link lands on an anchor that exists
+
+stdout | scripts/test-rulebook.mjs
+ok - links between pages point at pages that exist
+
+stdout | scripts/test-rulebook.mjs
+ok - no word is split at a hyphen the PDF broke across a line
+
+stdout | scripts/test-rulebook.mjs
+ok - every page parses with no markdown left in its text
+
+stdout | scripts/test-rulebook.mjs
+ok - headings, tables, captions, lists and sidebars parse
+
+stdout | scripts/test-rulebook.mjs
+ok - inline runs: bold italic, italic, links, and stray asterisks
+
+stdout | scripts/test-rulebook.mjs
+ok - stems join the forms of a word
+
+stdout | scripts/test-rulebook.mjs
+ok - search puts the rule itself first
+
+stdout | scripts/test-rulebook.mjs
+ok - search finds an entry by its name
+
+stdout | scripts/test-rulebook.mjs
+ok - search reads a half-typed last word
+
+stdout | scripts/test-rulebook.mjs
+ok - a hit carries the page's matched words, as written, for the reader to mark
+
+stdout | scripts/test-rulebook.mjs
+ok - search keeps at most three passages a page and forty in all
+
+stdout | scripts/test-rulebook.mjs
+ok - a snippet opens near the first word that matched
+
+stdout | scripts/test-rulebook.mjs
+ok - the French book binds the same pages under the same ids
+
+stdout | scripts/test-rulebook.mjs
+ok - the French book reads the print's titles and words
+
+stdout | scripts/test-rulebook.mjs
+ok - the French book ends with the print's whole legal notice
+
+stdout | scripts/test-rulebook.mjs
+ok - the crosswalk speaks the reader's language but reads the English book's names
+
+stdout | scripts/test-rulebook.mjs
+ok - the magic-items chapter's rules pages read French, binding unchanged
+
+stdout | scripts/test-hero-tips.mjs
+ok - a fighter swings the longsword with Dueling counted, uses Second Wind, and leans on Athletics
+
+stdout | scripts/test-hero-tips.mjs
+ok - a wizard leads with the spell that out-hits the staff, and names the slot it spends
+
+stdout | scripts/test-hero-tips.mjs
+ok - a wizard whose pack facts have not arrived is told of a spell from the engine's own facts, never an invented one
+
+stdout | scripts/test-hero-tips.mjs
+ok - a rogue swings the rapier with Sneak Attack's once a turn beside it, then the expertise skill
+
+stdout | scripts/test-hero-tips.mjs
+ok - a cleric's bonus-action spell is named as one
+
+stdout | scripts/test-hero-tips.mjs
+ok - a fighter with no weapon at all still gets a fist, and a bow with nothing to shoot is passed over
+
+stdout | scripts/test-hero-tips.mjs
+ok - the fresh play sheet starts with every use in hand
+
+stdout | scripts/test-hero-tips.mjs
+ok - a sheet stored before some fields existed still deals its tips
+
+stdout | scripts/test-hero-tips.mjs
+ok - the reveal line names an AC of 18 or more first
+
+stdout | scripts/test-hero-tips.mjs
+ok - then a caster's spell DC of 13 or more, worded by the casting ability
+
+stdout | scripts/test-hero-tips.mjs
+ok - a weak caster's DC is not praised; the highest score speaks instead
+
+stdout | scripts/test-hero-tips.mjs
+ok - otherwise the highest score, with the SRD's order breaking a tie
+
+stdout | scripts/test-hero-tips.mjs
+ok - the first save leads to the hero page unless the player turned it off
+
+stdout | scripts/test-hero-tips.mjs
+ok - a new character's save reads the account's choice and routes through afterFirstSave
+
+stdout | scripts/test-hero-tips.mjs
+ok - an edit never shows the hero page
+
+stdout | scripts/test-hero-tips.mjs
+ok - the account remembers 'Don't show this again'
+
+stdout | scripts/test-hero-tips.mjs
+ok - the hero page is a persistent text page with its own focused heading
+
+stdout | scripts/test-hero-tips.mjs
+ok - a slot's level is a plain number in every language but English
+
+stdout | scripts/test-rulebook.mjs
+ok - the French book's search stems French and finds the French words
+
+stdout | scripts/test-rulebook.mjs
+ok - the Spanish book binds the same pages under the same ids
+
+stdout | scripts/test-rulebook.mjs
+ok - the Spanish book reads the print's titles and words
+
+stdout | scripts/test-rulebook.mjs
+ok - every Spanish page parses with no markdown left in its text
+
+stdout | scripts/test-rulebook.mjs
+ok - a Spanish stat block and its English page say the same numbers
+
+stdout | scripts/test-rulebook.mjs
+ok - the Spanish book ends with the print's whole legal notice
+
+stdout | scripts/test-hero-tips.mjs
+ok - localized skill names use canonical IDs and keep the fallback
+
+stdout | scripts/test-hero-tips.mjs
+19 hero page checks passed
+
+ ✓ scripts/test-hero-tips.mjs (0 test) 3ms
+stdout | scripts/test-builder-build-math.mjs
+ok - a fighter: the build has a sheet to compare with
+ok - a fighter: scores, saves and skills are the sheet's
+ok - a fighter: armor class, hit points, initiative and proficiency are the sheet's
+ok - a fighter: the weapon's line is the attack card's
+ok - a fighter: the spellcasting rows are the sheet's, slots included
+ok - a wizard: the build has a sheet to compare with
+ok - a wizard: scores, saves and skills are the sheet's
+ok - a wizard: armor class, hit points, initiative and proficiency are the sheet's
+ok - a wizard: the weapon's line is the attack card's
+ok - a wizard: the spellcasting rows are the sheet's, slots included
+ok - a rogue: the build has a sheet to compare with
+ok - a rogue: scores, saves and skills are the sheet's
+ok - a rogue: armor class, hit points, initiative and proficiency are the sheet's
+ok - a rogue: the weapon's line is the attack card's
+ok - a rogue: the spellcasting rows are the sheet's, slots included
+ok - the working names its parts: a rogue's Dexterity save and an expert's Stealth
+ok - a wizard's spell save DC shows its parts
+ok - worn armor and a shield set the armor class, as the sheet works it
+ok - the preview no longer passes empty slots
+ok - no table before the hero has a class, ancestry, background and scores
+ok - before six scores, the panel shows what is already settled
+ok - with only a class chosen, the settled rows say nothing of an ancestry
+ok - bonuses the ancestry leaves to the player are said as still to place, not as none
+ok - a species that lets its player choose shows the option picked, and what it adds
+ok - the picks show the class and ancestry write-ups their cards' details show
+ok - one change is said as the number and what it was
+ok - several changes are one line: the first, and how many more
+ok - a new number is said with its value; nothing changed says nothing
+ok - the first table is not announced
+ok - a burst of changes is one line, said once the window closes
+ok - a burst that ends where it started says nothing
+ok - an unmounted table says nothing later
+ok - the panel is a real table with row and column headers and a polite status
+ok - CharacterBuilder places the panel in one slot beside the steps
+
+stdout | scripts/test-rulebook.mjs
+ok - the Spanish book's search stems Spanish and finds the Spanish words
+
+stdout | scripts/test-rulebook.mjs
+ok - the Spanish book's crosswalk reads the English book's names
+
+stdout | scripts/test-rulebook.mjs
+ok - the German book binds the same pages under the same ids
+
+stdout | scripts/test-rulebook.mjs
+ok - the German book reads the print's titles and words
+
+stdout | scripts/test-rulebook.mjs
+ok - every German page parses with no markdown left in its text
+
+stdout | scripts/test-rulebook.mjs
+ok - a German stat block and its English page say the same numbers
+
+stdout | scripts/test-rulebook.mjs
+ok - the German book ends with the print's whole legal notice
+
+stdout | scripts/test-rulebook.mjs
+ok - the German book's search stems German and finds the German words
+
+stdout | scripts/test-rulebook.mjs
+ok - the German book's crosswalk reads the English book's names
+
+stdout | scripts/test-builder-build-math.mjs
+ok - only Chinese reads the builder's new names; the other languages keep theirs
+
+stdout | scripts/test-rulebook.mjs
+ok - the Chinese book binds the same pages under the same ids
+
+stdout | scripts/test-rulebook.mjs
+ok - a Chinese heading keeps the English anchor, so links into the book still land
+
+stdout | scripts/test-rulebook.mjs
+ok - the Chinese book's search finds Chinese words inside a run of characters
+
+stdout | scripts/test-rulebook.mjs
+ok - the request's Accept-Language picks the book
+
+stdout | scripts/test-builder-build-math.mjs
+ok - the class and lineage cards speak French and Chinese, and keep English in Spanish and German
+
+36 build math checks passed
+
+ ✓ scripts/test-builder-build-math.mjs (0 test) 3ms
+stdout | scripts/test-rulebook.mjs
+ok - the routes are closed to a caller who is not signed in
+
+stdout | scripts/test-rulebook.mjs
+ok - a signed-in reader gets contents, pages and search
+
+stdout | scripts/test-rulebook.mjs
+
+49 rulebook checks passed
+
+ ✓ scripts/test-rulebook.mjs (0 test) 3ms
+stdout | scripts/test-played-sentence-words.mjs
+played-sentence-words: 7 passed
+
+ ✓ scripts/test-played-sentence-words.mjs (0 test) 3ms
+stdout | scripts/test-embedding-language.mjs
+ok: every table language but English has the probe's sentences, one for each English one
+
+stdout | scripts/test-embedding-language.mjs
+ok: a model reads the language when enough sentences land nearest their own translation
+
+stdout | scripts/test-embedding-language.mjs
+ok: the running model is judged by what it does with the sentences, in every language
+
+stdout | scripts/test-embedding-language.mjs
+ok: each language is probed once, however many pages ask at the same time
+
+stdout | scripts/test-embedding-language.mjs
+ok: a model that did not load is reported, and asked again once it does
+
+stdout | scripts/test-embedding-language.mjs
+ok: an English table detects an unavailable model and recovers using one readiness sentence
+
+stdout | scripts/test-untranslated-text.mjs
+test-untranslated-text: 8 passed
+
+ ✓ scripts/test-untranslated-text.mjs (0 test) 3ms
+stdout | scripts/test-race-languages.mjs
+ok - a human speaks Common and picks one more; the flavor sentence grants nothing
+ok - a script mentioned in the flavor is not a language known
+ok - a list before the free pick is read whole
+ok - 'your choice of X or Y' and 'either X or Y' are one pick from a short list
+ok - 'one of the following' lists the choices and the sentence after it is flavor
+ok - a tongue outside the standard list survives, a parenthetical does not
+ok - the expanded pack's plain lists still read as lists
+ok - a 2024 species keeps its speed from the trait list and shows trait names
+ok - a subrace row folds in its parent's speed, languages and ability bumps
+ok - a pack row the bundled SRD knows takes its grants from the SRD, keeping the pack's prose
+
+test-race-languages: 10 tests passed.
+
+ ✓ scripts/test-race-languages.mjs (0 test) 2ms
+stdout | scripts/test-i18n-gettext.mjs
+test-i18n-gettext: all assertions and catalog placeholder checks passed
+
+ ✓ scripts/test-i18n-gettext.mjs (0 test) 2ms
+stdout | scripts/test-server-language.mjs
+server language checks passed (6)
+
+ ✓ scripts/test-server-language.mjs (0 test) 2ms
+stdout | scripts/test-chinese-content-names.mjs
+Chinese names and rulebook labels agree with bundled content and leave other locales unchanged.
+
+ ✓ scripts/test-chinese-content-names.mjs (0 test) 2ms
+stdout | scripts/test-embedding-language.mjs
+ok: the check route answers about a language, to anyone signed in, and nothing else
+
+stdout | scripts/test-embedding-language.mjs
+ok: the admin page learns every campaign still in play, including English, and only the admin
+
+stdout | scripts/test-embedding-language.mjs
+ok: the session and lobby warn whoever can fix it: the story's authority and the admins
+
+stdout | scripts/test-embedding-language.mjs
+ok: the warning names the languages and gives one fix, and says nothing when the model reads them
+
+stdout | scripts/test-embedding-language.mjs
+ok: keyword fallback includes English and shows different guidance only for the local desktop world
+
+stdout | scripts/test-embedding-language.mjs
+ok: the Android app's world, built without the embedding runtime, warns nobody in any language
+
+stdout | scripts/test-embedding-language.mjs
+ok: a model still loading or downloading says nothing yet, then answers
+
+stdout | scripts/test-embedding-language.mjs
+
+13 embedding-language tests passed
+
+ ✓ scripts/test-embedding-language.mjs (0 test) 2ms
+stdout | scripts/test-stt-language.mjs
+ok: each table language has Whisper's code; Irish, which Whisper does not know, has none
+
+stdout | scripts/test-stt-language.mjs
+ok: the built-in engine hears the server's STT_LANGUAGE when it is set, else the clip's table's, else nothing
+
+stdout | scripts/test-stt-language.mjs
+ok: an English-only built-in model is never handed a table's language, which transformers.js refuses for every clip
+
+stdout | scripts/test-stt-language.mjs
+ok: the phone's own recognizer is asked for every table language as Android names it, Irish and Norwegian included; outside a campaign, for none
+
+stdout | scripts/test-stt-language.mjs
+ok: the Whisper service hears a member's clip in the table's language
+
+stdout | scripts/test-stt-language.mjs
+ok: a clip with no campaign, or one naming a campaign its sender is not a member of, is heard with no language
+
+stdout | scripts/test-stt-language.mjs
+ok: the voice-chat transcript sends its ring in the table's language
+
+stdout | scripts/test-stt-language.mjs
+ok: OpenAI hears a member's clip in the table's language too
+
+stdout | scripts/test-stt-language.mjs
+test-stt-language: 8 passed
+
+ ✓ scripts/test-stt-language.mjs (0 test) 3ms
+stdout | scripts/test-hand-haste-languages.mjs
+hand-haste-languages: passed
+
+ ✓ scripts/test-hand-haste-languages.mjs (0 test) 2ms
+stdout | scripts/test-starter.mjs
+ok - the Turkish one-shot has a Turkish table and the ready-made heroes keep their rules names
+ok - the one-shot campaign carries its premise, its secret outline and a short length; solo is one seat
+ok - the one-shot's clock opens at dusk, as its premise does, on the day a campaign opens
+ok - no weekday of a built-in calendar contains a time of day
+ok - a campaign played before the rename reads Midweek on the same day and hour, and an edited calendar keeps its own names
+ok - every ready-made hero passes the table's admission door at level 1 and arrives armed
+ok - every ready-made hero makes every choice its level 1 owes: class skills beside the background's, and its languages
+ok - the picker's summaries carry no sheet, and ids resolve
+
+starter checks passed
+
+ ✓ scripts/test-starter.mjs (0 test) 2ms
+stdout | scripts/test-settings-table-language.mjs
+ok: new campaigns inherit the Turkish server language or keep an explicit choice
+
+stdout | scripts/test-settings-table-language.mjs
+ok: a new campaign starts on its table language's narrator when it names no voice, and keeps the voice its creator picked
+
+stdout | scripts/test-settings-table-language.mjs
+ok: a change of table language brings that language's narrator, keeps a picked voice, and a voice sent with it wins
+
+stdout | scripts/test-settings-table-language.mjs
+ok: on an OpenAI speech backend the voice is the table's own choice, whatever the language
+
+stdout | scripts/test-table-language.mjs
+ok: a new campaign plays in English unless it says otherwise
+
+stdout | scripts/test-table-language.mjs
+ok: a campaign stored before the setting existed reads as English
+
+stdout | scripts/test-table-language.mjs
+ok: the lead changes the language; any other value is refused and so is a player
+
+stdout | scripts/test-table-language.mjs
+ok: English has no directive; every other language names itself
+
+stdout | scripts/test-settings-table-language.mjs
+ok: an upgraded server moves each table in a Kokoro language off the English narrator it started on, once, and keeps every picked voice
+
+stdout | scripts/test-table-language.mjs
+ok: the DM's system prompt carries the directive, and an English one reads as before
+
+stdout | scripts/test-table-language.mjs
+
+5 table language tests passed
+
+stdout | scripts/test-settings-table-language.mjs
+test-settings-table-language: 5 passed
+
+ ✓ scripts/test-table-language.mjs (0 test) 2ms
+ ✓ scripts/test-settings-table-language.mjs (0 test) 3ms
+stdout | scripts/test-story-translation.mjs
+test-story-translation: 18 enforced, 0 known gaps
+
+ ✓ scripts/test-story-translation.mjs (0 test) 2ms
+stdout | scripts/test-rulebook-crosswalk.mjs
+
+Coverage ledger (with the content pack):
+  kind         book pages  catalog rows  copies kept whole  notes
+  spells              319           319                319  214 with a block, 319 with an engine name
+  magic items         239           237                237  237 with engine fields
+  monsters            318           322                322  printed entries kept whole
+  support by kind (crosswalk.ts):
+    spell    {"engine":214,"editable":105}
+    item     {"engine":155,"editable":84}
+    monster  {"engine":316,"structured":2}
+    race     {"structured":9}
+    class    {"engine":12}
+    rules    {"structured":12,"engine":19,"editable":2,"reference":3}
+
+stdout | scripts/test-language-dictionary.mjs
+test-language-dictionary: 16 enforced, 0 known gaps
+
+ ✓ scripts/test-language-dictionary.mjs (0 test) 2ms
+stdout | scripts/test-rulebook-crosswalk.mjs
+test-rulebook-crosswalk: 12 enforced, 0 known gaps
+
+ ✓ scripts/test-rulebook-crosswalk.mjs (0 test) 9ms
+stdout | scripts/test-custom-languages.mjs
+test-custom-languages: 11 enforced, 0 known gaps
+
+ ✓ scripts/test-custom-languages.mjs (0 test) 2ms
+stdout | scripts/test-table-language-calls.mjs
+test-table-language-calls: 8 enforced, 0 known gaps
+
+ ✓ scripts/test-table-language-calls.mjs (0 test) 1ms
+stdout | scripts/test-language.mjs
+ok: words are Unicode, and keep the apostrophes and hyphens inside them
+ok: a clipped line ends at a word, with an ellipsis (issue 644)
+ok: a quoted line loses only the quote marks round the whole of it (issue 644)
+ok: a clause becomes a sentence without a second full stop (issue 644)
+ok: every table language has a stemmer and a stop list
+ok: singular and regular plural share a stem in each language
+ok: Russian narration is told from English narration at a Russian table
+ok: Turkish words retain dotted and dotless I, and questions stay distinct from requests
+ok: elisions and possessives reach the same stem as the bare word
+ok: each language drops its own function words, and only those
+ok: names fold by Unicode case and form, not by accent
+ok: names sort by Unicode, case and accents aside, numbers by value, in one order on every host
+ok: a name is found as a whole word, never inside a longer one
+ok: no browser module imports the stemmer
+
+14 language tests passed
+
+ ✓ scripts/test-language.mjs (0 test) 1ms
+
+ Test Files  25 passed (25)
+      Tests  no tests
+   Start at  18:28:24
+   Duration  85.49s (transform 56%, import 44%)
+
+  Transform  transforming modules took 398.61s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
