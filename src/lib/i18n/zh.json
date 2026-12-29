@@ -16233,7 +16233,45 @@
     "Raw energy: fire, lightning, cold and force, most of the blasting spells and the healing ones.": "操纵火焰、闪电、寒冷和力场等能量，大多数轰击和治疗法术都属于此类。",
     "Deceiving the senses: images, sounds, disguises and phantasms that are not really there.": "用虚假的影像、声音、伪装和幻象欺骗感官。",
     "Life and death: draining vitality, raising the dead, speaking with them, and undoing death.": "掌控生死，例如汲取生命力、唤起死者、与死者交谈和复活。",
-    "Changing what is: shape, size, substance or speed of creatures and things.": "改变生物或物品的形状、大小、材质或速度。"
+    "Changing what is: shape, size, substance or speed of creatures and things.": "改变生物或物品的形状、大小、材质或速度。",
+    "The GM weighs the outcome…": "GM 正在权衡结果……",
+    "The GM consults the whims of fate…": "GM 正在打探命运的心思……",
+    "Somewhere, a d20 holds its breath…": "某处，一颗 d20 屏住了呼吸……",
+    "The GM strokes an imaginary beard…": "GM 捋了捋并不存在的胡须……",
+    "The GM ponders your fate…": "GM 正琢磨着你的命运……",
+    "Buffering vibes…": "气氛加载中……",
+    "Rolling a Wisdom check to make good decisions…": "为了做个明智的决定，先来一次感知检定……",
+    "The dice clatter across the table…": "骰子在桌上滚得噼啪响……",
+    "The dice tumble into the dark…": "骰子滚进了黑暗……",
+    "Bones are cast…": "骨骰已掷出……",
+    "Fate rattles in the cup…": "命运在骰盅里叮当作响……",
+    "The dice go bouncing off the pizza box…": "骰子撞上披萨盒，又弹了回来……",
+    "Yeeting the dice…": "骰子飞出去啦……",
+    "Praying to the RNG gods…": "正在向骰神祈祷……",
+    "The table waits on a roll…": "全桌都在等这一掷……",
+    "Grab your dice, the table waits…": "拿起骰子吧，大家都等着呢……",
+    "The GM taps the table, waiting on a roll…": "GM 轻敲桌面，等着骰子落下……",
+    "The party holds its breath for a roll…": "全队屏息，静待这一掷……",
+    "A roll hangs in the air…": "这次掷骰还悬而未决……",
+    "Someone find the d20 that rolled under the couch…": "谁去找找那颗滚到沙发底下的 d20……",
+    "The next passage is forming…": "下一段故事正渐渐成形……",
+    "The story draws its next breath…": "故事轻轻吸了口气……",
+    "The tale continues to unspool…": "故事的线团又松开了一圈……",
+    "Words gather at the edge of the page…": "字句在书页边缘聚拢……",
+    "The GM finds the next words…": "GM 正斟酌下一句话……",
+    "The scene shimmers into focus…": "眼前的景象逐渐清晰……",
+    "The GM writes the chapter into the record…": "GM 正将本章写入记录……",
+    "Ink meets parchment…": "墨水落在羊皮纸上……",
+    "The chronicle gains another page…": "编年史又添了一页……",
+    "The scribe dips the quill…": "书记员用羽毛笔蘸了蘸墨水……",
+    "The GM seals the chapter with wax…": "GM 为本章盖上了火漆印……",
+    "This tale is committed to the annals…": "这段故事正被载入史册……",
+    "The GM plots the road ahead…": "GM 正在规划前路……",
+    "The GM unrolls a suspiciously large map…": "GM 展开了一张大得可疑的地图……",
+    "Threads of destiny are being tied…": "命运的丝线正交织在一起……",
+    "Storm clouds gather on the horizon…": "天边乌云渐聚……",
+    "The GM adds another red string to the murder board…": "GM 又往案情板上牵了一根红线……",
+    "The GM plots something you'll regret…": "GM 正在谋划一件会让你后悔的事……"
   },
   "contexts": {
     "Surface": {
@@ -16479,13 +16517,15 @@
       "table.settings.ambience.on": "开"
     },
     "Voice chat": {
-      "device.playback.voiceChat": "语音聊天"
+      "device.playback.voiceChat": "语音聊天",
+      "tour": "语音聊天"
     },
     "Bring in prep": {
       "help.workshop.inOut.span1": "带入筹备内容"
     },
     "House rules": {
-      "docs.ref.tab.rulings": "家规"
+      "docs.ref.tab.rulings": "家规",
+      "tour": "自订规则"
     },
     "Magic": {
       "builder.quiz.method.magic": "魔法"
@@ -16694,7 +16734,8 @@
       "workshop.world.outline.throwAway": "丢弃"
     },
     "Guided setup": {
-      "admin.setup.card": "引导设置"
+      "admin.setup.card": "引导设置",
+      "tour": "设置向导"
     },
     "Your changes are kept here.": {
       "sb.keptHere": "你的更改保存在这里。"
@@ -21879,6 +21920,642 @@
     },
     "normal": {
       "campaign.difficulty": "普通"
+    },
+    "Your first turn": {
+      "tour": "第一次行动"
+    },
+    "Three things are all a first turn needs: saying what you do, asking when you are unsure, and finding your character. Everything else waits until you want it.": {
+      "tour": "第一次上桌，先学会三件事就够了。说说你要做什么，遇到疑问就提问，再看看自己的角色。其他功能等用到时再学。"
+    },
+    "Say what you do": {
+      "tour": "说说你要做什么"
+    },
+    "Pick Do for an action or Say to speak in character, write it here and press Enter; type @ to pick a name. The Game Master answers the whole table at once, so agree on a plan before you send.": {
+      "tour": "选「行动」描述你要做的事，选「说话」让角色开口。输入 @ 可以选择名字。写好后按回车或点「发送」。GM 会一起回应全队，发送前先和队友商量好。"
+    },
+    "Ask when unsure": {
+      "tour": "有疑问就问"
+    },
+    "A question about the story, the rules or your sheet goes here. Asking never moves the story on.": {
+      "tour": "对剧情、规则或角色卡有疑问，都可以在这里问。提问不会推进剧情。"
+    },
+    "Your character": {
+      "tour": "你的角色"
+    },
+    "Your hit points, spells and gear are in Party. Select your card to open the full sheet.": {
+      "tour": "打开「队伍」就能查看生命值、法术和装备。点自己的卡片，打开完整角色卡。"
+    },
+    "Everything else": {
+      "tour": "想了解更多？"
+    },
+    "Help explains every button and holds the full tour of the table: maps, chat, settings, dice and voice.": {
+      "tour": "「帮助」里有每个按钮的说明，还能重看完整导览，了解地图、聊天、设置、骰子和语音功能。"
+    },
+    "Welcome to the table": {
+      "tour": "欢迎上桌"
+    },
+    "This is where the adventure is played. The story runs down the middle over a painting of the scene; on a wide screen the party stands down the left, and your character, the quests and the world sit in the side panel. When a fight with a map starts, a wide screen puts the board in the middle with the story on a scroll beside it. A short tour shows the controls. Replay it any time from Help.": {
+      "tour": "冒险从这里开始。故事在屏幕中央的场景画上展开。宽屏下，左边是队伍，侧栏里有你的角色、任务和世界资料。进入带地图的战斗后，棋盘会占据宽屏中央，故事则在旁边的卷轴上继续。跟着导览熟悉一下操作吧，随时可以从「帮助」重看。"
+    },
+    "How you speak": {
+      "tour": "选择发言方式"
+    },
+    "Do describes what your character does. Say speaks in character. OOC is table talk the Game Master ignores. Pick one, then write in the box below.": {
+      "tour": "用「行动」描述角色的举动，用「说话」说出角色的台词。「场外交流」留给玩家聊天，GM 会略过这些消息。选好模式，在下方输入内容。"
+    },
+    "Take your turn": {
+      "tour": "轮到你了"
+    },
+    "Type your action here and press Enter. Type @ to pick a name the story has given you: someone in the party, a person you have met, or a place. The Game Master reads everything sent up to that moment and answers the whole table at once, whether that is the AI or a person in the GM seat, so agree on a plan before you send.": {
+      "tour": "在这里写下行动，按回车或点「发送」。输入 @ 可以从故事里出现过的队友、人物或地点中选择名字。无论由 AI 还是真人担任 GM，都会读完当时收到的所有消息，再一起回应全队。发送前先商量好计划。"
+    },
+    "Your hand, in a fight": {
+      "tour": "战斗中的手牌"
+    },
+    "On your turn in combat your options arrive as cards: each weapon, each prepared spell, your class features and the basic actions, with the numbers from your sheet. Pick a card, pick who it lands on, then press the gold button. A dimmed card is spent; press it to hear why. Or type your move below, as ever.": {
+      "tour": "战斗轮到你时，武器、已准备的法术、职业特性和基本动作都会以卡牌呈现，数值来自角色卡。先选牌，再选目标，最后点金色按钮。点一下变暗的牌，就能查看它为什么暂时用不了。你也可以照常在下方输入行动。"
+    },
+    "Hold to talk": {
+      "tour": "按住说话"
+    },
+    "Hold the microphone and dictate instead of typing; the words land in the box for you to check before sending.": {
+      "tour": "按住麦克风口述，语音会转成文字填入输入框。核对后再发送。"
+    },
+    "Ask the GM": {
+      "tour": "询问 GM"
+    },
+    "Questions about the story, the rules or your sheet go here, not in the message box. Asking never moves the story on, so it works even while the floor is locked.": {
+      "tour": "有关剧情、规则或角色卡的问题，请在这里提问，别发到消息框里。提问不会推进剧情，暂停行动时也能问。"
+    },
+    "Every hero's face, hit points and class, down the left of the table. A bar flashes when someone is hurt or healed, the hero whose turn it is glows, and yours is marked. Select a card to open the party.": {
+      "tour": "左侧列出每位英雄的头像、生命值和职业。受伤或得到治疗时，血条会闪动。当前行动的英雄会高亮，你的英雄另有标记。点任意卡片打开「队伍」。"
+    },
+    "During a fight the turn order runs along the top bar, with whoever is acting lit in gold. Select a face to open the party and the full order.": {
+      "tour": "战斗时，顶栏会显示行动顺序，当前行动者以金色高亮。点头像打开「队伍」，查看完整顺序。"
+    },
+    "Everyone's hit points and conditions, and the fight order during combat. Select a card to open the full sheet: every spell, item and feature has a painted icon, and the mark beside it opens its description. The room code lives in the lead's tab.": {
+      "tour": "这里列出每个人的生命值和状态，战斗时还会显示行动顺序。点卡片打开完整角色卡。法术、物品和特性都配有图标，点旁边的标记可以查看说明。房间代码在队长的标签页里。"
+    },
+    "The quest at hand": {
+      "tour": "当前任务"
+    },
+    "The party's current quest sits above the side panel so it is never out of sight. Select it to open the story, where Quests holds the whole log.": {
+      "tour": "队伍当前的任务一直显示在侧栏上方。点一下打开「故事」，在「任务」里查看完整记录。"
+    },
+    "The story so far": {
+      "tour": "冒险回顾"
+    },
+    "Chapters, the facts the table has pinned, and the log of every roll and stat change the Game Master made. Once a chapter closes, Open the chronicle turns the closed chapters like the pages of a book.": {
+      "tour": "这里有章节、大家置顶的事实，以及 GM 每次掷骰和调整数值的记录。首章结束后，点「打开编年史」就能像翻书一样重读已结束的章节。"
+    },
+    "Maps": {
+      "tour": "地图"
+    },
+    "The scene map, the overworld and the places the party has found. While a fight with a map is running, the battle board takes the middle of a wide screen, or its own tab on a phone: the portraits along its top are the turn order, and on your turn the pips beside them show the action, bonus action and reaction you have left. Enlarge spreads the board across the whole screen, with the chronicle and a box to take your turn on its left and the turn order down its right.": {
+      "tour": "这里有场景地图、世界地图和队伍发现的地点。进入带地图的战斗时，棋盘在宽屏中央，手机上则有单独的标签页。棋盘上方的头像按行动顺序排列。轮到你时，头像旁的圆点表示还可使用的动作、附赠动作和反应。点「放大」可全屏查看棋盘，左侧是编年史和行动输入框，右侧是行动顺序。"
+    },
+    "Whispers and side chat": {
+      "tour": "低语与私下聊天"
+    },
+    "Private words with the Game Master, and side chat between players that never reaches the transcript.": {
+      "tour": "用「低语」和 GM 私下交谈，也可以和其他玩家私聊。玩家间的私聊不会写进剧情记录。"
+    },
+    "How this table is set up": {
+      "tour": "本桌设置"
+    },
+    "Settings holds the table's settings in the same named groups the campaign creator used, each saying what is set inside before you open it. Whoever steers the story changes them there and the change reaches everyone at once; everyone else can read them.": {
+      "tour": "「设置」沿用创建战役时的分组，每组都能在展开前看到当前选项。负责引导剧情的人可以修改设置，改动会立即对全桌生效。其他人可以查看。"
+    },
+    "On a phone the bar keeps the table and the tabs you use most. More lists the rest, the map, notes and settings among them, and lights up when one of them is waiting on you.": {
+      "tour": "手机导航栏会保留游戏桌和最常用的标签页。点「更多」可以找到地图、笔记、设置等其余页面。有事等你处理时，「更多」会亮起。"
+    },
+    "Dice": {
+      "tour": "骰子"
+    },
+    "Every roll is made by the server, never invented, and the latest one flashes up over the story with its total. This menu turns the tumbling 3D dice on or off, opens the editor for your own dice colours, and lets you choose who rolls your dice: the server, or you, on screen or with real dice.": {
+      "tour": "掷骰结果由服务器实际掷出，最新的点数和总值会在故事上方短暂显示。这里可以开关 3D 掷骰动画、自定义骰子颜色，也能选择由服务器代掷，或由你在屏幕上掷骰、使用实体骰子。"
+    },
+    "Join the call from here and talk to the table without another app. It stays up whichever panel you switch to.": {
+      "tour": "在这里加入通话，直接和全桌聊天。切换面板时通话也会保持连接。"
+    },
+    "Help, settings and the way home": {
+      "tour": "帮助、设置与返回首页"
+    },
+    "Help explains every button. On a phone it shares the table menu with narration, sound and the rulebook, each row saying what it does. The account menu beside it holds your characters, settings, log out, and, inside the app, the way back to its home screen.": {
+      "tour": "「帮助」里有每个按钮的说明。手机上，帮助、朗读、声音和规则书都在游戏桌菜单中，每一项都附有说明。旁边的账户菜单可以查看角色、打开设置或退出登录。在应用里还能从这里返回首页。"
+    },
+    "The workshop shelf": {
+      "tour": "工作坊列表"
+    },
+    "A workshop is a prep space with no players and no story running: maps, people, monsters, fights, tables and rules built on your own time, then brought into a campaign when the table sits down. Each one on this shelf stands alone.": {
+      "tour": "工作坊是你独自备团的地方，没有玩家加入，也不会推进剧情。你可以慢慢设计地图、人物、怪物、战斗、表格和规则，开团时再导入战役。各个工作坊相互独立。"
+    },
+    "Start a workshop": {
+      "tour": "新建工作坊"
+    },
+    "Name it and say what party it is built for. Every encounter budget and odds preview inside measures against that party, so difficulty readouts mean something before real characters exist.": {
+      "tour": "为工作坊取个名字，再设定一支预想中的队伍。遭遇预算和概率预览都会按这支队伍计算，角色还没建好也能估计难度。"
+    },
+    "Import a bundle": {
+      "tour": "导入整包"
+    },
+    "A bundle is a whole workshop as one file, exported from the Share tool here or on another server. A world exported from WorldForge opens the same way, whole: its entries become the Cast, places, factions and lore, and the rest lands in the workshop's WorldForge tool. Importing makes a new workshop of your own; nothing is written into a campaign.": {
+      "tour": "整包是通过「分享」从本服或其他服务器导出的完整工作坊文件。也可以直接打开 WorldForge 导出的世界。人物、地点、派系和设定会归入相应工具，其余内容在 WorldForge 中。导入会新建一个属于你的工作坊，现有战役不受影响。"
+    },
+    "Your workshops": {
+      "tour": "你的工作坊"
+    },
+    "Tap one to open it. Duplicate copies everything in it, board included, for a second version of the same region without risking the first.": {
+      "tour": "点一下打开工作坊。「创建副本」会连同棋盘一起复制全部内容，让你保留原版，另做一版同一区域。"
+    },
+    "Help and tours": {
+      "tour": "帮助与导览"
+    },
+    "Every tool inside a workshop has a written guide and a tour of its own. Open them from this button, or from the same button inside any tool.": {
+      "tour": "工作坊里的每种工具都有文字指南和专属导览。从这里或工具里的同一按钮都能打开。"
+    },
+    "Inside a workshop": {
+      "tour": "进入工作坊"
+    },
+    "Prep for a game, made before the table sits down. Whatever you make here lands in one tool, which says where it lives and what you can do with it, and reaches a table when a campaign brings the workshop in. Nothing has to be filled in before you play. Each tool opens with a short tour of its own the first time.": {
+      "tour": "在开团前，你可以先来这里备团。每件作品都有对应的工具，告诉你去哪里找、怎么用。把工作坊导入战役，就能在桌上使用这些内容。所有内容都可以留空，随时开玩。首次打开各个工具时会有简短导览。"
+    },
+    "Start from what you want": {
+      "tour": "从想做的东西开始"
+    },
+    "Create asks what you want to end up with (a fight, a battle map, an NPC, a monster, an item or a whole world), says where it will live, and opens the tool that makes it. Make it by hand or copy one that exists; with a text model on the server, Draft with AI and Draft a world from an idea are offered too.": {
+      "tour": "点「创建」，选择战斗、战斗地图、NPC、怪物、物品或整个世界。这里会告诉你成品存在哪里，并打开相应工具。可以亲手制作，也可以从已有内容复制。服务器配有文本模型时，还能「用 AI 起草」或「根据一个想法起草世界」。"
+    },
+    "Who it is built for": {
+      "tour": "为哪支队伍备团？"
+    },
+    "The stand-in party. Change the size or level and every fight in Encounters is rebudgeted against it. It stays pinned inside every tool.": {
+      "tour": "这是用来估算难度的队伍。修改人数或等级后，「遭遇」中的每场战斗都会重新计算预算。打开任何工具都能看到这支队伍。"
+    },
+    "The tools": {
+      "tour": "工作坊工具"
+    },
+    "WorldForge is the world's wiki: its people, places, factions and lore are the same records Cast, Region, Factions and Lore edit, and an entry can link to the stat block, item, battle map or fight it is about. Storyboard plans the arc. Party, Battle maps, Encounters, Bestiary, Homebrew and Tables each build one kind of thing the table plays with. Rules holds the house and variant rules. Plugin turns the workshop into a world pack; Share packs it all up as a bundle.": {
+      "tour": "WorldForge 是世界百科，与「人物」「区域」「派系」「设定」共用记录。条目可以关联数据卡、物品、战斗地图或战斗。「故事板」用来规划剧情。「队伍」「战斗地图」「遭遇」「生物图鉴」「自制内容」和「表格」各有用途。「规则」收纳自订规则和变体规则。「插件」可把工作坊制成世界包，「分享」可将全部内容打包导出。"
+    },
+    "How it reaches a table": {
+      "tour": "带到游戏桌上"
+    },
+    "A campaign brings a workshop in when it is created, from its lobby, or later from the table's Settings. You tick what comes, and the review says what each pick brings along: WorldForge brings the records it describes, and the hand-built monsters and items your prep uses are copied into that table's Bestiary and Homebrew. The campaign gets its own copy; the workshop keeps its own.": {
+      "tour": "创建战役时、在大厅里或开团后的「设置」里都可以导入工作坊。勾选内容后，确认页会列出一并导入的资料。WorldForge 会带上条目所指的记录，备团用到的自制怪物和物品会复制到本桌的「生物图鉴」和「自制内容」。战役和工作坊各留一份。"
+    },
+    "Rename, copy, delete": {
+      "tour": "改名、复制与删除"
+    },
+    "The pencil renames the workshop in place. The copy button duplicates it with everything inside. Delete is final for the workshop, though anything already imported into a campaign stays there.": {
+      "tour": "点铅笔可直接改名，点复制按钮可连同全部内容创建副本。工作坊删除后无法恢复，已经导入战役的内容会保留。"
+    },
+    "Reads a bundle file from another workshop or server into a new workshop of its own.": {
+      "tour": "从其他工作坊或服务器导出的整包文件，会在这里打开为一个新工作坊。"
+    },
+    "Guides and tours": {
+      "tour": "指南与导览"
+    },
+    "The help button opens a guide for every tool and replays any tour. It is on this page and inside each tool.": {
+      "tour": "点帮助按钮可查看各个工具的指南，重看任意导览。本页和每个工具里都有这个按钮。"
+    },
+    "Hop between tools": {
+      "tour": "切换工具"
+    },
+    "The rail switches tools without going back to the hub. The back link above it returns to the cards.": {
+      "tour": "直接在侧栏切换工具，无需先回到工作坊主页。点上方的返回链接，可回到工具卡片列表。"
+    },
+    "Create asks what you want to end up with (a person, a place, a monster, an item, a fight, a map or a whole world) and opens the tool that makes it, so a monster gets a stat block the table can fight and an item rules the sheet can use. Each can be made by hand or copied from one that exists; Draft with AI is offered where the server has a text model.": {
+      "tour": "点「创建」，选择人物、地点、怪物、物品、战斗、地图或整个世界，就会打开对应工具。做出的怪物有战斗用的数据卡，物品有角色卡能用的规则。你可以亲手制作或复制已有内容。服务器配有文本模型时，还能「用 AI 起草」。"
+    },
+    "A world from WorldForge": {
+      "tour": "从 WorldForge 导入世界"
+    },
+    "Open a WorldForge export and it joins this world: characters, places, factions, every other entry, their links, calendars, events, secrets and maps. Opening the same file again updates what is here rather than doubling it. A file that would not come in whole says what each scene would lose before anything is written.": {
+      "tour": "打开 WorldForge 导出文件，即可合并人物、地点、派系、其他条目及其关联，还有历法、事件、秘密和地图。再次打开同一文件会更新已有内容，避免重复。如果无法完整导入，写入前会逐个场景列出将丢失的内容。"
+    },
+    "Every entry is a record the table uses": {
+      "tour": "条目与游戏桌共用记录"
+    },
+    "A person here is in the Cast, a place in the Region's places, a faction in Factions and the rest in Lore, so a change in either tool shows in both. Open an entry to write it and link it to others, and to what the table plays with: a stat block or an item it is about, and for a place its battle maps and encounters. Add to a fight puts that exact monster into an encounter.": {
+      "tour": "人物归入「人物」，地点归入「区域」，派系归入「派系」，其余归入「设定」。在任一处修改，两边都会更新。打开条目可编辑正文、关联其他条目、数据卡或物品。地点还能关联战斗地图和遭遇。点「加入战斗」可将对应的怪物直接放入遭遇。"
+    },
+    "Draft a world from an idea": {
+      "tour": "根据一个想法起草世界"
+    },
+    "Write a line or two and a model drafts an outline: people, places, factions and lore, and a few creatures and items, each counted. Nothing is made until you tick rows. Creatures are built and checked in the Bestiary and items in Homebrew, each with a World entry linked to it, and a row that fails says why and can be retried on its own. Needs a text model, which an admin adds under Admin > Text model defaults.": {
+      "tour": "写一两句话，模型就会拟出大纲，列出人物、地点、派系和设定，以及少量生物和物品，逐类统计数量。勾选后才会创建。生物和物品分别在「生物图鉴」和「自制内容」中生成并校验，且各自关联一个世界条目。失败的行会说明原因，可以单独重试。管理员需先在「管理」的「文本模型默认设置」中配置文本模型。"
+    },
+    "Extract from your notes": {
+      "tour": "从笔记中提取"
+    },
+    "Paste notes you already have and the model lists what they name and how those things stand with each other; it never invents what the notes leave out. Nothing is written until you tick what to keep, a name the world already has is never rewritten, and the report after names anything not added, and why. Needs a text model, as Outline does.": {
+      "tour": "粘贴现有笔记，模型会列出其中提到的事物和彼此的关系，保留原文的空白。只有勾选要保留的内容才会写入，世界中已有的同名条目不会被改写。完成后会列出未添加的内容和原因。和起草大纲一样，这项功能需要文本模型。"
+    },
+    "Ask the world": {
+      "tour": "向世界提问"
+    },
+    "A question answered from this world only, hidden truths included. Each answer lists the passages it rests on, with where each one is and whether it is settled canon; an answer that cites nothing says to check it first. Needs a text model, as Outline does.": {
+      "tour": "只从这个世界的资料中寻找答案，包括隐藏的真相。每条回答都会列出依据、出处，以及相关内容是否已确定为正式设定。没有引用的回答会提醒你先核实。和起草大纲一样，这项功能需要文本模型。"
+    },
+    "The web": {
+      "tour": "关系网"
+    },
+    "Every link drawn as a web, a family tree read off the family words, and a chain of command read off the chain words. Switch to what people believe to see the world as the players will hear it.": {
+      "tour": "在关系网中查看全部关联，按亲属称谓生成家谱，或按上下级关系查看指挥体系。切换到人们相信的说法，就能看到玩家将会听到的世界。"
+    },
+    "The world's history": {
+      "tour": "世界历史"
+    },
+    "Calendars are reckonings with an offset, so a year in one reads in all of them. Events run in order, grouped by era, and anyone named outside their own lifetime is flagged. This dates the world's past: a campaign keeps its own clock, and an event here schedules nothing at the table.": {
+      "tour": "各套历法按纪元差换算，输入一个年份就能查看其他历法中的对应年份。事件按时代分组、依次排列，涉及尚未出生或已故人物的事件会标出。这里只记录世界的过去。战役有自己的时钟，这里的事件不会自动在游戏中触发。"
+    },
+    "The atlas": {
+      "tour": "地图集"
+    },
+    "Maps with a pin on each place that matters, maps inside maps, and regions drawn as shapes. Use a map as the Region backdrop, then place its pinned places on the playable Region; each then moves with its pin. Every change is reviewed before it is made, and a deleted map can be undone straight after. Players see a map only once you show it to the party, and then only its shown pins and regions.": {
+      "tour": "为重要地点加标记，在地图里嵌套地图，或画出区域边界。可把地图用作「区域」的背景，再将标记的地点放到可玩的区域地图上，地点会跟随标记移动。每次改动都能先预览，刚删除的地图也可以立即撤销删除。玩家只能看到你向队伍展示的地图，以及其中已公开的标记和区域。"
+    },
+    "Secrets": {
+      "tour": "秘密"
+    },
+    "What the secret is, whom it is about and who keeps it. The AI GM is told the ones the party has not learned, so a keeper can let one slip. In a campaign's World tab, Reveal to the party writes it into the players' lore as they learn it and marks it learned.": {
+      "tour": "记下秘密的内容、牵涉的人和知情者。AI GM 会得知队伍尚未发现的秘密，这样知情者就可能说漏嘴。队伍获悉秘密后，在战役的「世界」页向队伍揭示，即可写入玩家可读的设定并标为已知。"
+    },
+    "Still to write": {
+      "tour": "待补条目"
+    },
+    "Reads the whole world for names nothing answers to yet. Keep one as a stub, write it as an entry, or dismiss it for good.": {
+      "tour": "查找整个世界里还没有对应条目的名字。可以先留个空条目，直接写成完整条目，或永久忽略。"
+    },
+    "World health": {
+      "tour": "检查世界设定"
+    },
+    "One list of what the world's own dates, links and fields show to be wrong or unfinished, found without AI: someone who dies before being born, a child older than a parent, a person in an event outside their own life, a place nobody lives in, a faction with no members, a secret nobody keeps. The number on the tab counts the contradictions. Open an entry from its row and fix it there, and the row leaves the list; nothing in this view changes the world.": {
+      "tour": "根据日期、关联和字段找出矛盾与遗漏，无需 AI。例如人物去世早于出生、子女年长于父母、事件发生在当事人出生前或去世后、地点无人居住、派系没有成员，或秘密无人知晓。标签上的数字是矛盾数量。从列表打开条目并修正，对应提示就会消失。仅查看列表不会改动世界。"
+    },
+    "Types and fields": {
+      "tour": "类型与字段"
+    },
+    "Make the types your world needs and the fields each keeps: text, a number, a pick from a list, or a year. A year can mark a birth or a death; any field can be yours alone.": {
+      "tour": "按世界需要创建条目类型，为每种类型设置文本、数字、列表选项或年份字段。年份可以表示出生或去世时间，任何字段都能设为仅自己可见。"
+    },
+    "Back to WorldForge": {
+      "tour": "导回 WorldForge"
+    },
+    "Saves this world as a WorldForge file, pictures and all. When the storyboard holds more than a file can carry (a card's kind, its routes, its fight), it first lists what each card would lose and offers a workshop bundle, which carries all of it.": {
+      "tour": "将整个世界连同图片保存为 WorldForge 文件。如果文件装不下故事板的卡片类型、路线或战斗等信息，系统会先逐张列出会丢失的内容，并提供能完整保留这些内容的工作坊整包。"
+    },
+    "The guide": {
+      "tour": "查看指南"
+    },
+    "Help opens the written guide for this tool and replays this tour.": {
+      "tour": "点「帮助」可以阅读本工具的文字指南，也可以重看这段导览。"
+    },
+    "Add a card": {
+      "tour": "添加卡片"
+    },
+    "Pick what kind of thing it is (a scene, a fight, a place, a person, a payoff) and give it a title. Cards are the plan of the adventure.": {
+      "tour": "选择场景、战斗、地点、人物或伏笔揭晓等类型，再起个标题。把这些卡片放在一起，就有了冒险的蓝图。"
+    },
+    "The board": {
+      "tour": "故事板"
+    },
+    "Tap a card to write it up and link it to the material in the other tools: which NPC, which map, which prepared fight, which place. Linking is by dropdown, so a card never points at something that is not there.": {
+      "tour": "点卡片填写内容，并从下拉列表关联其他工具中已有的 NPC、地图、预设战斗或地点。这样，每个关联都能找到对应的资料。"
+    },
+    "What the board is missing": {
+      "tour": "故事板还缺什么？"
+    },
+    "Counted, not guessed: a fight with no map, a payoff with no scene before it. Each line has a button that adds the card.": {
+      "tour": "这里会列出实际缺项，比如战斗缺少地图，或伏笔揭晓前没有铺垫场景。每行都可以直接补上相应的卡片。"
+    },
+    "What it becomes": {
+      "tour": "导入预览"
+    },
+    "The preview of what the board turns into when imported into a campaign: lore, quests, prepared fights, GM notes and the story arc.": {
+      "tour": "提前查看故事板导入战役后会生成哪些设定、任务、预设战斗、GM 笔记和剧情线。"
+    },
+    "The pregens": {
+      "tour": "预设英雄"
+    },
+    "Sheets ready for anyone who sits down without a character. A level that differs from the stand-in party is flagged so the budgets stay honest.": {
+      "tour": "没有角色的玩家可以直接选用这些角色卡。与预想队伍等级不符的角色会标出，方便你核对遭遇预算。"
+    },
+    "Let the AI GM draft them": {
+      "tour": "让 AI GM 起草英雄"
+    },
+    "No time to build? The AI GM reads this adventure and proposes a hero for each seat of the party set above, and the builder's own rules make every sheet at that party's level. Drafts arrive unoffered, marked as drafted until you edit them: look them over, then tick the ones players may take.": {
+      "tour": "没空建卡？AI GM 会读完冒险内容，为上方队伍的每个席位构思一名英雄。建卡工具会按规则生成对应等级的角色卡。草稿默认不向玩家开放，编辑前会保留草稿标记。先检查，再勾选玩家可以选用的英雄。"
+    },
+    "Add to the roster": {
+      "tour": "添加队员"
+    },
+    "Pick a character from your library, or build a new one and come back. Pregens travel inside the bundle when you share the workshop.": {
+      "tour": "从角色库挑选，或先创建新角色再回来。分享工作坊时，预设英雄会一同打包。"
+    },
+    "A new map": {
+      "tour": "新建地图"
+    },
+    "Open this to make one. Name it first; nothing here reaches a table until you put it there.": {
+      "tour": "从这里开始，先为地图命名。等你把它放到游戏桌上，玩家才会用到它。"
+    },
+    "Roll, draw or import": {
+      "tour": "随机生成、绘制或导入"
+    },
+    "Roll one generates a layout from the size and a hint. Blank rock and Blank ground start empty for painting. Import reads a Universal VTT file from Dungeondraft and its neighbours.": {
+      "tour": "按尺寸和提示随机生成布局，也可以从空白岩层或空白地面开始绘制。导入功能支持 Dungeondraft 等工具导出的 Universal VTT 文件。"
+    },
+    "The drawer": {
+      "tour": "地图库"
+    },
+    "Every prepared map. Tap one to open the editor: paint terrain, stamp props, place lights, doors, labels and bystanders, hang a backdrop picture, and set the sound the map makes.": {
+      "tour": "准备好的地图都在这里。点一张进入编辑器，绘制地形、摆放道具、布置光源和门、添加标注与旁观者，还可以设置背景图和地图音效。"
+    },
+    "The overworld": {
+      "tour": "世界地图"
+    },
+    "Drag to pan, scroll or pinch to zoom. Places appear to the party as they discover them; you see all of them.": {
+      "tour": "拖动平移，滚轮或双指捏合缩放。你能看到所有地点，队伍发现一处，才会看到一处。"
+    },
+    "The modes": {
+      "tour": "编辑模式"
+    },
+    "Add a pin, place the party, move a place, paint terrain, claim land for a kingdom, draw a road, river or border, write a label, or erase. Pick a mode, then tap the map.": {
+      "tour": "添加标记、放置队伍、移动地点、绘制地形、划定王国领土、画道路河流和边界、写标注或擦除。先选模式，再点地图。"
+    },
+    "Pictures and files": {
+      "tour": "图片与文件"
+    },
+    "Hang a picture in place of the tiles, read in a map from Azgaar's Fantasy Map Generator, or save the region as a PNG. A WorldForge Atlas map can be the backdrop too: use it from the Atlas, then place the places pinned on it here; each then moves with its pin.": {
+      "tour": "可以用图片替代地块，从 Azgaar 奇幻地图生成器导入地图，或将区域保存为 PNG。也可以在 WorldForge 地图集中选一张作为背景，再将标记的地点放到这里。地点会随标记移动。"
+    },
+    "Shape the region": {
+      "tour": "塑造区域"
+    },
+    "Describe the land in a sentence and let it set the dials, roll a fresh world, or add named places by hand.": {
+      "tour": "用一句话描述这片土地，自动调整生成参数。也可以随机生成新世界，或手动添加有名字的地点。"
+    },
+    "How hard is this?": {
+      "tour": "难度如何？"
+    },
+    "Weigh a roster before saving it. The readout is the same maths the engine enforces at the table, and every number shows its parts.": {
+      "tour": "保存前先衡量敌方阵容的强度。这里和实际战斗使用相同的计算规则，每个数值都能查看计算过程。"
+    },
+    "Pick the monsters": {
+      "tour": "挑选怪物"
+    },
+    "Search what this world holds, the catalogue and your own bestiary, and the pick lands in the roster. Typing works too: one per line, optional x4.": {
+      "tour": "从世界资料、资料库和自己的生物图鉴里搜索，选中后即可加入阵容。也可以直接输入，每行一种，数量可写成 x4。"
+    },
+    "Prepared fights": {
+      "tour": "预设战斗"
+    },
+    "Each card carries its difficulty against the stand-in party and the map it opens on. Test fight plays it on a table only you can see, with the stand-ins or characters you pick.": {
+      "tour": "每张卡片都列出预想队伍面对的难度和开战时使用的地图。点「试打」，在只有你能看到的桌上，用预想队伍或自选角色试打一场。"
+    },
+    "A new encounter": {
+      "tour": "新建遭遇"
+    },
+    "Opens the editor for a fight.": {
+      "tour": "打开战斗编辑器。"
+    },
+    "The roster": {
+      "tour": "敌方阵容"
+    },
+    "Search and pick monsters here; each pick is appended below, where you can still change the counts by hand.": {
+      "tour": "在这里搜索并选择怪物。选中的怪物会依次加入下方列表，数量仍可手动调整。"
+    },
+    "On which map": {
+      "tour": "选择战斗地图"
+    },
+    "A prepared map from the drawer, or the generator's choice. With a map chosen you can place each creature and the party's entrance on it below.": {
+      "tour": "从地图库中选择准备好的地图，也可以交给生成器决定。选好后，可在下方布置每个生物的位置和队伍的入场点。"
+    },
+    "Prepare it": {
+      "tour": "备好战斗"
+    },
+    "Saves the fight. It is one button at the table from then on.": {
+      "tour": "保存这场战斗。之后在游戏桌上点一下就能开战。"
+    },
+    "Find a person": {
+      "tour": "查找人物"
+    },
+    "By name or alias. The list also fills itself in as the party meets people at the table.": {
+      "tour": "按姓名或别名查找。队伍在冒险中遇见的人也会自动加入列表。"
+    },
+    "Someone new": {
+      "tour": "新建人物"
+    },
+    "Opens the editor for a person.": {
+      "tour": "打开人物编辑器。"
+    },
+    "Who they are": {
+      "tour": "人物档案"
+    },
+    "Name, role, attitude to the party and where they are found; the role and the place are dropdowns you can also type into. Below that, their personality, what they want, and how they feel about everyone else.": {
+      "tour": "填写姓名、身份、对队伍的态度和出没地点。身份和地点既可从下拉列表选择，也可直接输入。在下方记录性格、愿望以及对其他人的看法。"
+    },
+    "Save them": {
+      "tour": "保存人物"
+    },
+    "Keeps the person. Once saved you can add a face, set them aside, or duplicate them.": {
+      "tour": "保存后可以添加头像、暂时搁置这个人物，或创建副本。"
+    },
+    "Name a power": {
+      "tour": "建立派系"
+    },
+    "A faction is who it is to the table and what it wants. What the table knows of them is for everyone; what they want is kept from players, though the AI GM is told it, and in a campaign it moves on in the background as chapters close.": {
+      "tour": "写下这个派系在本桌的身份和目标。队伍已知的情报对所有人公开，目标则对玩家保密，只有 AI GM 会获知。战役中每当章节结束，派系都会在幕后推进自己的计划。"
+    },
+    "Where the party stands": {
+      "tour": "队伍与派系的关系"
+    },
+    "The pips set how the party stands with each faction. Each one is also an entry in WorldForge, where its members, seat and ties are written: edit a faction and World entry opens it.": {
+      "tour": "点圆点设置队伍与各派系的关系。每个派系在 WorldForge 中都有条目，记录成员、驻地和各方关系。编辑派系时点「世界条目」即可打开。"
+    },
+    "Build a monster": {
+      "tour": "创建怪物"
+    },
+    "Open this to start one.": {
+      "tour": "从这里开始设计一只怪物。"
+    },
+    "From a baseline or from the books": {
+      "tour": "从基础数据或现有怪物起步"
+    },
+    "Name it and pick a challenge rating for a baseline block, or search for a catalogue monster to start from and change what you like.": {
+      "tour": "取个名字，选择挑战等级，生成基础数据卡。也可以搜索资料库里的怪物，挑一个作为底稿再修改。"
+    },
+    "Your monsters": {
+      "tour": "你的怪物"
+    },
+    "Tap one to open the full stat block: abilities, attacks, traits, senses, spells, and a kit that assembles it from ancestry, class and gear. The rating is derived for you and shows its working. Give it a World entry to tie it to your setting, and add it to a fight in Encounters. Monsters belong to your account and follow you into every workshop; a campaign that brings in prep using one gets its own copy, and the workshop's bundle carries it to other servers.": {
+      "tour": "点开完整数据卡，查看属性、攻击、特质、感官和法术，也可用血统、职业和装备组合怪物。系统会计算挑战等级并列出过程。创建世界条目可关联设定，在「遭遇」里可将它加入战斗。怪物保存在你的账户中，所有工作坊都能用。导入相关备团资料的战役会得到独立副本，工作坊整包也能将它带到其他服务器。"
+    },
+    "What kind": {
+      "tour": "选择类型"
+    },
+    "Items, spells, feats, backgrounds, species, classes, subclasses and hazards. Each kind writes the fields the character builder and the engine already read.": {
+      "tour": "可制作物品、法术、专长、背景、种族、职业、子职和危险。每种类型都使用建卡工具和游戏引擎能读取的字段。"
+    },
+    "Find one of yours": {
+      "tour": "查找自制内容"
+    },
+    "By name, within the kind you have open.": {
+      "tour": "在当前类型中按名称搜索。"
+    },
+    "Make one": {
+      "tour": "新建内容"
+    },
+    "Opens the editor for that kind.": {
+      "tour": "打开当前类型的编辑器。"
+    },
+    "Start from the books": {
+      "tour": "从现有资料起步"
+    },
+    "Search the content pack and copy a row in, then change one number instead of retyping nine fields. Everything is checked against the ruleset as you type.": {
+      "tour": "搜索资料包，复制一条记录，再修改需要的数值，省去逐项重填的工夫。输入时会按规则集实时检查。"
+    },
+    "Keep it": {
+      "tour": "保存作品"
+    },
+    "Saves the piece. A finding marked as an error blocks saving until it is fixed. An item can then be given a World entry; one a World entry links to is copied into a campaign that brings that world in, and the workshop's bundle can carry your whole shelf.": {
+      "tour": "标为错误的问题必须修复后才能保存。保存的物品可以关联世界条目。导入世界时，条目关联的物品也会复制到战役中。分享工作坊整包时，还能带上全部自制内容。"
+    },
+    "Search the lore": {
+      "tour": "搜索设定"
+    },
+    "By title, body or tag.": {
+      "tour": "按标题、正文或标签搜索。"
+    },
+    "A new table": {
+      "tour": "新建表格"
+    },
+    "Opens the editor.": {
+      "tour": "打开编辑器。"
+    },
+    "Category and title": {
+      "tour": "分类与标题"
+    },
+    "Geography, factions, history and the rest. The category is what the search tool at the table filters by.": {
+      "tour": "选择地理、派系、历史等分类。游戏桌上的搜索工具会按这个分类筛选。"
+    },
+    "The entry": {
+      "tour": "条目正文"
+    },
+    "Markdown is fine. Pinned entries reach the narrator every turn; the rest are retrieved when relevant.": {
+      "tour": "可以使用 Markdown。旁白每回合都会收到置顶条目，其他条目只在相关时检索。"
+    },
+    "Link another entry": {
+      "tour": "关联其他条目"
+    },
+    "Pick an entry and a [[link]] to it lands where the cursor is. Links open the other entry when read.": {
+      "tour": "选择条目后，光标处会插入指向它的 [[链接]]。阅读时点链接即可打开对应条目。"
+    },
+    "Add it": {
+      "tour": "添加条目"
+    },
+    "Saves the entry. Choose whether the table reads it or only you do, and attach a picture to make it a handout.": {
+      "tour": "保存条目，选择全桌可见或仅自己可见。附上图片，还可以把它做成发给玩家的资料。"
+    },
+    "Shops": {
+      "tour": "商店"
+    },
+    "Below the entries is the Market. Open a shop, say where it stands and who keeps it, and stock its shelf from the content pack or line by line. A campaign that brings this workshop in gets the shops with their shelves.": {
+      "tour": "条目下方是市场。开一家商店，写明地点和店主，再从资料包选择商品或逐行录入。导入工作坊时，商店和货架上的商品会一同进入战役。"
+    },
+    "A new theme": {
+      "tour": "新建主题"
+    },
+    "Start from any built-in theme. Yours begins as a copy of it, and you change only what you like.": {
+      "tour": "选择一个内置主题作为起点。在它的副本上，只改你想改的部分。"
+    },
+    "Your tables": {
+      "tour": "你的表格"
+    },
+    "Each card shows what die it rolls on and whether every number is covered. Roll writes an ordinary roll everyone sees; what the row says comes back to you alone.": {
+      "tour": "每张卡片都显示使用哪种骰子，以及是否涵盖全部点数。掷骰时，全桌都能看到正常的掷骰记录，只有你能看到对应行的内容。"
+    },
+    "Look up a monster": {
+      "tour": "查阅怪物"
+    },
+    "A stat block from the catalogue, for reference while you write.": {
+      "tour": "写作时可以在这里查阅资料库中的怪物数据卡。"
+    },
+    "The rows": {
+      "tour": "填写表格"
+    },
+    "One row per line, with a range or a weight. Paste a table straight out of a book. The line under the box reports gaps and overlaps as you type.": {
+      "tour": "每行写一项，注明点数范围或权重。也可以直接从书中粘贴表格。输入框下方会实时提示遗漏或重叠的范围。"
+    },
+    "A row that is a thing": {
+      "tour": "引用工作坊内容"
+    },
+    "Pick what kind of thing (another table, a monster, an item, a person, a lore entry) and then the thing itself from what this workshop holds. The row is written for you.": {
+      "tour": "先选择类型，例如另一张表格、怪物、物品、人物或设定条目，再从工作坊中选出具体内容。系统会自动填好这一行。"
+    },
+    "Save table": {
+      "tour": "保存表格"
+    },
+    "Draw without replacement turns it into a deck: a rumour heard once is not heard again.": {
+      "tour": "选择「不放回抽取」后，这张表就像一副牌，抽过的传闻不会再出现。"
+    },
+    "Saved rulesets": {
+      "tour": "已保存的规则集"
+    },
+    "A ruleset is variant rules and house rulings kept as one thing, reusable across campaigns. Open one to see what applying it here would change.": {
+      "tour": "把变体规则和自订裁定保存为一套规则，多个战役都能复用。打开规则集即可预览在这里应用后会有哪些变化。"
+    },
+    "Save these rules": {
+      "tour": "保存这组规则"
+    },
+    "Keeps the rules below as a ruleset you can apply anywhere.": {
+      "tour": "将下方规则存为规则集，方便在其他地方使用。"
+    },
+    "Variant rules": {
+      "tour": "变体规则"
+    },
+    "Switches the engine honours: flanking, rest lengths and the rest.": {
+      "tour": "在这里设置夹击、休息时长等选项，游戏引擎会按这些规则运行。"
+    },
+    "Written rules, grouped by heading. The narrator retrieves only the relevant sections each turn; pin one to include it always.": {
+      "tour": "按标题分组撰写规则。旁白每回合只检索相关段落，置顶的段落则每回合都会带上。"
+    },
+    "The parts of a world pack": {
+      "tour": "世界包的组成"
+    },
+    "A pack is a name mapping over the rules: the world's own races, classes, spells, gear and monsters, plus its factions, places, hooks and pictures. Each part is a tab here.": {
+      "tour": "世界包为规则中的种族、职业、法术、装备和怪物指定世界专属的名称，还包含派系、地点、冒险引子和图片。每一类都有独立的标签页。"
+    },
+    "Walks through the identity of the world one question at a time: what it is called, whose setting it stands on, its genre and how the narrator should sound. Come back to it any time.": {
+      "tour": "逐一回答问题，确定世界的名称、所依据的设定及其作者、题材和旁白风格。随时都能回来继续。"
+    },
+    "Pull from this workshop": {
+      "tour": "从工作坊导入"
+    },
+    "Reads the lore, places, hook cards and cast you already built here into the pack's setting lists. It adds; it never overwrites what you wrote by hand.": {
+      "tour": "将这里已有的设定、地点、冒险引子卡和人物添加到世界包的设定列表中，保留你手写的内容。"
+    },
+    "Check, download, install": {
+      "tour": "检查、下载与安装"
+    },
+    "The Publish tab lists what is missing, then hands you the pack as one file. An admin can install it straight onto this server.": {
+      "tour": "「发布」页会列出缺项，补齐后即可将世界包下载为单个文件。管理员也可以直接在本服务器安装。"
+    },
+    "Name the bundle": {
+      "tour": "为整包命名"
+    },
+    "Name, a line about it, author and version. The rights holder line turns the notice into a proper non-affiliation disclaimer when the world is built on somebody else's setting.": {
+      "tour": "填写名称、一句话简介、作者和版本。如果世界基于他人的设定，填上权利人，就能在声明中写明双方没有隶属或关联关系。"
+    },
+    "Download or compile": {
+      "tour": "下载或编译"
+    },
+    "Download bundle writes everything here as one file another server can import: every tool's records, the WorldForge world, pictures within the size caps, and your hand-built monsters and homebrew (all of your shelf, or only what this workshop uses). Compile a world pack builds a draft pack and lists what a pack leaves out that the bundle carries.": {
+      "tour": "下载整包可将所有工具的记录、WorldForge 世界、大小符合限制的图片、自制怪物和自制内容存成一个文件，供其他服务器导入。自制内容可选全部或仅限本工作坊用到的部分。编译世界包会生成草稿，并列出只有整包能保留的内容。"
+    },
+    "A new entry": {
+      "tour": "新建条目"
     }
   },
   "plurals": {
