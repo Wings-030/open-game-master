@@ -155,8 +155,10 @@ carries Wizards' attribution statement in English after the Chinese:
 > available at https://creativecommons.org/licenses/by/4.0/legalcode.
 
 The interface's own Chinese (`src/lib/i18n/zh.json`) began as the same
-contributor's translation and was corrected by a machine pass; it is under
-the project's own license.
+contributor's translation and was corrected by a machine pass. The additional
+tour, waiting, interface and starter adventure translations were generated
+from the project's English text with AI assistance and have not been fully
+reviewed by a human translator. These texts are under the project's own license.
 
 The Turkish edition (`src/lib/rulebook/srd-5.1-tr.json`) translates the
 bundled English SRD 5.1 (Wizards of the Coast publishes no Turkish SRD 5.1).
