@@ -482,8 +482,8 @@
     "Copy this workshop and everything in it": "复制这个工作坊及其中的一切",
     "Nothing on the bench yet. A workshop is yours alone, and nothing in it reaches a table until you bring it in.": "工作坊还是空的。你可以在这里独自备团，导入战役后玩家才能看到相应内容。",
     "Join with a room code": "用房间代码加入",
-    "Join by sigil": "用印记加入",
-    "A friend running a table gives you an eight-letter sigil.": "向主持人索取由 8 个字母组成的邀请码。",
+    "Join by sigil": "用房间代码加入",
+    "A friend running a table gives you an eight-letter sigil.": "输入开团的朋友发给你的 8 位房间代码。",
     "Room code": "房间代码",
     "Joining...": "正在加入...",
     "Join": "加入",
@@ -494,8 +494,8 @@
     "Not now": "暂不",
     "A one-evening adventure": "一晚即可玩完的冒险",
     "Loading the adventure...": "正在载入冒险...",
-    "Ready-made heroes, picked in the lobby": "现成的英雄，在大厅中挑选",
-    "Level 1, three beats, one sitting. The AI narrates; you steer from the lobby's settings if you like. Friends join with the room code the lobby shows.": "1 级，三个节拍，一次玩完。AI 负责旁白；如果你愿意，可以在大厅的设置中掌舵。朋友用大厅显示的房间代码加入。",
+    "Ready-made heroes, picked in the lobby": "预设英雄，可在大厅挑选",
+    "Level 1, three beats, one sitting. The AI narrates; you steer from the lobby's settings if you like. Friends join with the room code the lobby shows.": "从 1 级开始，三幕故事，一次玩完。由 AI 讲述故事，你可以在大厅调整设置，引导剧情走向。朋友用大厅里的房间代码就能加入。",
     "Play solo": "单人游戏",
     "Host for friends": "为朋友开团",
     "Could not start the adventure.": "无法开始冒险。",
@@ -564,7 +564,7 @@
     "From {title}": "来自 {title}",
     "None brought in": "未导入任何内容",
     "{count} on": "已开启 {count} 项",
-    "You'll drop into the lobby next to share an invite code and ready up.": "接下来将进入大厅，你可以分享邀请码并做好开团准备。",
+    "You'll drop into the lobby next to share an invite code and ready up.": "接下来会进入大厅，你可以分享房间代码，准备开团。",
     "You'll drop into the lobby next to ready up.": "接下来你会进入大厅并准备就绪。",
     "A solo adventure needs the AI storyteller, and this server does not have one. Ask the server owner to set up an AI backend first.": "单人冒险需要 AI 讲述者，而此服务器没有。请先让服务器所有者设置 AI 后端。",
     "The campaign is made, but part of what you chose for it did not come in:": "战役已创建，但你为它选择的部分内容没有带入：",
@@ -3503,7 +3503,7 @@
     "Asked by the table": "跑团桌提出的",
     "Only you": "仅你可见",
     "From the record": "来自记录",
-    "Seen by": "已见于",
+    "Seen by": "可见范围",
     "My sheet": "我的角色卡",
     "Sheet": "角色卡",
     "Just me": "仅自己",
@@ -3554,7 +3554,7 @@
     "The GM could not answer.": "GM 无法回答。",
     "Act in the world. The GM narrates what happens.": "在世界中行动。GM 会叙述发生的一切。",
     "Speak in character. Sent as dialogue in quotes.": "以角色身份说话。以引号中的对白发送。",
-    "Table talk. The GM does not respond, and it works even when the floor is locked.": "场外交流。GM 不会回应，即使发言权被锁定也能使用。",
+    "Table talk. The GM does not respond, and it works even when the floor is locked.": "玩家之间的场外交流。GM 不会回应，暂停行动时也能聊天。",
     "Party lead only. Send the GM an authoritative story direction.": "仅限队伍领袖。向 GM 发出权威的故事指引。",
     "Game Master only. Write the passage the table reads.": "仅限主持人。撰写跑团桌上要阅读的段落。",
     "Do": "行动",
@@ -4572,7 +4572,7 @@
     "{name} has fallen": "{name} 已倒下",
     "Bring in a new hero": "带入新英雄",
     "Bring in a new hero to keep playing. They join at level {level}, and the GM writes them in.": "带入一名新英雄继续游玩。他们将以 {level} 级加入，并由 GM 写入故事。",
-    "Ready-made hero": "预设角色",
+    "Ready-made hero": "预设英雄",
     "A finished character, playing in a minute. It joins your library too.": "选一个现成角色立即开玩，也会加入你的角色库。",
     "Fastest": "最快",
     "Build your own": "创建新角色",
@@ -4759,7 +4759,7 @@
     "Could not change the setting.": "无法更改设置。",
     "Your hero is ready. Begin whenever you like.": "你的英雄已准备好。随时可以开始。",
     "Next: choose your hero, then begin.": "接下来：选好英雄，然后开始。",
-    "Next: choose your hero. A ready-made one has you playing in a minute.": "接下来：选择你的英雄。选一个现成的，一分钟就能开玩。",
+    "Next: choose your hero. A ready-made one has you playing in a minute.": "接下来选一位英雄。选用预设英雄，一分钟就能开玩。",
     "Next: ready up when the table is set. The adventure is yours to open.": "接下来：跑团桌布置好后点击准备。冒险由你来开启。",
     "Next: ready up when you are set.": "接下来：准备好后点击准备。",
     "Everyone is ready. Begin the adventure.": "所有人都已准备好。开始冒险吧。",
@@ -4816,8 +4816,8 @@
     "Join \"{title}\" on Open Game Master": "加入 Open Game Master 上的“{title}”",
     "Join my campaign on Open Game Master": "加入我在 Open Game Master 上的战役",
     "my campaign": "我的战役",
-    "Generate a new invite code? Every link and QR shared so far stops working.": "生成新的邀请代码？到目前为止分享的所有链接和 QR 都会失效。",
-    "Could not regenerate the invite code.": "无法重新生成邀请代码。",
+    "Generate a new invite code? Every link and QR shared so far stops working.": "要生成新的房间代码吗？之前分享的链接和二维码都会失效。",
+    "Could not regenerate the invite code.": "无法重新生成房间代码。",
     "Invite players": "邀请玩家",
     "While you are sharing, a friend can type this code into the app and land here.": "分享期间，朋友可以在应用中输入此代码并来到这里。",
     "Copy link": "复制链接",
@@ -6807,7 +6807,7 @@
     "One character each": "每人一个角色",
     "A player may build more than one; press again to field them all at once (solo tables)": "玩家可以创建多个角色；再按一次可让他们全部同时上场（单人跑团桌）",
     "Mid-game joining": "中途加入",
-    "New players can use the invite code after the start": "开始后，新玩家仍可使用邀请代码加入",
+    "New players can use the invite code after the start": "开始后，新玩家仍可使用房间代码加入",
     "Held responses": "暂缓回应",
     "Nobody acts until the party lead opens the floor": "在队伍负责人开放发言之前，没有人行动",
     "Multiclassing": "兼职",
@@ -7557,7 +7557,7 @@
     "Companions object, warn and set ultimatums, and stay whatever happens.": "同伴会反对、警告并下最后通牒，但无论发生什么都会留下。",
     "Pushed past their breaking point, a companion walks out, slips away or reports the party.": "被逼过了底线时，同伴会愤然离开、悄悄溜走，或者举报队伍。",
     "As Leave, and a companion past their breaking point may turn on the party in a fight.": "与“离开”相同，并且越过底线的同伴可能在战斗中倒戈对付队伍。",
-    "Allow new players to join with the invite code after the adventure starts": "冒险开始后，允许新玩家使用邀请代码加入",
+    "Allow new players to join with the invite code after the adventure starts": "冒险开始后，允许新玩家使用房间代码加入",
     "Mid-game joining open": "中途加入已开放",
     "Mid-game joining closed": "中途加入已关闭",
     "After each GM narration, players cannot act until you allow responses. OOC stays open.": "每次 GM 旁白之后，在你允许回应之前，玩家无法行动。OOC 保持开放。",
@@ -7655,7 +7655,7 @@
     "Lead only": "仅限领队",
     "You steer this table.": "由你掌舵这张跑团桌。",
     "Invites": "邀请",
-    "Allow new players to join with the invite code mid-game": "允许新玩家在游戏中途用邀请代码加入",
+    "Allow new players to join with the invite code mid-game": "允许新玩家使用房间代码中途加入",
     "Joining open": "开放加入",
     "Joining closed": "已关闭加入",
     "Copy the invite link": "复制邀请链接",
@@ -8070,7 +8070,7 @@
     "One ally the GM plays is not listed here: whoever runs the story brings them in from the party panel, under Build a companion.": "有一位由 GM 扮演的盟友未列在这里：主持故事的人可以在队伍面板的“构建同伴”中把他们加入。",
     "{count} allies the GM plays are not listed here: whoever runs the story brings them in from the party panel, under Build a companion.": "有 {count} 位由 GM 扮演的盟友未列在这里：主持故事的人可以在队伍面板的“构建同伴”中把他们加入。",
     "Back to every hero": "返回所有英雄",
-    "In a hurry? Take a ready-made hero": "赶时间？选一位现成的英雄",
+    "In a hurry? Take a ready-made hero": "想马上开玩？选一位预设英雄",
     "Save changes": "保存更改",
     "Replace your character": "替换你的角色",
     "Pregens your GM offers": "你的 GM 提供的预设角色",
@@ -8079,7 +8079,7 @@
     "Taken by {name}.": "已被{name}选走。",
     "Pregens from your adventures": "来自你的冒险的预设角色",
     "Heroes a workshop or an imported adventure was written for.": "为某个工作坊或导入的冒险编写的英雄。",
-    "Ready-made heroes": "现成的英雄",
+    "Ready-made heroes": "预设英雄",
     "Help me build": "引导创建",
     "Answer a few questions and get a hero suggested for you.": "回答几个问题，获得为你推荐的英雄。",
     "Build a new character": "构建新角色",
@@ -8434,7 +8434,7 @@
     "Discord sign-in failed. Try again.": "Discord 登录失败。请重试。",
     "Signups are disabled on this server.": "此服务器已禁用注册。",
     "This server needs an invite code to create an account.": "此服务器需要邀请码才能创建账户。",
-    "That invite code is not valid (or has been used up).": "该邀请码无效（或已被用完）。",
+    "That invite code is not valid (or has been used up).": "邀请码无效或已用完。",
     "This server has no accounts yet. Create the admin account with a password and the setup code from the server log, then link Discord in settings.": "此服务器还没有账户。请用密码和服务器日志中的设置代码创建管理员账户，然后在设置中关联 Discord。",
     "Create account": "创建账户",
     "Log in or create an account": "登录或创建账户",
@@ -8445,7 +8445,7 @@
     "Your name at this table": "你在这张桌子上的名字",
     "Choose a name": "选择名称",
     "Setup code": "设置代码",
-    "Invite code": "邀请代码",
+    "Invite code": "邀请码",
     "This server has no accounts yet. The first one becomes its admin; the setup code came with the link from the server log.": "此服务器还没有账户。第一个创建的会成为管理员；设置代码随服务器日志中的链接一起提供。",
     "This server has no accounts yet. The first one becomes its admin and needs the one-time setup code printed in the server log, or open the link printed beside it.": "此服务器还没有账户。第一个创建的会成为管理员，需要服务器日志中打印的一次性设置代码，或者打开其旁边打印的链接。",
     "This server has no accounts yet. The first one becomes its admin and needs the one-time setup code from the server log: run ": "此服务器还没有账户。第一个创建的会成为管理员，需要服务器日志中的一次性设置代码：请运行 ",
@@ -12188,14 +12188,14 @@
     "Remove this player from the table for good; their character goes with them": "将此玩家永久移出跑团桌；其角色随他们一起离开",
     "Let them rejoin": "允许他们重新加入",
     "Let them rejoin: {name}": "允许他们重新加入：{name}",
-    "Let {name} use the table's invite code again": "允许{name}再次使用跑团桌的邀请码",
+    "Let {name} use the table's invite code again": "允许{name}再次使用本桌的房间代码",
     "Played by {name}": "由{name}扮演",
     "Change {name}'s numbers or move an item to someone in the party": "调整{name}的数值，或把物品转交给队伍中的某人",
-    "The invite code is closed to them": "邀请码对他们已关闭",
+    "The invite code is closed to them": "对方已无法使用房间代码加入",
     "The invite code will not let {name} back in until you allow it, from the Gone list.": "在你从“已离开”列表中允许之前，邀请码不会让{name}重新加入。",
     "Their character keeps everything it carries. If the party needs something from its pack, you can still move it afterwards: open Adjust on the character in the Gone list.": "他们的角色保留其携带的一切。如果队伍需要其背包里的东西，之后你仍可转移：在“已离开”列表中打开该角色的调整。",
     "Your character keeps everything it carries. If the party needs something from its pack, hand it to another player before you go.": "你的角色保留其携带的一切。如果队伍需要其背包里的东西，请在离开前交给另一位玩家。",
-    "You can come back later with the table's invite code.": "之后你可以用跑团桌的邀请码回来。",
+    "You can come back later with the table's invite code.": "之后可以用本桌的房间代码重新加入。",
     "You leave this table for good, and the party plays on without you.": "你将永久离开这张跑团桌，队伍会在没有你的情况下继续。",
     "{name} leaves this table for good.": "{name}永久离开了这张跑团桌。",
     "That did not go through. Try again.": "没有成功。请再试一次。",
@@ -13302,7 +13302,7 @@
     "For the painter, a line or two: skin, eyes, build, what marks them. Painted faces of this species, and of heroes built on it, start from these words; without them the description is read.": "写给绘图用的一两行描述：皮肤、眼睛、体格、显著特征。为该种族以及以它为基础的英雄绘制面孔时，都会从这些文字出发；留空则读取种族描述。",
     "The {look} face": "{look}面孔",
     "A direct chat has exactly one other member.": "私聊只能有另外一名成员。",
-    "A one-evening adventure for newcomers, with ready-made heroes.": "为新手准备的一晚冒险，附带现成的英雄。",
+    "A one-evening adventure for newcomers, with ready-made heroes.": "为新手准备的短篇冒险，选好预设英雄，一晚就能玩完。",
     "Ability Scores": "属性值",
     "Ability checks": "属性检定",
     "Accessibility": "无障碍",
@@ -13429,7 +13429,7 @@
     "Narrate aloud": "朗读旁白",
     "Narrator": "叙述者",
     "New message": "新消息",
-    "No campaign with that invite code.": "没有使用该邀请码的战役。",
+    "No campaign with that invite code.": "找不到使用这个房间代码的战役。",
     "No campaigns yet.": "还没有战役。",
     "No characters yet.": "还没有角色。",
     "No matches.": "没有匹配项。",
@@ -13526,7 +13526,7 @@
     "Table of contents": "目录",
     "Temporary HP": "临时生命值",
     "Th": "四",
-    "That room code does not match a campaign on this server.": "该房间代码与此服务器上的任何战役都不匹配。",
+    "That room code does not match a campaign on this server.": "在本服务器上找不到使用这个房间代码的战役。",
     "That setup code is not right. Copy it from the server log.": "设置代码不正确。请从服务器日志中复制。",
     "That username is taken.": "该用户名已被占用。",
     "The Game Master writes the story in this language, and the server reads the story and your messages in it. The app, the rules and the rulebook stay in English.": "主持人会用这种语言写故事，服务器也会用它读取故事和你的消息。应用、规则和规则书仍为英语。",
@@ -16385,7 +16385,157 @@
     "Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the party lead to adjust other stats: they can from this hero's sheet, or by sending this same request with \"characterId\": \"{id}\".": "除升级外，这里只能修改头像、笔记、背景故事、性格和对剧情的期望。其他数值请让队长在这位英雄的角色卡上调整，或让队长在相同请求中加入 \"characterId\": \"{id}\" 后发送。",
     "Choose to keep playing, to end the story here, or to decide later.": "请选择继续冒险、在此结束故事或稍后决定。",
     "The GM is still answering {name}'s last move: end the turn once that is told.": "GM 还在回应{name}上一次的行动，等叙述完毕再结束回合。",
-    "The party is not split up.": "队伍并未分开。"
+    "The party is not split up.": "队伍并未分开。",
+    "Current password is wrong.": "当前密码不正确。",
+    "Use 3 to 24 letters, numbers, underscores or hyphens for your username.": "用户名长度为 3 至 24 个字符，只能使用英文字母、数字、下划线或连字符。",
+    "Use 8 to 100 characters for your password.": "密码长度须为 8 至 100 个字符。",
+    "The app that hosts this world makes its first account. Open the app and choose Enter my world.": "首个账户由托管这个世界的应用创建。打开应用，选择「进入我的世界」。",
+    "This server has just been set up. Log in instead.": "服务器刚刚完成设置，请改用登录。",
+    "Voice chat could not start on this server.": "此服务器无法启动语音聊天。",
+    "Invalid invite code.": "房间代码无效。",
+    "No table answers to that code.": "找不到使用这个房间代码的游戏桌。",
+    "That campaign is full.": "这场战役已满员。",
+    "That campaign has ended.": "这场战役已结束。",
+    "That campaign has already started.": "这场战役已经开始。",
+    "Failed to join campaign.": "未能加入战役。",
+    "Send audio as multipart field 'audio'.": "请将录音放在表单的 audio 字段中上传。",
+    "Recording too long.": "录音过长。",
+    "This server has no speech-to-text. An admin can install it under Admin > Speech.": "本服务器尚未启用语音转文字。管理员可以在「管理」的「语音」页面安装。",
+    "The speech service could not transcribe that.": "语音服务未能将这段录音转成文字。",
+    "Speech service unreachable. Is odm-stt running on this server?": "无法连接语音服务。请检查服务器上的 odm-stt 是否正在运行。",
+    "This server wants 16 kHz WAV for dictation. Reload the page and try again.": "本服务器的听写功能需要 16 kHz 的 WAV 音频。请刷新页面后重试。",
+    "The built-in speech engine could not transcribe that.": "内置语音引擎未能将这段录音转成文字。",
+    "OpenAI refused the key for transcription.": "OpenAI 拒绝了用于语音转写的密钥。",
+    "OpenAI could not transcribe that.": "OpenAI 未能将这段录音转成文字。",
+    "Could not reach OpenAI for transcription.": "无法连接 OpenAI 进行语音转写。",
+    "Enter saves, Shift+Enter for a new line, Escape cancels. Keep the dice markers.": "按回车保存，Shift+Enter 换行，Esc 取消。请保留掷骰标记。",
+    "Illustration failed; the story carries on.": "插图生成失败，故事继续。",
+    "A new adventurer": "新冒险者加入",
+    "Write intro": "撰写登场介绍",
+    "Let the GM do it": "交给 GM 介绍",
+    "Hold to talk, or hold {keyName}": "按住说话，也可以按住 {keyName}",
+    "{label}. The words wait in the box until you send them.": "{label}。转写的文字会留在输入框里，等你确认发送。",
+    "Could not load the adventure.": "无法加载冒险预览。请稍后重新打开。",
+    "Finish dictating: {label}": "结束「{label}」的语音输入",
+    "{label}: speak instead of typing": "为「{label}」使用语音输入",
+    "Tap to finish. The words land in the field.": "点一下结束录音，文字会填入输入框。",
+    "Speak instead of typing. Tap to start, tap again to finish.": "点一下开始语音输入，再点一下结束。",
+    "Waiting for the microphone...": "正在等待麦克风就绪……",
+    "Stops itself at {time}": "录到 {time} 时自动停止",
+    "Listening. Tap the square when you are done.": "正在听。说完后点方块结束。",
+    "Writing down what you said (part {part} of {total})...": "正在将语音转成文字（第 {part} 段，共 {total} 段）……",
+    "Writing down what you said...": "正在将语音转成文字……",
+    "No words came through. Try again a little closer to the mic.": "没有听清，请靠近麦克风再试一次。",
+    "Transcription failed.": "语音转写失败。",
+    "{reason} The part before that is in the field.": "{reason}之前转写的文字已填入输入框。",
+    "The device's speech recognizer stopped.": "设备的语音识别已停止。",
+    "This device's speech recognizer is unavailable.": "此设备的语音识别不可用。",
+    "This browser cannot record audio.": "此浏览器无法录音。",
+    "Microphone unavailable. Check the permission for this page.": "麦克风不可用。请检查此页面的麦克风权限。",
+    "This browser cannot prepare audio for the built-in speech engine.": "此浏览器无法将录音转换为内置语音引擎所需的格式。",
+    "Microphone access needs HTTPS. This page is plain http, so the browser blocks the mic before asking permission. Reach the app over https, or on localhost.": "使用麦克风需要 HTTPS。当前页面使用 HTTP，浏览器会直接阻止录音。请通过 HTTPS 或 localhost 打开应用。",
+    "This browser does not support microphone capture.": "此浏览器不支持麦克风录音。",
+    "Chapter not found.": "未找到该章节。",
+    "Invalid chapter update.": "章节修改内容无效。",
+    "Invalid rewind request.": "回溯请求无效。",
+    "No rewind point exists for that chapter.": "这一章没有可用的回溯点。",
+    "The rewind failed.": "回溯失败。",
+    "The cover must be an image uploaded to this server.": "封面必须使用上传到本服务器的图片。",
+    "Could not save the cover.": "无法保存封面。",
+    "This server has no image backend, so it cannot paint a cover. Upload one instead.": "本服务器尚未配置图像生成服务，无法绘制封面。请上传一张图片。",
+    "Only the GM's most recent message can be continued.": "只能续写 GM 的最新一条消息。",
+    "The GM is mid-turn; try again after.": "GM 正在行动，请等本回合结束后再试。",
+    "Only GM narration can be edited.": "只能编辑 GM 的叙述。",
+    "Could not save the edit.": "无法保存修改。",
+    "Only the GM's narration can be voiced.": "只能朗读 GM 的叙述。",
+    "Narration is switched off on this server (Admin > Speech).": "本服务器已关闭朗读功能，可在「管理」的「语音」页面设置。",
+    "Narration failed. {reason}": "朗读失败。{reason}",
+    "Narration failed. Check that the speech service is reachable.": "朗读失败。请检查语音服务能否连接。",
+    "Invalid select request.": "选择请求无效。",
+    "Invalid reroll request.": "重新生成请求无效。",
+    "Only the GM's most recent message can be rerolled.": "只能重新生成 GM 的最新一条消息。",
+    "Invalid take-back request.": "撤回请求无效。",
+    "before must be a message seq and limit a whole number from 1 to {max}.": "before 必须是消息序号，limit 必须是 1 至 {max} 的整数。",
+    "Note not found.": "未找到该笔记。",
+    "Invalid note update.": "笔记修改内容无效。",
+    "Invalid note.": "笔记内容无效。",
+    "Quest not found.": "未找到该任务。",
+    "Invalid quest.": "任务内容无效。",
+    "This quest comes from the story. Mark it done or failed instead.": "这是剧情任务，只能标记为已完成或失败。",
+    "A quest needs a title.": "请填写任务标题。",
+    "Invalid update.": "修改内容无效。",
+    "The campaign has ended.": "这场战役已结束。",
+    "Max players cannot drop below the current party size.": "玩家人数上限不能低于当前队伍人数。",
+    "Only the campaign owner or the GM can do that.": "只有战役创建者或 GM 可以执行此操作。",
+    "Campaign has already started.": "战役已经开始。",
+    "Only the campaign owner can delete it.": "只有战役创建者可以删除战役。",
+    "Invalid game settings.": "游戏设置无效。",
+    "That theme is not one of this campaign's.": "这个主题不属于当前战役。",
+    "Only the Game Master can hand the game to someone else or to the AI.": "只有 GM 可以将主持权交给其他人或 AI。",
+    "Direct chats can't gain members.": "一对一私聊不能添加成员。",
+    "They aren't in this campaign.": "对方不在这场战役中。",
+    "Direct chats can't be left.": "无法退出一对一私聊。",
+    "Malformed channel request.": "语音频道请求格式有误。",
+    "Nobody is on the call.": "当前无人通话。",
+    "Name the room.": "请为语音房间命名。",
+    "That is enough side rooms.": "分组语音房间已达上限。",
+    "That room cannot be renamed.": "无法重命名这个语音房间。",
+    "The table cannot be closed.": "主语音房间无法关闭。",
+    "They are not on the call.": "对方不在通话中。",
+    "No such room.": "找不到这个语音房间。",
+    "Could not change the cover.": "无法更换封面。",
+    "Could not save the campaign settings.": "无法保存战役设置。",
+    "The cover did not paint. Try again, or upload one.": "封面绘制失败。请重试或上传图片。",
+    "Where": "位置",
+    "Everyone who has been there": "所有到过这里的人",
+    "Tile": "地块",
+    "On it": "上方物件",
+    "Nothing placed": "尚未放置物件",
+    "Move over the canvas to read a tile, or take up Select and tap a placed thing to work on it.": "移动指针查看地块信息，或用「选择」工具点选已放置的物件进行编辑。",
+    "Inspector": "检查器",
+    "Holding": "当前工具",
+    "Pick a tool from the rail and draw on the map.": "从工具栏选择工具，在地图上绘制。",
+    "Pick a tool. Keys 1 to 6 pick a brush, Escape puts the tool down, Ctrl+Z takes back the last edit.": "按 1 至 6 选择笔刷，按 Esc 放下当前工具，按 Ctrl+Z 撤销上次编辑。",
+    "Tap a tile to pick up whatever brush painted it.": "点选地块，取用绘制它的笔刷。",
+    "Drag to move. Pinch or scroll to zoom; the corner buttons do the same.": "拖动平移，双指捏合或滚动滚轮缩放。也可使用角落的按钮。",
+    "What you select shows in the inspector, with everything that can be done to it.": "检查器会列出所选物件和可用的操作。",
+    "Map tools": "地图工具",
+    "Keys": "快捷键",
+    "Every key (?)": "查看全部快捷键（?）",
+    "Messages you wrote in other people's campaigns stay in those transcripts without your name on them. Once the account is erased it cannot be brought back.": "你在他人战役中的发言会匿名保留在记录里。账户一旦删除，便无法恢复。",
+    "Nothing here answers to that.": "没有匹配的命令。",
+    "Help contents": "帮助目录",
+    "{label}: custom voice": "{label}：自定义音色",
+    "Every key has a button on screen; on a phone the buttons are the way in.": "每个快捷键都有对应的屏幕按钮。手机上直接点按钮即可。",
+    "Loading the table": "正在加载游戏桌",
+    "Brushes": "笔刷",
+    "Editing": "编辑",
+    "Put the tool down, or clear the selection": "放下工具或清除选择",
+    "Delete the selection": "删除选中内容",
+    "This sheet": "查看本快捷键表",
+    "Unseen platform": "隐形平台",
+    "Mirror wall": "镜墙",
+    "A drop too deep to climb: flyers cross it, and anyone else who steps, is pushed or lands there falls the map's drop depth.": "深得无法攀爬的裂谷。飞行生物可以飞越，其他生物踏入、被推入或落在此处时，按地图设定的深度坠落。",
+    "Solid footing over a chasm that players see as the drop until they find it in a mirror, feel it or search for it.": "横跨裂谷的坚实平台。在玩家通过镜面、触摸或搜索发现它之前，这里看起来只是深渊。",
+    "Blocks movement, flying and attacks but not sight; players see the ground around it until they bump into it or find it.": "阻挡移动、飞行和攻击，但不遮挡视线。玩家撞上或发现它之前，只能看见周围的地面。",
+    "A wall that shows players every unseen platform and wall in its line of sight.": "镜墙会映出视线范围内所有隐形平台和隐形墙。",
+    "Water that shows players every unseen platform and wall in its line of sight.": "水面会映出视线范围内所有隐形平台和隐形墙。",
+    "Drag to paint, one tile or a square of them.": "拖动绘制单个地块，或用方形笔刷成片绘制。",
+    "Drag from one tile to another; the brush follows the straight line between them.": "从一个地块拖到另一个地块，沿两者间的直线绘制。",
+    "Drag a corner to the opposite corner; the brush draws the edge only.": "从一角拖到对角，只绘制矩形边框。",
+    "Drag a corner to the opposite corner; the brush fills the whole box.": "从一角拖到对角，填满整个矩形。",
+    "Tap once; every connected tile of the same kind takes the brush.": "点一下，填充所有相连的同类地块。",
+    "Rooms and corridors in one tap.": "点一下就能放置房间和走廊。",
+    "Tap a tile to pick up the brush that painted it.": "点选地块，取用绘制它的笔刷。",
+    "Tap a placed thing to edit, move, copy or delete it. Shift-tap adds to the selection.": "点选物件即可编辑、移动、复制或删除。按住 Shift 点选可多选。",
+    "Tap a tile to put a light there, or take one away.": "点选地块放置或移除光源。",
+    "Tap a door: open, locked, secret.": "点门可将它设为打开、上锁或隐藏。",
+    "Tap a tile to name it.": "点选地块为它命名。",
+    "Tap a tile to put furniture or a bystander there.": "点选地块放置家具或旁观者。",
+    "Drag a box of light or dark.": "拖出矩形的明亮或黑暗区域。",
+    "Roll the whole field from a seed. It lands in the history, so undo puts the old one back.": "根据种子随机生成整张地图。生成操作会记入历史，可以撤销并恢复原图。",
+    "Drag to move the map. Two fingers or the wheel zoom it.": "拖动平移地图，双指捏合或使用滚轮缩放。",
+    "Drag the picture's corners into register with the grid.": "拖动图片各角，使图片与网格对齐。"
   },
   "contexts": {
     "Surface": {
@@ -16507,7 +16657,8 @@
     },
     "Light": {
       "appearance.brightness.light": "浅色",
-      "workshop.option": "轻型"
+      "workshop.option": "轻型",
+      "map.tool": "光源"
     },
     "Mount": {
       "table.hand.card.mount": "骑乘"
@@ -16865,7 +17016,8 @@
     },
     "Roll": {
       "workshop.tables.rows.roll": "掷骰",
-      "table.tray.roll": "掷骰"
+      "table.tray.roll": "掷骰",
+      "map.tool": "随机生成"
     },
     "Known": {
       "workshop.world.linkEditor.known": "已知"
@@ -17112,7 +17264,8 @@
       "workshop.bestiary.attack.unnamed": "攻击"
     },
     "move": {
-      "board.strip.move": "移动"
+      "board.strip.move": "移动",
+      "palette.move": "移动选择"
     },
     "{ability} save DC {dc}": {
       "table.hand.monster.saveRoll": "{ability}豁免 DC {dc}"
@@ -17150,7 +17303,7 @@
       "workshop.bestiary.attack.modeMelee": "近战"
     },
     "Cast": {
-      "workshop.system.cast.label": "施法",
+      "workshop.system.cast.label": "人物",
       "board.targeting.cast": "施法",
       "dm.console.tab.cast": "阵容"
     },
@@ -17186,7 +17339,8 @@
       "session.hold.next": "下次跑团"
     },
     "Move": {
-      "board.moveMode.title": "移动"
+      "board.moveMode.title": "移动",
+      "map.tool": "平移"
     },
     "Saved": {
       "report.savedLine.pre": "已保存"
@@ -22670,6 +22824,57 @@
     },
     "A new entry": {
       "tour": "新建条目"
+    },
+    "Seen by": {
+      "map.inspector": "可见范围"
+    },
+    "Under": {
+      "map.inspector": "脚下地形"
+    },
+    "run": {
+      "palette.run": "执行"
+    },
+    "Brush": {
+      "map.tool": "笔刷"
+    },
+    "Line": {
+      "map.tool": "直线"
+    },
+    "Outline": {
+      "map.tool": "边框"
+    },
+    "Box": {
+      "map.tool": "矩形"
+    },
+    "Fill": {
+      "map.tool": "填充"
+    },
+    "Stamp": {
+      "map.tool": "图章"
+    },
+    "Pick": {
+      "map.tool": "取样"
+    },
+    "Select": {
+      "map.tool": "选择"
+    },
+    "Door": {
+      "map.tool": "门"
+    },
+    "Label": {
+      "map.tool": "标注"
+    },
+    "Prop": {
+      "map.tool": "道具"
+    },
+    "Light zone": {
+      "map.tool": "光照区域"
+    },
+    "Moving part": {
+      "map.tool": "活动部件"
+    },
+    "Align picture": {
+      "map.tool": "对齐图片"
     }
   },
   "plurals": {
@@ -23940,6 +24145,10 @@
     "{count} chapter of this campaign\u0000{count} chapters of this campaign": [
       "本战役共 {count} 章",
       "本战役共 {count} 章"
+    ],
+    "{count} thing selected\u0000{count} things selected": [
+      "已选中 {count} 个物件",
+      "已选中 {count} 个物件"
     ]
   }
 }
