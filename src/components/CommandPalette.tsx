@@ -6,6 +6,7 @@ import { Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
+import { isCompositionKey } from "@/lib/composition-key";
 import { useT } from "@/lib/locale";
 import { filterCommands } from "@/lib/palette/fuzzy";
 
@@ -102,6 +103,7 @@ export function CommandPalette({
   }
 
   function onInputKey(event: KeyboardEvent<HTMLInputElement>) {
+    if (isCompositionKey(event.nativeEvent)) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       if (!shown.length) return;
@@ -144,7 +146,7 @@ export function CommandPalette({
             aria-describedby={undefined}
             className="palette-panel panel fixed left-1/2 top-[12vh] z-[60] flex max-h-[70vh] w-[min(94vw,34rem)] -translate-x-1/2 flex-col overflow-hidden rounded-xl p-0 shadow-elev-2"
           >
-            <RadixDialog.Title className="sr-only">{title}</RadixDialog.Title>
+            <RadixDialog.Title className="sr-only">{resolvedTitle}</RadixDialog.Title>
             <div className="flex items-center gap-2 border-b border-amber-400/15 px-3 py-2.5">
               <Search className="size-4 shrink-0 text-amber-200/70" aria-hidden="true" />
               <input
@@ -161,7 +163,7 @@ export function CommandPalette({
                 aria-expanded="true"
                 aria-controls={listId}
                 aria-activedescendant={activeIndex >= 0 ? `${listId}-${shown[activeIndex].id}` : undefined}
-                aria-label={title}
+                aria-label={resolvedTitle}
                 className="min-w-0 flex-1 bg-transparent text-sm text-stone-100 outline-none placeholder:text-stone-500"
               />
               {/* The Esc chip only means something with a keyboard. A phone,
@@ -169,13 +171,13 @@ export function CommandPalette({
                   Deck on its trackpad, needs a button to press. */}
               <span className="kbd-key hidden [@media(pointer:fine)]:inline" aria-hidden="true">Esc</span>
               <RadixDialog.Close
-                aria-label="Close"
+                aria-label={t("Close")}
                 className="-my-1 shrink-0 rounded-md p-1.5 text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-200"
               >
                 <X className="size-4" />
               </RadixDialog.Close>
             </div>
-            <div ref={listRef} id={listId} role="listbox" aria-label={title} className="palette-list min-h-0 flex-1 overflow-y-auto p-1.5">
+            <div ref={listRef} id={listId} role="listbox" aria-label={resolvedTitle} className="palette-list min-h-0 flex-1 overflow-y-auto p-1.5">
               {shown.map((command, index) => (
                 <PaletteRow
                   key={command.id}
@@ -189,13 +191,13 @@ export function CommandPalette({
                 />
               ))}
               {!shown.length ? (
-                <p className="reveal px-3 py-6 text-center text-sm text-stone-500">Nothing here answers to that.</p>
+                <p className="reveal px-3 py-6 text-center text-sm text-stone-500">{t("Nothing here answers to that.")}</p>
               ) : null}
             </div>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-amber-400/10 px-3 py-1.5 text-[11px] text-stone-500">
-              <span><span className="kbd-key">↑</span> <span className="kbd-key">↓</span> move</span>
-              <span><span className="kbd-key">Enter</span> run</span>
-              <span className="ml-auto">{shown.length} of {commands.length}</span>
+              <span><span className="kbd-key">↑</span> <span className="kbd-key">↓</span> {t("move", { context: "palette.move" })}</span>
+              <span><span className="kbd-key">Enter</span> {t("run", { context: "palette.run" })}</span>
+              <span className="ml-auto">{t("{n} of {total}", { n: shown.length, total: commands.length })}</span>
             </p>
           </RadixDialog.Content>
         </RadixDialog.Portal>

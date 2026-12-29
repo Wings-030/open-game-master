@@ -34,6 +34,9 @@ export function JoinCard({ inputRef }: { inputRef: RefObject<HTMLInputElement | 
         return;
       }
       navigateTo(`/campaigns/${data.campaign.id}`);
+    } catch {
+      setJoinError(t("Could not reach the server."));
+      setShakeKey((n) => n + 1);
     } finally {
       setJoining(false);
     }

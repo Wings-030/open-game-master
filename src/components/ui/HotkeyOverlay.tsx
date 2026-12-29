@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { Dialog } from "@/components/ui/Dialog";
 
 // Every key an editor answers to, on one sheet (docs/vtt-parity-
@@ -19,16 +20,17 @@ export function HotkeyOverlay({
   title?: string;
   groups: Array<{ title: string; rows: HotkeyRow[] }>;
 }) {
+  const t = useT();
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={title} width="w-[min(92vw,30rem)]">
+    <Dialog open={open} onOpenChange={onOpenChange} title={t(title)} width="w-[min(92vw,30rem)]">
       <div className="stagger space-y-4">
         {groups.map((group) => (
           <section key={group.title}>
-            <h3 className="mb-1.5 text-[11px] uppercase tracking-wide text-stone-500">{group.title}</h3>
+            <h3 className="mb-1.5 text-[11px] uppercase tracking-wide text-stone-500">{t(group.title)}</h3>
             <ul className="space-y-1">
               {group.rows.map((row) => (
                 <li key={row.does} className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-stone-300">{row.does}</span>
+                  <span className="text-stone-300">{t(row.does, { context: "map.tool" })}</span>
                   <span className="flex shrink-0 gap-1">
                     {row.keys.map((key) => (
                       <kbd
@@ -45,7 +47,7 @@ export function HotkeyOverlay({
           </section>
         ))}
         <p className="text-[11px] text-stone-500">
-          Every key has a button on screen; on a phone the buttons are the way in.
+          {t("Every key has a button on screen; on a phone the buttons are the way in.")}
         </p>
       </div>
     </Dialog>

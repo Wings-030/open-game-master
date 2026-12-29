@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { Loader2, Mic } from "lucide-react";
 import { useCallback, useEffect, useRef, type RefObject } from "react";
 import { cn } from "@/lib/cn";
@@ -34,6 +35,7 @@ export function PushToTalk({
   // The message box's words.
   draft: string;
 }) {
+  const t = useT();
   const { state: rawState, hint, clearHint, start, stop, available } = useDictation({ onTranscript });
   const state = rawState === "starting" ? "idle" : rawState;
   const shown = state === "error" ? hint : "";
@@ -110,7 +112,7 @@ export function PushToTalk({
   }
 
   const keyName = shortcut ? formatChord(shortcut, mac) : "";
-  const label = keyName ? `Hold to talk, or hold ${keyName}` : "Hold to talk";
+  const label = keyName ? t("Hold to talk, or hold {keyName}", { keyName }) : t("Hold to talk");
   return (
     <div className="relative self-end">
       <button
@@ -125,7 +127,7 @@ export function PushToTalk({
         onPointerUp={stop}
         onPointerLeave={stop}
         onContextMenu={(event) => event.preventDefault()}
-        title={keyName ? `${label}. The words wait in the box until you send them.` : label}
+        title={keyName ? t("{label}. The words wait in the box until you send them.", { label }) : label}
         aria-label={label}
         aria-keyshortcuts={shortcut ? ariaShortcut(shortcut) : undefined}
         data-tour="composer-talk"

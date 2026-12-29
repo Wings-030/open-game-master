@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { existsSync } from "node:fs";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getCampaignMessage } from "@/lib/db/messages";
@@ -19,7 +20,7 @@ export const dynamic = "force-dynamic";
 // The media queue swallows job errors by design, so success is judged by the
 // file being on disk afterwards.
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string; messageId: string }> },
 ) {
   const { campaignId, messageId } = await params;
@@ -30,14 +31,14 @@ export async function POST(
 
   const message = getCampaignMessage(messageId);
   if (!message || message.campaignId !== campaignId) {
-    return Response.json({ error: "Message not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Message not found.") }, { status: 404 });
   }
   if (message.authorType !== "dm") {
-    return Response.json({ error: "Only the GM's narration can be voiced." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Only the GM's narration can be voiced.") }, { status: 400 });
   }
 
   if (ttsBackend().provider === "off") {
-    return Response.json({ error: "Narration is switched off on this server (Admin > Speech)." }, { status: 409 });
+    return Response.json({ error: requestT(request)("Narration is switched off on this server (Admin > Speech).") }, { status: 409 });
   }
 
   await enqueueNarrationAudio(
@@ -55,7 +56,11 @@ export async function POST(
   if (!existsSync(narrationAudioPath(campaignId, message.id))) {
     const reason = takeNarrationFailure(message.id);
     return Response.json(
-      { error: reason ? `Narration failed. ${reason}` : "Narration failed. Check that the speech service is reachable." },
+      {
+        error: reason
+          ? requestT(request)("Narration failed. {reason}", { reason })
+          : requestT(request)("Narration failed. Check that the speech service is reachable."),
+      },
       { status: 502 },
     );
   }

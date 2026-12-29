@@ -36,20 +36,20 @@ export async function PATCH(
 
   const note = getNoteById(noteId);
   if (!note || note.campaignId !== campaignId) {
-    return Response.json({ error: "Note not found." }, { status: 404 });
+    return Response.json({ error: t("Note not found.") }, { status: 404 });
   }
   const lead = steersStory(context);
   const author = note.authorUserId === context.user.id;
   // Non-authors can only reach notes they can see: public ones, or pending
   // suggestions when they lead.
   if (!author && !(note.visibility === "public" && (note.status === "active" || lead))) {
-    return Response.json({ error: "Note not found." }, { status: 404 });
+    return Response.json({ error: t("Note not found.") }, { status: 404 });
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = patchSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid note update." }, { status: 400 });
+    return Response.json({ error: t("Invalid note update.") }, { status: 400 });
   }
   const patch = parsed.data;
 
@@ -73,7 +73,7 @@ export async function PATCH(
 
   const updated = updateNote(noteId, patch);
   if (!updated) {
-    return Response.json({ error: "Note not found." }, { status: 404 });
+    return Response.json({ error: t("Note not found.") }, { status: 404 });
   }
   if (updated.visibility === "public" && updated.status === "active") {
     publishPersisted(campaignId, "note_updated", { note: updated });
@@ -94,7 +94,7 @@ export async function DELETE(
 
   const note = getNoteById(noteId);
   if (!note || note.campaignId !== campaignId) {
-    return Response.json({ error: "Note not found." }, { status: 404 });
+    return Response.json({ error: t("Note not found.") }, { status: 404 });
   }
 
   const lead = steersStory(context);

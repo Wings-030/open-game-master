@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getThreadForUser, markThreadRead } from "@/lib/db/side-chat";
@@ -20,12 +21,12 @@ export async function POST(
   }
   const thread = getThreadForUser(threadId, context.user.id);
   if (!thread || thread.campaignId !== campaignId) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   const raw = await request.json().catch(() => ({}));
   const parsed = readSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
   markThreadRead(threadId, context.user.id, parsed.data.lastSeq);
   return Response.json({ ok: true });

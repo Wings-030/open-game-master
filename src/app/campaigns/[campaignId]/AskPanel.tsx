@@ -1,5 +1,6 @@
 "use client";
 
+import { isCompositionKey } from "@/lib/composition-key";
 import { Check, ChevronDown, Loader2, Send, Users } from "lucide-react";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -514,6 +515,7 @@ function AskDockInner({
               onBlur={names.close}
               {...names.fieldProps}
               onKeyDown={(event) => {
+                if (isCompositionKey(event.nativeEvent)) return;
                 if (names.onKeyDown(event)) {
                   return;
                 }

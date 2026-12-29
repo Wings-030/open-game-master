@@ -4,6 +4,7 @@ import { joinByInviteCode, publicCampaign } from "@/lib/db/campaigns";
 import { returnToTable } from "@/lib/dm/leave-table";
 import { publishPersisted } from "@/lib/events";
 import { checkLogin, recordLoginFailure, recordLoginSuccess } from "@/lib/login-throttle";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,18 +14,19 @@ const joinSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const t = requestT(request);
   const user = await currentUser();
   if (!user) {
     return unauthorized();
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: t("Set a new password to continue.") }, { status: 403 });
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = joinSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid invite code." }, { status: 400 });
+    return Response.json({ error: t("Invalid invite code.") }, { status: 400 });
   }
 
   // Room codes never expire, so wrong guesses get the same escalating
@@ -33,7 +35,7 @@ export async function POST(request: Request) {
   const gate = checkLogin(throttle);
   if (gate.blocked) {
     return Response.json(
-      { error: `Too many attempts. Try again in ${gate.retryAfterSec}s.` },
+      { error: t("Too many attempts. Try again in {seconds}s.", { seconds: gate.retryAfterSec }) },
       { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
     );
   }
@@ -41,7 +43,7 @@ export async function POST(request: Request) {
   const result = joinByInviteCode(user.id, parsed.data.inviteCode);
   if ("error" in result) {
     recordLoginFailure(throttle);
-    return Response.json({ error: result.error }, { status: 400 });
+    return Response.json({ error: t(result.error) }, { status: 400 });
   }
   recordLoginSuccess(throttle);
 

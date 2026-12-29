@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember, requireVoice } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
@@ -44,29 +45,29 @@ export async function POST(
   const raw = await request.json().catch(() => ({}));
   const parsed = createSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
 
   const memberIds = [...new Set(parsed.data.memberUserIds)].filter(
     (id) => id !== context.user.id,
   );
   if (memberIds.length === 0) {
-    return Response.json({ error: "Pick at least one other member." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Pick at least one other member.") }, { status: 400 });
   }
   const roster = new Set(listMembers(campaignId).map((member) => member.userId));
   if (memberIds.some((id) => !roster.has(id))) {
-    return Response.json({ error: "Everyone in a chat must be in the campaign." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Everyone in a chat must be in the campaign.") }, { status: 400 });
   }
   if (memberIds.some((id) => contactBlocked(context.user.id, id))) {
     return Response.json(
-      { error: "You cannot open a chat with a player one of you has blocked." },
+      { error: requestT(request)("You cannot open a chat with a player one of you has blocked.") },
       { status: 403 },
     );
   }
 
   if (parsed.data.kind === "dm") {
     if (memberIds.length !== 1) {
-      return Response.json({ error: "A direct chat has exactly one other member." }, { status: 400 });
+      return Response.json({ error: requestT(request)("A direct chat has exactly one other member.") }, { status: 400 });
     }
     const thread = getOrCreateDmThread(campaignId, context.user.id, memberIds[0]);
     publishEphemeral(campaignId, "side_activity", {});

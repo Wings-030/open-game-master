@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { deleteQuest, getQuest, updateQuest } from "@/lib/db/quests";
 import { editQuest } from "@/lib/db/quest-arc";
@@ -8,14 +9,14 @@ import { questBodySchema } from "@/lib/schemas/quest";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function requireQuest(campaignId: string, questId: string) {
+async function requireQuest(request: Request, campaignId: string, questId: string) {
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const quest = getQuest(questId);
   if (!quest || quest.campaignId !== campaignId) {
-    return Response.json({ error: "Quest not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Quest not found.") }, { status: 404 });
   }
   return quest;
 }
@@ -25,13 +26,13 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string; questId: string }> },
 ) {
   const { campaignId, questId } = await params;
-  const quest = await requireQuest(campaignId, questId);
+  const quest = await requireQuest(request, campaignId, questId);
   if (quest instanceof Response) {
     return quest;
   }
   const parsed = questBodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid quest." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid quest.") }, { status: 400 });
   }
   const raw = parsed.data;
   const patch: Parameters<typeof updateQuest>[1] = {};
@@ -53,11 +54,11 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string; questId: string }> },
 ) {
   const { campaignId, questId } = await params;
-  const quest = await requireQuest(campaignId, questId);
+  const quest = await requireQuest(request, campaignId, questId);
   if (quest instanceof Response) {
     return quest;
   }
@@ -65,7 +66,7 @@ export async function DELETE(
   // mirrors; it is settled, not taken off (the panel offers no remove). One
   // whose thread has left the arc answers to nothing and can go.
   if (quest.source === "arc" && quest.sourceRef) {
-    return Response.json({ error: "This quest comes from the story. Mark it done or failed instead." }, { status: 409 });
+    return Response.json({ error: requestT(request)("This quest comes from the story. Mark it done or failed instead.") }, { status: 409 });
   }
   deleteQuest(questId);
   publishEphemeral(campaignId, "quests_updated", { at: Date.now() });

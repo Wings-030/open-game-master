@@ -1,5 +1,6 @@
 "use client";
 
+import { isCompositionKey } from "@/lib/composition-key";
 import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import type { playerLineWords as PlayerLineWords, translateSystemNote as TranslateSystemNote } from "@/app/campaigns/[campaignId]/MessageParts";
@@ -793,6 +794,7 @@ export function TabletopChronicle({
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={(event) => {
+                  if (isCompositionKey(event.nativeEvent)) return;
                   if (event.key === "Enter" && !event.shiftKey) {
                     event.preventDefault();
                     onSubmit(event);

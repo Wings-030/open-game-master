@@ -4,6 +4,7 @@ import { joinRoom, publishRoster, roster } from "@/lib/voice/peers";
 import { getOrCreateRoom } from "@/lib/voice/room";
 import { applyAudibility } from "@/lib/voice/apply";
 import { applyVoiceFloor } from "@/lib/voice/turns";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 // a receive transport per peer, and splitting them into two round trips buys
 // nothing except a window where a peer exists with half its plumbing.
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
@@ -43,7 +44,7 @@ export async function POST(
     // symptom is indistinguishable from a network problem.
     console.error("[voice] join failed", error);
     return Response.json(
-      { error: "Voice chat could not start on this server." },
+      { error: requestT(request)("Voice chat could not start on this server.") },
       { status: 500 },
     );
   }

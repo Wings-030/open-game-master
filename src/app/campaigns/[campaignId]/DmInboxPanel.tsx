@@ -1,5 +1,6 @@
 "use client";
 
+import { isCompositionKey } from "@/lib/composition-key";
 import { Send } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -124,6 +125,7 @@ export function DmInboxPanel({
                         autoFocus
                         onChange={(event) => setDraft(event.target.value)}
                         onKeyDown={(event) => {
+                          if (isCompositionKey(event.nativeEvent)) return;
                           if (event.key === "Enter" && !event.shiftKey) {
                             event.preventDefault();
                             void reply(whisper.characterId as string);

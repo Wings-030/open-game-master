@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { takeBackMove } from "@/lib/dm/take-back";
@@ -24,7 +25,7 @@ export async function POST(
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success || messageId.length > 80) {
-    return Response.json({ error: "Invalid take-back request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid take-back request.") }, { status: 400 });
   }
   const result = await takeBackMove(context, messageId, parsed.data);
   if (!result.ok) {

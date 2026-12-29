@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember, requireVoice } from "@/lib/campaign-api";
 import {
@@ -22,7 +23,7 @@ export async function GET(
   }
   const thread = getThreadForUser(threadId, context.user.id);
   if (!thread || thread.campaignId !== campaignId) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   const afterSeq = Number.parseInt(
     new URL(request.url).searchParams.get("afterSeq") || "0",
@@ -48,7 +49,7 @@ export async function POST(
   }
   const thread = getThreadForUser(threadId, context.user.id);
   if (!thread || thread.campaignId !== campaignId) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   // A 1:1 thread that predates a block goes quiet in both directions.
   if (
@@ -57,12 +58,12 @@ export async function POST(
       (id) => id !== context.user.id && contactBlocked(context.user.id, id),
     )
   ) {
-    return Response.json({ error: "One of you has blocked the other." }, { status: 403 });
+    return Response.json({ error: requestT(request)("One of you has blocked the other.") }, { status: 403 });
   }
   const raw = await request.json().catch(() => ({}));
   const parsed = sendSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Message can't be empty." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Message can't be empty.") }, { status: 400 });
   }
   const message = insertSideMessage(threadId, context.user.id, parsed.data.content);
   // Contentless by design: the shared campaign stream must not carry private

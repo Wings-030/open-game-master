@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireLead, requireMember } from "@/lib/campaign-api";
 import { coverStatus, queueCampaignCover } from "@/lib/campaign-cover";
@@ -48,21 +49,21 @@ export async function PATCH(
   const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
     return Response.json(
-      { error: "The cover must be an image uploaded to this server." },
+      { error: requestT(request)("The cover must be an image uploaded to this server.") },
       { status: 400 },
     );
   }
   const url = parsed.data.imageUrl;
   const cover = { id: url.slice("/uploads/".length).replace(/\.[a-z]+$/, ""), url };
   if (!setCampaignCover(campaignId, cover)) {
-    return Response.json({ error: "Could not save the cover." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Could not save the cover.") }, { status: 400 });
   }
   publishPersisted(campaignId, "campaign_updated", { cover });
   return Response.json({ ok: true, cover, status: null });
 }
 
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
@@ -72,7 +73,7 @@ export async function POST(
   }
   if (!(await imagesAvailable())) {
     return Response.json(
-      { error: "This server has no image backend, so it cannot paint a cover. Upload one instead." },
+      { error: requestT(request)("This server has no image backend, so it cannot paint a cover. Upload one instead.") },
       { status: 409 },
     );
   }

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
 import { listMessagesBefore } from "@/lib/db/messages";
@@ -37,7 +38,7 @@ export async function GET(
     limit > MAX_LIMIT
   ) {
     return Response.json(
-      { error: `before must be a message seq and limit a whole number from 1 to ${MAX_LIMIT}.` },
+      { error: requestT(request)("before must be a message seq and limit a whole number from 1 to {max}.", { max: MAX_LIMIT }) },
       { status: 400 },
     );
   }

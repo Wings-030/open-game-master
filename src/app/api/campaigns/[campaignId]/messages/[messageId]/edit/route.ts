@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { correctionsField } from "@/lib/correction-reasons";
@@ -32,17 +33,17 @@ export async function POST(
   const raw = await request.json().catch(() => ({}));
   const parsed = editSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid edit." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid edit.") }, { status: 400 });
   }
 
   const message = getCampaignMessage(messageId);
   if (!message || message.campaignId !== campaignId) {
-    return Response.json({ error: "Message not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Message not found.") }, { status: 404 });
   }
   // DM narration only. A player's own words are theirs, and a system notice
   // is a record of something the server did.
   if (message.authorType !== "dm") {
-    return Response.json({ error: "Only GM narration can be edited." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Only GM narration can be edited.") }, { status: 400 });
   }
 
   const check = checkEdit(message.content, parsed.data.content);
@@ -64,7 +65,7 @@ export async function POST(
   });
 
   if (!updated) {
-    return Response.json({ error: "Could not save the edit." }, { status: 500 });
+    return Response.json({ error: requestT(request)("Could not save the edit.") }, { status: 500 });
   }
   publishPersisted(campaignId, "message_updated", { message: updated });
   // The narration mp3 is keyed by message id: read the edited words aloud,

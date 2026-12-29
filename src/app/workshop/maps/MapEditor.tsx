@@ -252,7 +252,8 @@ export function MapEditor({
 
   const held = MODES.find((entry) => entry.mode === tools.mode);
   const t = useT();
-  const holding = held ? (isPaintMode(tools.mode) ? `${held.label} · ${brushLabel(t, tools.brush)}` : held.label) : t("Nothing");
+  const toolLabel = held ? t(held.label, { context: "map.tool" }) : t("Nothing");
+  const holding = held && isPaintMode(tools.mode) ? `${toolLabel} · ${brushLabel(t, tools.brush)}` : toolLabel;
   const backdropPanel = (
     <BackdropControls
       backdrop={selected.backdrop}

@@ -1,5 +1,6 @@
 "use client";
 
+import { isCompositionKey } from "@/lib/composition-key";
 import { Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -154,6 +155,7 @@ export function DmWhisperPanel({
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => {
+                  if (isCompositionKey(event.nativeEvent)) return;
                   if (event.key === "Enter" && !event.shiftKey) {
                     event.preventDefault();
                     void sendWhisper();

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { correctionsField } from "@/lib/correction-reasons";
@@ -51,7 +52,7 @@ export async function POST(
   if ((raw as { action?: unknown }).action === "select") {
     const parsed = selectSchema.safeParse(raw);
     if (!parsed.success) {
-      return Response.json({ error: "Invalid select request." }, { status: 400 });
+      return Response.json({ error: requestT(request)("Invalid select request.") }, { status: 400 });
     }
     const selected = selectRenarrateVariant({
       campaignId,
@@ -67,21 +68,21 @@ export async function POST(
 
   const parsed = rerollSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid reroll request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid reroll request.") }, { status: 400 });
   }
   // Only the newest DM narration is rerollable: anything earlier has already
   // been read and built on, and rewriting it would strand the replies to it.
   const latest = getLatestDmMessage(campaignId);
   if (!latest || latest.id !== messageId) {
     return Response.json(
-      { error: "Only the GM's most recent message can be rerolled." },
+      { error: requestT(request)("Only the GM's most recent message can be rerolled.") },
       { status: 400 },
     );
   }
   // A turn in flight is about to replace this narration anyway, and the
   // reroll would queue behind it and rewrite the wrong message.
   if (getDmStatus(campaignId) !== "idle") {
-    return Response.json({ error: "The GM is mid-turn; try again after." }, { status: 409 });
+    return Response.json({ error: requestT(request)("The GM is mid-turn; try again after.") }, { status: 409 });
   }
 
   const result = await runRenarrate({

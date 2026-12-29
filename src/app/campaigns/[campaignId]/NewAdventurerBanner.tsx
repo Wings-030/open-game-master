@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -19,6 +20,7 @@ export function NewAdventurerBanner({
   onWriteIntro: () => void;
   onDismiss: () => void;
 }) {
+  const t = useT();
   const [sending, setSending] = useState(false);
 
   async function letDmIntroduce() {
@@ -43,11 +45,11 @@ export function NewAdventurerBanner({
   return (
     <SessionBanner
       glyph="system-party"
-      title="A new adventurer"
+      title={t("A new adventurer")}
       actions={
         <>
           <button type="button" onClick={onWriteIntro} className={bannerButtonClass(true)}>
-            Write intro
+            {t("Write intro")}
           </button>
           <button
             type="button"
@@ -55,13 +57,13 @@ export function NewAdventurerBanner({
             disabled={sending}
             className={bannerButtonClass()}
           >
-            Let the GM do it
+            {t("Let the GM do it")}
           </button>
           <button
             type="button"
             onClick={onDismiss}
-            title="Dismiss"
-            aria-label="Dismiss"
+            title={t("Dismiss")}
+            aria-label={t("Dismiss")}
             className={cn(ui.iconAction, "opacity-100")}
           >
             <X className="size-4" />

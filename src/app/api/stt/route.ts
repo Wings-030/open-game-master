@@ -11,6 +11,7 @@ import { paidAiAllowedNow, paidAiRefusalResponse } from "@/lib/shared-host";
 import { recordUsage } from "@/lib/usage/ledger";
 import { enterUsageScope } from "@/lib/usage/scope";
 import { z } from "zod";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +29,7 @@ const clipSchema = z.object({ audio: z.instanceof(File), campaignId: z.string().
 // built-in engine, or OpenAI on the server's key. Every path returns
 // { text } so the browser never needs to know which one listened.
 export async function POST(request: Request) {
+  const t = requestT(request);
   const user = await currentUser();
   if (!user) {
     return unauthorized();
@@ -36,11 +38,11 @@ export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
   const parsed = clipSchema.safeParse({ audio: form?.get("audio"), campaignId: form?.get("campaignId") ?? undefined });
   if (!parsed.success) {
-    return Response.json({ error: "Send audio as multipart field 'audio'." }, { status: 400 });
+    return Response.json({ error: t("Send audio as multipart field 'audio'.") }, { status: 400 });
   }
   const { audio, campaignId } = parsed.data;
   if (audio.size > MAX_AUDIO_BYTES) {
-    return Response.json({ error: "Recording too long." }, { status: 413 });
+    return Response.json({ error: t("Recording too long.") }, { status: 413 });
   }
 
   // The campaign the clip was recorded at, honoured only for a member: its
@@ -51,7 +53,7 @@ export async function POST(request: Request) {
   const backend = await currentSttBackend();
   if (backend === "builtin") {
     recordUsage({ kind: "stt", role: "dictation", backend: "builtin", paid: false, units: 1 });
-    return builtin(audio, language);
+    return builtin(audio, language, t);
   }
   if (backend === "openai") {
     // OpenAI listens on the host's key (src/lib/shared-host.ts); the
@@ -64,12 +66,12 @@ export async function POST(request: Request) {
       return paidAiRefusalResponse("speech");
     }
     recordUsage({ kind: "stt", role: "dictation", backend: "openai", paid, units: 1 });
-    return openAi(audio, language);
+    return openAi(audio, language, t);
   }
   recordUsage({ kind: "stt", role: "dictation", backend: "whisper", paid: false, units: 1 });
   if (backend === "none") {
     return Response.json(
-      { error: "This server has no speech-to-text. An admin can install it under Admin > Speech." },
+      { error: t("This server has no speech-to-text. An admin can install it under Admin > Speech.") },
       { status: 503 },
     );
   }
@@ -88,7 +90,7 @@ export async function POST(request: Request) {
     });
     if (!response.ok) {
       return Response.json(
-        { error: "The speech service could not transcribe that." },
+        { error: t("The speech service could not transcribe that.") },
         { status: 502 },
       );
     }
@@ -96,7 +98,7 @@ export async function POST(request: Request) {
     return Response.json({ text: (data.text ?? "").trim() });
   } catch {
     return Response.json(
-      { error: "Speech service unreachable. Is odm-stt running on this server?" },
+      { error: t("Speech service unreachable. Is odm-stt running on this server?") },
       { status: 502 },
     );
   }
@@ -105,11 +107,11 @@ export async function POST(request: Request) {
 // The built-in engine reads 16 kHz WAV, which the browser makes when the
 // capabilities say so. An older page that sends its raw recording is told
 // to reload rather than handed a wrong transcript.
-async function builtin(audio: File, language: string | null) {
+async function builtin(audio: File, language: string | null, t: ReturnType<typeof requestT>) {
   const decoded = decodeWav(new Uint8Array(await audio.arrayBuffer()));
   if (!decoded || decoded.sampleRate !== SPEECH_SAMPLE_RATE) {
     return Response.json(
-      { error: "This server wants 16 kHz WAV for dictation. Reload the page and try again." },
+      { error: t("This server wants 16 kHz WAV for dictation. Reload the page and try again.") },
       { status: 415 },
     );
   }
@@ -117,11 +119,11 @@ async function builtin(audio: File, language: string | null) {
     return Response.json({ text: await transcribeBuiltin(decoded.samples, language) });
   } catch (error) {
     console.error("[speech] built-in transcription failed", error);
-    return Response.json({ error: "The built-in speech engine could not transcribe that." }, { status: 502 });
+    return Response.json({ error: t("The built-in speech engine could not transcribe that.") }, { status: 502 });
   }
 }
 
-async function openAi(audio: File, language: string | null) {
+async function openAi(audio: File, language: string | null, t: ReturnType<typeof requestT>) {
   const { baseUrl, apiKey, model } = openAiSpeechConfig();
   const upstream = new FormData();
   upstream.set("file", audio, audio.name || "speech.webm");
@@ -140,13 +142,13 @@ async function openAi(audio: File, language: string | null) {
       const detail = await response.text().catch(() => "");
       console.error(`[speech] OpenAI transcription failed (${response.status}): ${detail.slice(0, 300)}`);
       return Response.json(
-        { error: response.status === 401 ? "OpenAI refused the key for transcription." : "OpenAI could not transcribe that." },
+        { error: response.status === 401 ? t("OpenAI refused the key for transcription.") : t("OpenAI could not transcribe that.") },
         { status: 502 },
       );
     }
     const data = (await response.json()) as { text?: string };
     return Response.json({ text: (data.text ?? "").trim() });
   } catch {
-    return Response.json({ error: "Could not reach OpenAI for transcription." }, { status: 502 });
+    return Response.json({ error: t("Could not reach OpenAI for transcription.") }, { status: 502 });
   }
 }

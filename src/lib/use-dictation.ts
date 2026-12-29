@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useParams } from "next/navigation";
 import { readMicId } from "@/app/campaigns/[campaignId]/useVoicePrefs";
@@ -39,6 +40,7 @@ export function useDictation({
   onTranscript: (text: string) => void;
   maxMs?: number;
 }) {
+  const t = useT();
   const capabilities = useCapabilities();
   // False on the server render, which has no window, so a bridge that only
   // the client sees cannot mismatch the markup; a shell that installs one
@@ -110,13 +112,13 @@ export function useDictation({
   const deliver = useCallback((text: string) => {
     const said = text.trim();
     if (!said) {
-      setHint("No words came through. Try again a little closer to the mic.");
+      setHint(t("No words came through. Try again a little closer to the mic."));
       setState("error");
       return;
     }
     onTranscriptRef.current(said);
     setState("idle");
-  }, []);
+  }, [t]);
 
   // One upload to /api/stt; the words, or an Error carrying the server's
   // sentence.
@@ -129,10 +131,10 @@ export function useDictation({
     const response = await fetch("/api/stt", { method: "POST", body: form, signal });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(data.error || "Transcription failed.");
+      throw new Error(data.error || t("Transcription failed."));
     }
     return String(data.text ?? "").trim();
-  }, [campaignId]);
+  }, [campaignId, t]);
 
   const send = useCallback(
     async (blob: Blob, type: string, asWav: boolean) => {
@@ -145,7 +147,7 @@ export function useDictation({
           deliver(await upload(blob, dictationFileName(type), controller.signal));
           return;
         }
-        const chunks = splitForUpload(await toSpeechSamples(blob));
+        const chunks = splitForUpload(await toSpeechSamples(blob, t));
         setProgress(chunks.length > 1 ? { done: 0, total: chunks.length } : null);
         for (const [index, chunk] of chunks.entries()) {
           const wav = new Blob([encodeWav(chunk).buffer as ArrayBuffer], { type: "audio/wav" });
@@ -162,8 +164,8 @@ export function useDictation({
         if (kept) {
           onTranscriptRef.current(kept);
         }
-        const reason = error instanceof TypeError ? "Could not reach the server." : errorText(error, "Transcription failed.");
-        setHint(kept ? `${reason} The part before that is in the field.` : reason);
+        const reason = error instanceof TypeError ? t("Could not reach the server.") : errorText(error, t("Transcription failed."));
+        setHint(kept ? t("{reason} The part before that is in the field.", { reason }) : reason);
         setState("error");
       } finally {
         setProgress(null);
@@ -172,7 +174,7 @@ export function useDictation({
         }
       }
     },
-    [deliver, upload],
+    [deliver, upload, t],
   );
 
   const stop = useCallback(() => {
@@ -204,7 +206,7 @@ export function useDictation({
         },
         (error: unknown) => {
           setPartial("");
-          setHint(errorText(error, "The device's speech recognizer stopped."));
+          setHint(errorText(error, t("The device's speech recognizer stopped.")));
           setState("error");
         },
       );
@@ -213,7 +215,7 @@ export function useDictation({
     if (recorderRef.current?.state === "recording") {
       recorderRef.current.stop();
     }
-  }, [deliver, setLevel, stopTimer]);
+  }, [deliver, setLevel, stopTimer, t]);
 
   useEffect(() => {
     stopRef.current = stop;
@@ -261,7 +263,7 @@ export function useDictation({
         );
       } catch (error) {
         activeRef.current = false;
-        setHint(errorText(error, "This device's speech recognizer is unavailable."));
+        setHint(errorText(error, t("This device's speech recognizer is unavailable.")));
         setState("error");
         return;
       }
@@ -275,7 +277,7 @@ export function useDictation({
       setState("recording");
       startTimer(stop);
     },
-    [campaignId, setLevel, startTimer, stop],
+    [campaignId, setLevel, startTimer, stop, t],
   );
 
   const start = useCallback(async () => {
@@ -284,7 +286,7 @@ export function useDictation({
     }
     const current = engineRef.current;
     if (current === "none") {
-      setHint("This server has no speech-to-text. An admin can install it under Admin > Speech.");
+      setHint(t("This server has no speech-to-text. An admin can install it under Admin > Speech."));
       setState("error");
       return;
     }
@@ -298,12 +300,12 @@ export function useDictation({
     // rather than blaming a permission the browser never asked for.
     const blocked = micBlockReason();
     if (blocked) {
-      setHint(micBlockMessage(blocked));
+      setHint(t(micBlockMessage(blocked)));
       setState("error");
       return;
     }
     if (typeof MediaRecorder === "undefined") {
-      setHint("This browser cannot record audio.");
+      setHint(t("This browser cannot record audio."));
       setState("error");
       return;
     }
@@ -320,7 +322,7 @@ export function useDictation({
       }));
     } catch {
       activeRef.current = false;
-      setHint("Microphone unavailable. Check the permission for this page.");
+      setHint(t("Microphone unavailable. Check the permission for this page."));
       setState("error");
       return;
     }
@@ -399,7 +401,7 @@ export function useDictation({
     recorderRef.current = recorder;
     recorder.start();
     setState("recording");
-  }, [send, setLevel, startNative, startTimer, stop, stopTimer]);
+  }, [send, setLevel, startNative, startTimer, stop, stopTimer, t]);
 
   // Leaving the page or closing the editor mid-take drops it.
   useEffect(
@@ -477,10 +479,10 @@ function errorText(error: unknown, fallback: string): string {
 
 // The recording decoded and resampled to 16 kHz mono by Web Audio, for the
 // built-in engine, which reads plain samples and has no decoder of its own.
-async function toSpeechSamples(blob: Blob): Promise<Float32Array> {
+async function toSpeechSamples(blob: Blob, t: ReturnType<typeof useT>): Promise<Float32Array> {
   const Offline = window.OfflineAudioContext;
   if (!Offline) {
-    throw new Error("This browser cannot prepare audio for the built-in speech engine.");
+    throw new Error(t("This browser cannot prepare audio for the built-in speech engine."));
   }
   const context = new Offline(1, SPEECH_SAMPLE_RATE, SPEECH_SAMPLE_RATE);
   const decoded = await context.decodeAudioData(await blob.arrayBuffer());

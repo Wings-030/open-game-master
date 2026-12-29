@@ -14,6 +14,7 @@ import {
   getUserByUsername,
   setUserPassword,
 } from "@/lib/db/users";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +30,7 @@ const changeSchema = z.object({
 // must_change_password gate after an admin reset). Every other session is
 // revoked so a stolen cookie dies with the old password.
 export async function POST(request: Request) {
+  const t = requestT(request);
   const user = await currentUser();
   if (!user) {
     return unauthorized();
@@ -36,10 +38,11 @@ export async function POST(request: Request) {
   const raw = await request.json().catch(() => ({}));
   const parsed = changeSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json(
-      { error: parsed.error.issues[0]?.message || "Invalid input." },
-      { status: 400 },
-    );
+    const field = parsed.error.issues[0]?.path[0];
+    const error = field === "newPassword"
+      ? t("Use 8 to 100 characters for your password.")
+      : t("Invalid input.");
+    return Response.json({ error }, { status: 400 });
   }
 
   const account = getUserByUsername(user.username);
@@ -53,7 +56,7 @@ export async function POST(request: Request) {
   try {
     if (account.passwordHash !== NO_PASSWORD_SENTINEL) {
       if (!(await verifyPassword(parsed.data.currentPassword ?? "", account.passwordHash))) {
-        return Response.json({ error: "Current password is wrong." }, { status: 403 });
+        return Response.json({ error: t("Current password is wrong.") }, { status: 403 });
       }
     }
     newHash = await hashPassword(parsed.data.newPassword);

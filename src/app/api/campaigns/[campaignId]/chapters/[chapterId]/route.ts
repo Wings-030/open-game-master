@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getChapter, updateChapter } from "@/lib/db/chapters";
@@ -25,13 +26,13 @@ export async function PATCH(
 
   const chapter = getChapter(chapterId);
   if (!chapter || chapter.campaignId !== campaignId) {
-    return Response.json({ error: "Chapter not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Chapter not found.") }, { status: 404 });
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = patchSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid chapter update." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid chapter update.") }, { status: 400 });
   }
 
   const updated = updateChapter(chapterId, parsed.data);

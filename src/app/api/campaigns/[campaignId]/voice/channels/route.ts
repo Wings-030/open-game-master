@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
@@ -48,31 +49,31 @@ export async function POST(
   }
   const parsed = schema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Malformed channel request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Malformed channel request.") }, { status: 400 });
   }
   const room = getRoom(campaignId);
   if (!room) {
-    return Response.json({ error: "Nobody is on the call." }, { status: 409 });
+    return Response.json({ error: requestT(request)("Nobody is on the call.") }, { status: 409 });
   }
   const { action, channelId, name, userId } = parsed.data;
 
   if (action === "open") {
     if (!name) {
-      return Response.json({ error: "Name the room." }, { status: 400 });
+      return Response.json({ error: requestT(request)("Name the room.") }, { status: 400 });
     }
     if (room.channels.length >= 8) {
-      return Response.json({ error: "That is enough side rooms." }, { status: 400 });
+      return Response.json({ error: requestT(request)("That is enough side rooms.") }, { status: 400 });
     }
     room.channels.push({ id: randomUUID(), name });
   } else if (action === "rename") {
     const channel = room.channels.find((entry) => entry.id === channelId);
     if (!channel || channel.id === TABLE_CHANNEL_ID) {
-      return Response.json({ error: "That room cannot be renamed." }, { status: 400 });
+      return Response.json({ error: requestT(request)("That room cannot be renamed.") }, { status: 400 });
     }
     channel.name = name || channel.name;
   } else if (action === "close") {
     if (!channelId || channelId === TABLE_CHANNEL_ID) {
-      return Response.json({ error: "The table cannot be closed." }, { status: 400 });
+      return Response.json({ error: requestT(request)("The table cannot be closed.") }, { status: 400 });
     }
     // Closing returns the occupants to the table rather than disconnecting
     // them: they asked to be on a call, not to be in that particular room.
@@ -85,11 +86,11 @@ export async function POST(
   } else if (action === "move") {
     const peer = userId ? room.peers.get(userId) : null;
     if (!peer) {
-      return Response.json({ error: "They are not on the call." }, { status: 404 });
+      return Response.json({ error: requestT(request)("They are not on the call.") }, { status: 404 });
     }
     const target = channelId ?? TABLE_CHANNEL_ID;
     if (!room.channels.some((entry) => entry.id === target)) {
-      return Response.json({ error: "No such room." }, { status: 404 });
+      return Response.json({ error: requestT(request)("No such room.") }, { status: 404 });
     }
     peer.channelId = target;
   } else {

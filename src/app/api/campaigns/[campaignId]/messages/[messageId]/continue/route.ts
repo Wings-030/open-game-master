@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { getLatestDmMessage } from "@/lib/db/messages";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 // changes what the whole table is reading.
 
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string; messageId: string }> },
 ) {
   const { campaignId, messageId } = await params;
@@ -27,14 +28,14 @@ export async function POST(
   const latest = getLatestDmMessage(campaignId);
   if (!latest || latest.id !== messageId) {
     return Response.json(
-      { error: "Only the GM's most recent message can be continued." },
+      { error: requestT(request)("Only the GM's most recent message can be continued.") },
       { status: 400 },
     );
   }
   // A turn in flight is about to write past this narration, and the continue
   // would queue behind it and extend a message the story has moved on from.
   if (getDmStatus(campaignId) !== "idle") {
-    return Response.json({ error: "The GM is mid-turn; try again after." }, { status: 409 });
+    return Response.json({ error: requestT(request)("The GM is mid-turn; try again after.") }, { status: 409 });
   }
   // Narration, which would wait at the DM queue's gate with this request
   // held open for the whole break: refused at once instead.

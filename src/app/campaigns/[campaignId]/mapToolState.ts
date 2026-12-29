@@ -19,7 +19,6 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { BRUSH_LABEL_KEYS, type Brush as BrushName } from "@/lib/battlemap/paint";
-import { translate } from "@/lib/messages-logic";
 import type { ZoneKind } from "@/lib/battlemap/scene";
 import type { StampKind } from "@/lib/battlemap/stamp";
 import { SHAPE_EFFECTS, type ShapeTool } from "@/lib/battlemap/tools";
@@ -184,7 +183,7 @@ export function mapHotkeyGroups(caps: SurfaceCaps) {
     { title: "Tools", rows: chips.map((entry) => ({ keys: [entry.key], does: entry.label })) },
     {
       title: "Brushes",
-      rows: Object.entries(BRUSH_KEYS).map(([key, brush]) => ({ keys: [key], does: translate("en", BRUSH_LABEL_KEYS[brush]) })),
+      rows: Object.entries(BRUSH_KEYS).map(([key, brush]) => ({ keys: [key], does: BRUSH_LABEL_KEYS[brush] })),
     },
     {
       title: "Editing",

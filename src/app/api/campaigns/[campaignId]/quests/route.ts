@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireMember, requireStoryAuthority, steersStory } from "@/lib/campaign-api";
 import { insertQuest, listQuests } from "@/lib/db/quests";
 import { normalizeObjectives, normalizeQuestStatus, questsVisibleTo } from "@/lib/dm/quest-logic";
@@ -32,12 +33,12 @@ export async function POST(
   }
   const parsed = questBodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid quest." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid quest.") }, { status: 400 });
   }
   const raw = parsed.data;
   const title = typeof raw.title === "string" ? raw.title.trim() : "";
   if (!title) {
-    return Response.json({ error: "A quest needs a title." }, { status: 400 });
+    return Response.json({ error: requestT(request)("A quest needs a title.") }, { status: 400 });
   }
   const quest = insertQuest({
     campaignId,

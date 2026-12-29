@@ -1,6 +1,7 @@
 import { isErrorResponse, requireLead } from "@/lib/campaign-api";
 import { regenerateInviteCode } from "@/lib/db/campaigns";
 import { publishPersisted } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 // campaign, so one leaked screenshot meant strangers could join forever; the
 // lead can now cut every old link off in one click.
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
@@ -20,7 +21,7 @@ export async function POST(
 
   const inviteCode = regenerateInviteCode(campaignId);
   if (!inviteCode) {
-    return Response.json({ error: "Could not regenerate the invite code." }, { status: 500 });
+    return Response.json({ error: requestT(request)("Could not regenerate the invite code.") }, { status: 500 });
   }
 
   publishPersisted(campaignId, "campaign_updated", { inviteCode });

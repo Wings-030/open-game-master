@@ -1,5 +1,6 @@
 "use client";
 
+import { isCompositionKey } from "@/lib/composition-key";
 import { Eye, EyeOff, Hand, Loader2, Send } from "lucide-react";
 import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { Dispatch, FormEvent, RefObject, SetStateAction } from "react";
@@ -651,6 +652,7 @@ function ComposerInner({
             {...names.fieldProps}
             onKeyDown={(event) => {
               // Enter picks a name while the menu is up, and sends otherwise.
+              if (isCompositionKey(event.nativeEvent)) return;
               if (names.onKeyDown(event)) {
                 return;
               }

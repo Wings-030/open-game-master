@@ -175,7 +175,7 @@ export function VoicePicker({
             }
           }}
           maxLength={120}
-          aria-label={`${label}: custom voice`}
+          aria-label={t("{label}: custom voice", { label })}
           placeholder={list.provider === "openai" ? "alloy" : "af_heart(30)+af_bella(70)"}
           className={cn(ui.input, "reveal min-w-0 grow basis-40", size === "sm" && "px-2 py-1 text-xs")}
         />

@@ -161,10 +161,6 @@
       "Unknown action.",
       "Unknown action."
     ],
-    "app/api/auth/change-password/route.ts": [
-      "Current password is wrong.",
-      "Invalid input."
-    ],
     "app/api/auth/discord/start/route.ts": [
       "Discord sign-in is not configured."
     ],
@@ -173,21 +169,6 @@
       "Not found.",
       "Only the app that hosts this world can do that.",
       "This world has no owner yet."
-    ],
-    "app/api/auth/register/route.ts": [
-      "Ask the host for the table's room code; that is the way into this world.",
-      "Invalid input.",
-      "Signups are disabled.",
-      "That invite code is not valid (or has been used up).",
-      "That room code does not match a campaign on this server.",
-      "That setup code is not right. Copy it from the server log.",
-      "That username is taken.",
-      "The app that hosts this world makes its first account. Open the app and choose Enter my world.",
-      "This server has just been set up. Log in instead.",
-      "This server has just been set up. Log in instead.",
-      "This server has no accounts yet. Enter the setup code from the server log to create the admin account.",
-      "This server needs an invite code to create an account.",
-      "Too many attempts. Try again in {…}s."
     ],
     "app/api/auth/token/route.ts": [
       "Invalid input.",
@@ -244,15 +225,6 @@
     "app/api/campaigns/[campaignId]/calendar/events/route.ts": [
       "An event needs a title and a day."
     ],
-    "app/api/campaigns/[campaignId]/chapters/[chapterId]/route.ts": [
-      "Chapter not found.",
-      "Invalid chapter update."
-    ],
-    "app/api/campaigns/[campaignId]/chapters/rollback/route.ts": [
-      "Invalid rewind request.",
-      "No rewind point exists for that chapter.",
-      "The rewind failed."
-    ],
     "app/api/campaigns/[campaignId]/clone/route.ts": [
       "Invalid clone.",
       "Set a new password to continue."
@@ -307,11 +279,6 @@
     ],
     "app/api/campaigns/[campaignId]/corrections/route.ts": [
       "Name the fixes and one reason."
-    ],
-    "app/api/campaigns/[campaignId]/cover/route.ts": [
-      "Could not save the cover.",
-      "The cover must be an image uploaded to this server.",
-      "This server has no image backend, so it cannot paint a cover. Upload one instead."
     ],
     "app/api/campaigns/[campaignId]/discord/route.ts": [
       "Only a campaign posts to Discord, not a workshop or a test fight.",
@@ -565,9 +532,6 @@
       "Source not found.",
       "The campaign has ended."
     ],
-    "app/api/campaigns/[campaignId]/invite/route.ts": [
-      "Could not regenerate the invite code."
-    ],
     "app/api/campaigns/[campaignId]/item-proposals/[proposalId]/route.ts": [
       "Choose an answer: join, play_along, report or refuse.",
       "Invalid action.",
@@ -636,51 +600,11 @@
       "Invalid member update.",
       "This campaign does not allow physical dice."
     ],
-    "app/api/campaigns/[campaignId]/messages/[messageId]/continue/route.ts": [
-      "Only the GM's most recent message can be continued.",
-      "The GM is mid-turn; try again after."
-    ],
-    "app/api/campaigns/[campaignId]/messages/[messageId]/edit/route.ts": [
-      "Could not save the edit.",
-      "Invalid edit.",
-      "Message not found.",
-      "Only GM narration can be edited."
-    ],
-    "app/api/campaigns/[campaignId]/messages/[messageId]/narrate/route.ts": [
-      "Message not found.",
-      "Narration failed. Check that the speech service is reachable.",
-      "Narration failed. {…}",
-      "Narration is switched off on this server (Admin > Speech).",
-      "Only the GM's narration can be voiced."
-    ],
-    "app/api/campaigns/[campaignId]/messages/[messageId]/renarrate/route.ts": [
-      "Invalid reroll request.",
-      "Invalid select request.",
-      "Only the GM's most recent message can be rerolled.",
-      "The GM is mid-turn; try again after."
-    ],
-    "app/api/campaigns/[campaignId]/messages/[messageId]/take-back/route.ts": [
-      "Invalid take-back request."
-    ],
-    "app/api/campaigns/[campaignId]/messages/route.ts": [
-      "before must be a message seq and limit a whole number from 1 to {…}."
-    ],
     "app/api/campaigns/[campaignId]/mute/route.ts": [
       "Invalid request.",
       "That user is not in this campaign.",
       "The owner of the campaign cannot be muted.",
       "You cannot mute yourself."
-    ],
-    "app/api/campaigns/[campaignId]/notes/[noteId]/route.ts": [
-      "Invalid note update.",
-      "Note not found.",
-      "Note not found.",
-      "Note not found.",
-      "Note not found."
-    ],
-    "app/api/campaigns/[campaignId]/notes/route.ts": [
-      "Character not found.",
-      "Invalid note."
     ],
     "app/api/campaigns/[campaignId]/npcs/review/route.ts": [
       "Another NPC is already called \"{…}\". Merge them instead.",
@@ -750,15 +674,6 @@
       "That change could not be read.",
       "That faction is not in this campaign. Pick again."
     ],
-    "app/api/campaigns/[campaignId]/quests/[questId]/route.ts": [
-      "Invalid quest.",
-      "Quest not found.",
-      "This quest comes from the story. Mark it done or failed instead."
-    ],
-    "app/api/campaigns/[campaignId]/quests/route.ts": [
-      "A quest needs a title.",
-      "Invalid quest."
-    ],
     "app/api/campaigns/[campaignId]/ready/route.ts": [
       "Invalid input."
     ],
@@ -800,15 +715,6 @@
       "Unknown skill.",
       "{…} automatically fails: {…}.",
       "{…} is dead and makes no rolls."
-    ],
-    "app/api/campaigns/[campaignId]/route.ts": [
-      "Campaign has already started.",
-      "Invalid update.",
-      "Invalid update.",
-      "Max players cannot drop below the current party size.",
-      "Only the campaign owner can delete it.",
-      "Only the campaign owner or the GM can do that.",
-      "The campaign has ended."
     ],
     "app/api/campaigns/[campaignId]/rules/route.ts": [
       "Invalid chunk update.",
@@ -916,13 +822,6 @@
       "The campaign has ended.",
       "The story is still being told. End the session once this turn lands, or press Stop first."
     ],
-    "app/api/campaigns/[campaignId]/settings/route.ts": [
-      "Campaign not found.",
-      "Campaign not found.",
-      "Invalid game settings.",
-      "Only the Game Master can hand the game to someone else or to the AI.",
-      "That theme is not one of this campaign's."
-    ],
     "app/api/campaigns/[campaignId]/sheet/hand/route.ts": [
       "Could not save the hand.",
       "Say which cards stay in the hand.",
@@ -1009,31 +908,6 @@
     "app/api/campaigns/[campaignId]/shops/route.ts": [
       "A shop needs a name."
     ],
-    "app/api/campaigns/[campaignId]/side-chat/[threadId]/members/route.ts": [
-      "Direct chats can't be left.",
-      "Direct chats can't gain members.",
-      "Invalid input.",
-      "Not found.",
-      "Not found.",
-      "They aren't in this campaign."
-    ],
-    "app/api/campaigns/[campaignId]/side-chat/[threadId]/messages/route.ts": [
-      "Message can't be empty.",
-      "Not found.",
-      "Not found.",
-      "One of you has blocked the other."
-    ],
-    "app/api/campaigns/[campaignId]/side-chat/[threadId]/read/route.ts": [
-      "Invalid input.",
-      "Not found."
-    ],
-    "app/api/campaigns/[campaignId]/side-chat/route.ts": [
-      "A direct chat has exactly one other member.",
-      "Everyone in a chat must be in the campaign.",
-      "Invalid input.",
-      "Pick at least one other member.",
-      "You cannot open a chat with a player one of you has blocked."
-    ],
     "app/api/campaigns/[campaignId]/story-settings/route.ts": [
       "Campaign not found.",
       "Invalid story settings.",
@@ -1057,16 +931,6 @@
       "Say whose voice print to forget.",
       "That person is not at this table."
     ],
-    "app/api/campaigns/[campaignId]/voice/channels/route.ts": [
-      "Malformed channel request.",
-      "Name the room.",
-      "No such room.",
-      "Nobody is on the call.",
-      "That is enough side rooms.",
-      "That room cannot be renamed.",
-      "The table cannot be closed.",
-      "They are not on the call."
-    ],
     "app/api/campaigns/[campaignId]/voice/connect/route.ts": [
       "Malformed transport connect.",
       "Unknown transport.",
@@ -1084,9 +948,6 @@
       "Malformed ICE restart.",
       "Unknown transport.",
       "You are not on the call."
-    ],
-    "app/api/campaigns/[campaignId]/voice/join/route.ts": [
-      "Voice chat could not start on this server."
     ],
     "app/api/campaigns/[campaignId]/voice/mesh/heartbeat/route.ts": [
       "Not on the call anymore."
@@ -1183,16 +1044,6 @@
       "Invalid invite code.",
       "No table answers to that code.",
       "Not found.",
-      "Too many attempts. Try again in {…}s."
-    ],
-    "app/api/campaigns/join/preview/route.ts": [
-      "Invalid invite code.",
-      "No table answers to that code.",
-      "Too many attempts. Try again in {…}s."
-    ],
-    "app/api/campaigns/join/route.ts": [
-      "Invalid invite code.",
-      "Set a new password to continue.",
       "Too many attempts. Try again in {…}s."
     ],
     "app/api/characters/[characterId]/clone/route.ts": [
@@ -1395,18 +1246,6 @@
     ],
     "app/api/starters/route.ts": [
       "A starter needs a kind, a name of up to 80 letters, and what it holds."
-    ],
-    "app/api/stt/route.ts": [
-      "Could not reach OpenAI for transcription.",
-      "OpenAI could not transcribe that.",
-      "OpenAI refused the key for transcription.",
-      "Recording too long.",
-      "Send audio as multipart field 'audio'.",
-      "Speech service unreachable. Is odm-stt running on this server?",
-      "The built-in speech engine could not transcribe that.",
-      "The speech service could not transcribe that.",
-      "This server has no speech-to-text. An admin can install it under Admin > Speech.",
-      "This server wants 16 kHz WAV for dictation. Reload the page and try again."
     ],
     "app/api/workshops/[workshopId]/coauthors/[userId]/route.ts": [
       "They are not a co-author of this workshop.",
@@ -1729,36 +1568,6 @@
     "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx": [
       "goblin x4 hobgoblin"
     ],
-    "app/campaigns/[campaignId]/EditCampaignDialog.tsx": [
-      "Could not change the cover.",
-      "Could not reach the server.",
-      "Could not reach the server.",
-      "Could not save the campaign settings.",
-      "Cover art",
-      "Difficulty",
-      "Edit campaign",
-      "Paint one",
-      "Painting",
-      "Players",
-      "Premise",
-      "Remove",
-      "Save changes",
-      "Start level",
-      "That image would not upload.",
-      "That image would not upload.",
-      "The cover did not paint. Try again, or upload one.",
-      "The story",
-      "The table",
-      "Title",
-      "Upload",
-      "World or theme notes"
-    ],
-    "app/campaigns/[campaignId]/InlineMessageEditor.tsx": [
-      "Cancel",
-      "Enter saves, Shift+Enter for a new line, Escape cancels. Keep the dice markers.",
-      "Narration",
-      "Save"
-    ],
     "app/campaigns/[campaignId]/ItemProposalBar.tsx": [
       "Accept",
       "Decline",
@@ -1797,32 +1606,8 @@
       "{…} tool proficiency",
       "{…} tools"
     ],
-    "app/campaigns/[campaignId]/MapInspector.tsx": [
-      "Everyone who has been there",
-      "Holding",
-      "Inspector",
-      "Move over the canvas to read a tile, or take up Select and tap a placed thing to work on it.",
-      "Nothing placed",
-      "Only you",
-      "Tile",
-      "{…} things selected"
-    ],
     "app/campaigns/[campaignId]/MapLayersPanel.tsx": [
       "GM"
-    ],
-    "app/campaigns/[campaignId]/MapOptions.tsx": [
-      "Drag to move. Pinch or scroll to zoom; the corner buttons do the same.",
-      "Pick a tool from the rail and draw on the map.",
-      "Pick a tool. Keys 1 to 6 pick a brush, Escape puts the tool down, Ctrl+Z takes back the last edit.",
-      "Tap a tile to pick up whatever brush painted it.",
-      "Tools",
-      "What you select shows in the inspector, with everything that can be done to it."
-    ],
-    "app/campaigns/[campaignId]/MapRail.tsx": [
-      "Every key (?)",
-      "Keys",
-      "Keys",
-      "Map tools"
     ],
     "app/campaigns/[campaignId]/MapSceneTools.tsx": [
       "Barrel",
@@ -1841,21 +1626,10 @@
       "skin",
       "· yours"
     ],
-    "app/campaigns/[campaignId]/MessageContent.tsx": [
-      "Illustration failed; the story carries on.",
-      "Waiting for the render queue..."
-    ],
     "app/campaigns/[campaignId]/NameMenu.tsx": [
       "Enter",
       "Esc",
       "Tab"
-    ],
-    "app/campaigns/[campaignId]/NewAdventurerBanner.tsx": [
-      "A new adventurer",
-      "Dismiss",
-      "Dismiss",
-      "Let the GM do it",
-      "Write intro"
     ],
     "app/campaigns/[campaignId]/NpcFields.tsx": [
       "How they stand with {…}",
@@ -1881,11 +1655,6 @@
       "Before you roll:",
       "Could not reach the server.",
       "Could not use that."
-    ],
-    "app/campaigns/[campaignId]/PushToTalk.tsx": [
-      "Hold to talk",
-      "Hold to talk, or hold {…}",
-      "{…}. The words wait in the box until you send them."
     ],
     "app/campaigns/[campaignId]/RenarrateDialog.tsx": [
       "Cancel",
@@ -1968,9 +1737,6 @@
     "app/campaigns/[campaignId]/SubclassChoicePick.tsx": [
       "/1 chosen"
     ],
-    "app/campaigns/[campaignId]/side-panel-loaders.tsx": [
-      "Loading"
-    ],
     "app/campaigns/[campaignId]/useMapSelection.tsx": [
       "Apply",
       "Bright radius, in feet",
@@ -2034,10 +1800,6 @@
       "These agree on every row the table checks.",
       "of",
       "rows)"
-    ],
-    "app/settings/DeleteAccountDialog.tsx": [
-      "Cancel",
-      "Messages you wrote in other people's campaigns stay in those transcripts without your name on them. Once the account is erased it cannot be brought back."
     ],
     "app/settings/page.tsx": [
       "App home"
@@ -2318,13 +2080,8 @@
       "Painting the cover"
     ],
     "components/CommandPalette.tsx": [
-      "Close",
       "Enter",
-      "Esc",
-      "Nothing here answers to that.",
-      "move",
-      "of",
-      "run"
+      "Esc"
     ],
     "components/CopyLine.tsx": [
       "Copy {…}"
@@ -2337,19 +2094,6 @@
       "Why the fix",
       "Why the fix? Optional:"
     ],
-    "components/DictateField.tsx": [
-      "Discard",
-      "Dismiss",
-      "Finish dictating: {…}",
-      "Listening. Tap the square when you are done.",
-      "Speak instead of typing. Tap to start, tap again to finish.",
-      "Stops itself at {…}",
-      "Tap to finish. The words land in the field.",
-      "Waiting for the microphone...",
-      "Writing down what you said (part {…} of {…})...",
-      "Writing down what you said...",
-      "{…}: speak instead of typing"
-    ],
     "components/HandoutStage.tsx": [
       "Download",
       "Fold away",
@@ -2358,21 +2102,11 @@
       "Open the pages",
       "Take it down"
     ],
-    "components/HelpParts.tsx": [
-      "Help contents"
-    ],
-    "components/PageSkeleton.tsx": [
-      "Loading",
-      "Loading the table"
-    ],
     "components/UnofficialPackNotice.tsx": [
       "This campaign is a fan-created work and is not affiliated with, sponsored by, or endorsed by {…}.",
       "This campaign is community-created content and does not ship with Open Game Master.",
       "Unofficial community campaign",
       "Unofficial community campaign."
-    ],
-    "components/VoicePicker.tsx": [
-      "{…}: custom voice"
     ],
     "components/WorldPackGallery.tsx": [
       "Factions",
@@ -2423,14 +2157,8 @@
     "components/ui/DateTimePicker.tsx": [
       "Hour"
     ],
-    "components/ui/Dialog.tsx": [
-      "Close"
-    ],
     "components/ui/DiamondStepper.tsx": [
       "Steps"
-    ],
-    "components/ui/HotkeyOverlay.tsx": [
-      "Every key has a button on screen; on a phone the buttons are the way in."
     ],
     "components/ui/Markdown.tsx": [
       "Nothing by this name yet",
@@ -2439,12 +2167,6 @@
       "Roll {…}",
       "{…} came to {…}. Roll it again",
       "{…} came to {…}. Roll it again"
-    ],
-    "components/ui/PromptDialog.tsx": [
-      "Cancel"
-    ],
-    "components/ui/Sheet.tsx": [
-      "Close"
     ]
   }
 }

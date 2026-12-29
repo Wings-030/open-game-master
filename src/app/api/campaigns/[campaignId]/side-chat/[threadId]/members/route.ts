@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
@@ -23,19 +24,19 @@ export async function POST(
   }
   const thread = getThreadForUser(threadId, context.user.id);
   if (!thread || thread.campaignId !== campaignId) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   if (thread.kind !== "group") {
-    return Response.json({ error: "Direct chats can't gain members." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Direct chats can't gain members.") }, { status: 400 });
   }
   const raw = await request.json().catch(() => ({}));
   const parsed = addSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
   const roster = new Set(listMembers(campaignId).map((member) => member.userId));
   if (!roster.has(parsed.data.userId)) {
-    return Response.json({ error: "They aren't in this campaign." }, { status: 400 });
+    return Response.json({ error: requestT(request)("They aren't in this campaign.") }, { status: 400 });
   }
   addGroupMember(threadId, parsed.data.userId);
   publishEphemeral(campaignId, "side_activity", {});
@@ -44,7 +45,7 @@ export async function POST(
 
 // Leave the thread (the last member out deletes it).
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string; threadId: string }> },
 ) {
   const { campaignId, threadId } = await params;
@@ -54,10 +55,10 @@ export async function DELETE(
   }
   const thread = getThreadForUser(threadId, context.user.id);
   if (!thread || thread.campaignId !== campaignId) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   if (thread.kind !== "group") {
-    return Response.json({ error: "Direct chats can't be left." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Direct chats can't be left.") }, { status: 400 });
   }
   leaveThread(threadId, context.user.id);
   publishEphemeral(campaignId, "side_activity", {});

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { findCampaignByInviteCode } from "@/lib/db/campaigns";
 import { joinPreviewFor } from "@/lib/join-preview";
 import { checkLogin, clientIp, recordLoginFailure, recordLoginSuccess } from "@/lib/login-throttle";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,24 +14,25 @@ const querySchema = z.string().trim().toUpperCase().min(4).max(12);
 // wrong guess costs the caller the same escalating lockout a wrong password
 // does, per address rather than per user because there is no user yet.
 export async function GET(request: Request) {
+  const t = requestT(request);
   const url = new URL(request.url);
   const parsed = querySchema.safeParse(url.searchParams.get("code") ?? "");
   if (!parsed.success) {
-    return Response.json({ error: "Invalid invite code." }, { status: 400 });
+    return Response.json({ error: t("Invalid invite code.") }, { status: 400 });
   }
   const ip = clientIp(request);
   const throttle = `join-preview:${ip}`;
   const gate = checkLogin(throttle);
   if (gate.blocked) {
     return Response.json(
-      { error: `Too many attempts. Try again in ${gate.retryAfterSec}s.` },
+      { error: t("Too many attempts. Try again in {seconds}s.", { seconds: gate.retryAfterSec }) },
       { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
     );
   }
   const campaign = findCampaignByInviteCode(parsed.data);
   if (!campaign || campaign.kind !== "campaign") {
     recordLoginFailure(throttle);
-    return Response.json({ error: "No table answers to that code." }, { status: 404 });
+    return Response.json({ error: t("No table answers to that code.") }, { status: 404 });
   }
   recordLoginSuccess(throttle);
   const preview = joinPreviewFor(campaign);

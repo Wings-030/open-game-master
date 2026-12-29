@@ -1,5 +1,7 @@
 "use client";
 
+import { isCompositionKey } from "@/lib/composition-key";
+import { useT } from "@/lib/locale";
 import { Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -31,6 +33,7 @@ export function InlineMessageEditor({
   onSave: (content: string) => Promise<string | null>;
   onCancel: () => void;
 }) {
+  const t = useT();
   const ref = useRef<HTMLTextAreaElement | null>(null);
   const [draft, setDraft] = useState(initial);
   const [busy, setBusy] = useState(false);
@@ -65,7 +68,7 @@ export function InlineMessageEditor({
   return (
     <div className="space-y-1.5">
       <DictateField
-        label="Narration"
+        label={t("Narration")}
         disabled={busy}
         onTranscript={(text) => {
           setDraft((current) => appendDictation(current, text));
@@ -87,6 +90,7 @@ export function InlineMessageEditor({
             grow(event.currentTarget);
           }}
           onKeyDown={(event) => {
+            if (isCompositionKey(event.nativeEvent)) return;
             if (event.key === "Enter" && !event.shiftKey) {
               event.preventDefault();
               void save();
@@ -106,7 +110,7 @@ export function InlineMessageEditor({
           disabled={busy}
           className={cn(ui.btnPrimary, "h-8 px-3 text-[11px]")}
         >
-          <Check className="size-3" /> Save
+          <Check className="size-3" /> {t("Save", { context: "action.save" })}
         </button>
         <button
           type="button"
@@ -114,10 +118,10 @@ export function InlineMessageEditor({
           disabled={busy} aria-busy={busy}
           className={cn(ui.btnSmall, "px-3 py-1.5 text-[11px]")}
         >
-          <X className="size-3" /> Cancel
+          <X className="size-3" /> {t("Cancel")}
         </button>
         <span className="text-[10px] text-stone-600">
-          Enter saves, Shift+Enter for a new line, Escape cancels. Keep the dice markers.
+          {t("Enter saves, Shift+Enter for a new line, Escape cancels. Keep the dice markers.")}
         </span>
       </div>
     </div>

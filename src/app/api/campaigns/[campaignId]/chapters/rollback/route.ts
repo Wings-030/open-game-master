@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { correctionsField } from "@/lib/correction-reasons";
@@ -32,14 +33,14 @@ export async function POST(
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid rewind request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid rewind request.") }, { status: 400 });
   }
   const { chapterIndex, confirm } = parsed.data;
 
   const scope = computeRollbackScope(campaignId, chapterIndex);
   if (!scope) {
     return Response.json(
-      { error: "No rewind point exists for that chapter." },
+      { error: requestT(request)("No rewind point exists for that chapter.") },
       { status: 404 },
     );
   }
@@ -51,7 +52,7 @@ export async function POST(
   const result = await performRollback(campaignId, chapterIndex, context.user.id);
   if (!result.ok) {
     return Response.json(
-      { error: result.error ?? "The rewind failed." },
+      { error: result.error ?? requestT(request)("The rewind failed.") },
       { status: 500 },
     );
   }

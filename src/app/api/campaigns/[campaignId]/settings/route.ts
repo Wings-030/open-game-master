@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { campaignSeats, setDmMode, updateGameSettings } from "@/lib/db/campaigns";
 import { isPrimaryDm, narratorIsAi } from "@/lib/dm/viewer";
@@ -36,7 +37,7 @@ export async function PATCH(
   const raw: unknown = await request.json().catch(() => ({}));
   const parsed = gameSettingsSchema.safeParse(layOver(context.campaign.gameSettings, raw));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid game settings." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid game settings.") }, { status: 400 });
   }
   // Only the settings the body named are written back, so a change that lands
   // between the read above and the write below keeps its value.
@@ -45,7 +46,7 @@ export async function PATCH(
   // A player-made theme has to be one of this campaign's own. One from a
   // workshop comes in through the theme route, which brings its copy.
   if (sent.has("appearanceTheme") && isCustomThemeChoice(parsed.data.appearanceTheme) && !campaignThemeLook({ id: campaignId, gameSettings: parsed.data })) {
-    return Response.json({ error: "That theme is not one of this campaign's." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That theme is not one of this campaign's.") }, { status: 400 });
   }
 
   // dmMode does not go through the generic merge: the DM seat is an invariant
@@ -63,7 +64,7 @@ export async function PATCH(
       campaign.ownerUserId !== user.id
     ) {
       return Response.json(
-        { error: "Only the Game Master can hand the game to someone else or to the AI." },
+        { error: requestT(request)("Only the Game Master can hand the game to someone else or to the AI.") },
         { status: 403 },
       );
     }
@@ -75,11 +76,11 @@ export async function PATCH(
       !storyConfigured(campaign.settings) &&
       !(await storytellerConfigured())
     ) {
-      return Response.json({ error: NO_STORYTELLER_MESSAGE, reason: "no_storyteller" }, { status: 409 });
+      return Response.json({ error: requestT(request)(NO_STORYTELLER_MESSAGE), reason: "no_storyteller" }, { status: 409 });
     }
     const changed = setDmMode(campaignId, dmMode, context.user.id);
     if (!changed) {
-      return Response.json({ error: "Campaign not found." }, { status: 404 });
+      return Response.json({ error: requestT(request)("Campaign not found.") }, { status: 404 });
     }
     publishPersisted(campaignId, "dm_seat_changed", { seat: "dm", userId: changed.dmUserId });
     // Handed to the AI with players waiting on the person who ran it: answer.
@@ -96,7 +97,7 @@ export async function PATCH(
     ...voice,
   });
   if (!gameSettings) {
-    return Response.json({ error: "Campaign not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Campaign not found.") }, { status: 404 });
   }
   publishPersisted(campaignId, "campaign_updated", {
     gameSettings,

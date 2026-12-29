@@ -46,8 +46,7 @@ export function DeleteAccountDialog({
       width="w-[min(92vw,26rem)]"
     >
       <p className="text-xs leading-5 text-stone-400">
-        {graceCopy} Messages you wrote in other people&apos;s campaigns stay in those transcripts
-        without your name on them. Once the account is erased it cannot be brought back.
+        {graceCopy} {t("Messages you wrote in other people's campaigns stay in those transcripts without your name on them. Once the account is erased it cannot be brought back.")}
       </p>
       {/* Not a form: Enter in the field must never be what erases an account. */}
       <div className="mt-4">
@@ -65,7 +64,7 @@ export function DeleteAccountDialog({
         {error ? <p role="alert" className="motion-shake mt-2 text-xs text-red-400">{error}</p> : null}
         <div className="mt-4 flex justify-end gap-2">
           <button type="button" onClick={onClose} disabled={deleting} className={ui.btnSmall}>
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             type="button"
