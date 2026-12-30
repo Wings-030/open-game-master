@@ -16535,7 +16535,493 @@
     "Drag a box of light or dark.": "拖出矩形的明亮或黑暗区域。",
     "Roll the whole field from a seed. It lands in the history, so undo puts the old one back.": "根据种子随机生成整张地图。生成操作会记入历史，可以撤销并恢复原图。",
     "Drag to move the map. Two fingers or the wheel zoom it.": "拖动平移地图，双指捏合或使用滚轮缩放。",
-    "Drag the picture's corners into register with the grid.": "拖动图片各角，使图片与网格对齐。"
+    "Drag the picture's corners into register with the grid.": "拖动图片各角，使图片与网格对齐。",
+    "Discord sign-in is not configured.": "尚未配置 Discord 登录。",
+    "Only the app that hosts this world can do that.": "只有托管这个世界的应用才能执行此操作。",
+    "This world has no owner yet.": "这个世界还没有所有者。",
+    "Name a bed, a music cue or a sound.": "请指定环境音、配乐或音效。",
+    "Drawing on the board is off at this table.": "本桌未开启棋盘绘图。",
+    "That is not a drawing.": "绘图数据无效。",
+    "There is no board to draw on.": "还没有可供绘图的棋盘。",
+    "Say which drawing.": "请选择要操作的图画。",
+    "There is no board.": "当前没有棋盘。",
+    "Nothing of yours to erase.": "你没有可擦除的图画。",
+    "Invalid ping.": "标记无效。",
+    "There is no board to point at.": "还没有可供标记的棋盘。",
+    "No such event.": "找不到该事件。",
+    "An event needs a title and a day.": "请填写事件标题和日期。",
+    "Invalid clone.": "复制请求无效。",
+    "There is no such entry.": "找不到该条目。",
+    "Say whether to pin or hide the entry.": "请选择置顶或隐藏条目。",
+    "Say who or what to rename, and the new name.": "请指定要改名的对象和新名称。",
+    "Say who commands them in fights: a player, or nobody for the GM.": "请选择战斗中指挥同伴的玩家，留空则由 GM 指挥。",
+    "Only a player at the table can command a companion.": "只有本桌玩家才能指挥同伴。",
+    "That companion is not in your library.": "你的角色库中没有这位同伴。",
+    "Invalid companion sheet.": "同伴角色卡无效。",
+    "The campaign is not active.": "战役尚未开始或已结束。",
+    "This table has its own Game Master. Build the companion instead.": "本桌由真人 GM 主持，请手动创建同伴。",
+    "Companions are disabled for this campaign.": "本战役已禁用同伴。",
+    "The party already has its full number of companions.": "队伍中的同伴人数已达上限。",
+    "Whoever steers the story opens a coordinated plan.": "只有负责推进剧情的人才能发起协同行动。",
+    "Whoever steers the story sets the plan's order.": "只有负责推进剧情的人才能安排协同行动顺序。",
+    "Only the lead resolves the plan early.": "只有队长才能提前结算计划。",
+    "The party is not coordinating right now.": "队伍当前没有协同行动。",
+    "Only the lead sets the plan aside.": "只有队长才能搁置计划。",
+    "Name the fixes and one reason.": "请指定要说明的修正，并选择一个原因。",
+    "Say which passage, in a few words.": "请用几个字指出是哪段内容。",
+    "Invalid retry request.": "重试请求无效。",
+    "Invalid stop request.": "停止请求无效。",
+    "The GM already finished that.": "GM 已经处理完毕。",
+    "Write a sentence or two first.": "请先写一两句话。",
+    "That is not something the board can do.": "棋盘不支持此操作。",
+    "Name the token or the combatant to hide.": "请指定要隐藏的棋子或参战者。",
+    "Say how to move the clock.": "请选择如何调整时间。",
+    "Pick a preset or write a calendar.": "请选择预设或编写历法。",
+    "Say how many segments to move it, forward or back.": "请指定进度钟要前进或后退几格。",
+    "That clock could not be read.": "无法读取进度钟。",
+    "That clock is gone. Read the list again.": "该进度钟已移除，请刷新列表。",
+    "What that clock belongs to is not in this campaign. Pick again.": "该进度钟所属的对象不在本战役中，请重新选择。",
+    "That clock is already gone.": "该进度钟已经移除。",
+    "Say whether the standby screen goes down or up.": "请选择显示或收起待机画面。",
+    "Say what to change about the party.": "请指定要修改的队伍信息。",
+    "The AI runs this game; there is no GM seat to fill.": "本局由 AI 主持，无需安排 GM 席位。",
+    "Only the Game Master can hand out the GM seats.": "只有 GM 能分配主持席位。",
+    "Say which seat, and who fills it.": "请指定席位和入座者。",
+    "They already run the game; a co-GM has to be someone else.": "对方已经是主持人，请另选一位协助 GM。",
+    "A human-run game needs someone in the GM seat. Switch to the AI instead.": "真人主持的游戏必须保留一名 GM。你也可以改用 AI 主持。",
+    "The server is holding too many live connections. Retrying shortly.": "服务器的实时连接过多，稍后将自动重试。",
+    "Invalid patch.": "更新内容无效。",
+    "Fact not found.": "未找到该事实。",
+    "That floor request could not be read.": "无法读取发言权请求。",
+    "The initiative order owns the floor while a fight is running.": "战斗中按先攻顺序行动。",
+    "Pick at least one living player character to give the floor to.": "请至少选择一名存活的玩家角色发言。",
+    "That direction could not be read.": "无法读取剧情指示。",
+    "Write the direction first.": "请先写下剧情指示。",
+    "That user is not in this campaign.": "该用户未加入本战役。",
+    "Location not found.": "找不到地点。",
+    "That is not an uploaded image.": "这张图片尚未上传。",
+    "This server has no image model to draw with. Upload a map instead.": "此服务器没有可用的绘图模型，请上传地图。",
+    "No such place.": "找不到该地点。",
+    "Invalid member update.": "成员信息更新无效。",
+    "This campaign does not allow physical dice.": "本战役不允许使用实体骰。",
+    "You cannot mute yourself.": "你不能将自己禁言。",
+    "The owner of the campaign cannot be muted.": "无法将战役所有者禁言。",
+    "Describe the region first.": "请先描述这片区域。",
+    "There is no such realm in this campaign.": "本战役没有这个界域。",
+    "Invalid preview request.": "预览请求无效。",
+    "There is no such realm on this table's map.": "本桌地图上没有这个界域。",
+    "Invalid overworld update.": "世界地图更新无效。",
+    "A workshop has no party to place. The party is placed at the table, as it travels.": "工坊中没有可放置的队伍。开团后，队伍位置会随旅行更新。",
+    "That name is already taken here.": "这个名字已被占用。",
+    "A workshop has no party to write a backstory for.": "工坊中没有可编写背景故事的队伍。",
+    "Say whether to save or draft the party backstory.": "请选择保存队伍背景故事，或生成草稿。",
+    "Nobody has a character yet; there is no party to draft from.": "还没有人创建角色，暂时无法起草队伍背景故事。",
+    "Say what to change about the formation.": "请指定要调整的队形。",
+    "That pass could not be read.": "无法读取跳过行动的请求。",
+    "Invalid pin.": "置顶请求无效。",
+    "Invalid unpin.": "取消置顶的请求无效。",
+    "That pin is not yours to remove.": "你无权取消这条置顶。",
+    "That change could not be read.": "无法读取修改内容。",
+    "That faction is not in this campaign. Pick again.": "本战役没有这个阵营，请重新选择。",
+    "Invalid report.": "举报内容无效。",
+    "That message is not in this campaign.": "这条消息不属于本战役。",
+    "You already reported that message.": "你已经举报过这条消息。",
+    "Report a message or a player.": "请选择要举报的消息或玩家。",
+    "You cannot report yourself.": "你不能举报自己。",
+    "That player no longer exists.": "该玩家已不存在。",
+    "Invalid house rules.": "自订规则无效。",
+    "Invalid chunk update.": "规则片段更新无效。",
+    "Rule chunk not found.": "未找到规则片段。",
+    "This table does not use the X-card.": "本桌未启用 X 卡。",
+    "No such session (or it was cancelled).": "找不到该场次，可能已取消。",
+    "No such session.": "找不到该场次。",
+    "That time is in the past.": "请选择未来的时间。",
+    "Only a person at the table can end or start a session.": "只有本桌成员才能结束或开始场次。",
+    "Say whether to end the session or start the next one.": "请选择结束本场或开始下一场。",
+    "Only whoever runs the story or the party lead can end or start a session.": "只有负责推进剧情的人或队长才能结束或开始场次。",
+    "Only a campaign has sessions.": "只有战役才有场次。",
+    "The adventure has not begun yet.": "冒险还未开始。",
+    "The story is still being told. End the session once this turn lands, or press Stop first.": "GM 还在讲述剧情。请等本回合结束后再结束本场，或先点「停止」。",
+    "Invalid story settings.": "剧情设置无效。",
+    "The server's agent is not available.": "服务器的智能体不可用。",
+    "The server's agent has not been cleared to make pictures yet.": "服务器尚未授权智能体生成图片。",
+    "The adventure is not running, so there is nothing to pause.": "冒险未在进行，无需暂停。",
+    "Name the record whose earlier versions to read.": "请选择要查看历史版本的记录。",
+    "Say whose voice print to forget.": "请选择要删除谁的声纹。",
+    "Only the Game Master can forget another person's voice print.": "只有 GM 能删除他人的声纹。",
+    "That person is not at this table.": "此人不在本桌。",
+    "Malformed transport connect.": "语音传输连接请求格式有误。",
+    "You are not on the call.": "你尚未加入通话。",
+    "Unknown transport.": "找不到语音传输通道。",
+    "Malformed consume request.": "接收音频的请求格式有误。",
+    "Malformed hand request.": "举手请求格式有误。",
+    "Malformed ICE restart.": "重启 ICE 的请求格式有误。",
+    "Not on the call anymore.": "你已离开通话。",
+    "Signal too large.": "信令数据过大。",
+    "That peer is not on the call.": "对方未加入通话。",
+    "Malformed produce request.": "发送音频的请求格式有误。",
+    "Malformed resume request.": "恢复通话的请求格式有误。",
+    "Malformed state change.": "状态变更请求格式有误。",
+    "This table is not being transcribed.": "本桌未开启语音转写。",
+    "This server has no transcription service configured.": "此服务器尚未配置语音转写服务。",
+    "No audio in the ring.": "缓冲区中没有音频。",
+    "That ring is too large.": "音频缓冲区过大。",
+    "Pick a voice.": "请选择音色。",
+    "No one by that name at this table.": "本桌没有这个名字。",
+    "Only the Game Master can choose that voice.": "只有 GM 能选择该音色。",
+    "Only the Game Master can cast the table.": "只有 GM 能为全桌分配音色。",
+    "Invalid portrait update.": "肖像更新无效。",
+    "Character file is larger than 12MB.": "角色文件超过了 12 MB。",
+    "Character file is not valid JSON.": "角色文件的 JSON 格式无效。",
+    "Say which dice to roll: the ability scores, or a class's starting wealth at a table.": "请选择要掷骰决定的是属性值，还是本桌某职业的起始财富。",
+    "You can only invite friends.": "你只能邀请好友。",
+    "No pending request from that user.": "没有来自该用户的待处理请求。",
+    "Enter a username.": "请输入用户名。",
+    "Not signed in.": "尚未登录。",
+    "Too many live connections.": "实时连接过多。",
+    "Connection not found.": "找不到该连接。",
+    "This connection has expired. Connect the agent again.": "该连接已过期，请重新连接智能体。",
+    "Limit the connection to one campaign to make a poll link for it.": "请先将连接限定到一个战役，再创建轮询链接。",
+    "Play a character at that table first.": "请先在该桌扮演一名角色。",
+    "Give a receiver address.": "请填写接收地址。",
+    "You cannot block yourself.": "你不能屏蔽自己。",
+    "Invalid profile update.": "个人资料更新无效。",
+    "Password is required.": "请输入密码。",
+    "Password is wrong.": "密码错误。",
+    "esc": "Esc",
+    "The plan did not change.": "计划未能更新。",
+    "AI companion · acts as they see fit": "AI 同伴 · 自主行动",
+    "Checking the new order": "正在确认新顺序",
+    "Share draft": "分享草稿",
+    "Coordinated plan": "协同行动计划",
+    "The party acts together": "队伍协同行动",
+    "The lead has set the order: each step happens after the one before it, and characters in one step act at the same time. Write what your character does at their step. Nothing happens until every player is ready; then the GM resolves the plan as one scene, step by step.": "队长已安排好行动顺序。同一步的角色同时行动，各步骤依次进行。请写下你的角色在对应步骤要做什么。等所有玩家都准备好，GM 就会在同一场景中逐步结算。",
+    "Say what each character does in the same moment, with any \"while\", \"after\" or \"if\". Nothing happens until every player is ready; then the GM resolves the plan as one moment.": "写下各角色同一时刻要做的事。可以用「趁……时」「等……之后」或「如果……就……」说明配合方式。等所有玩家都准备好，GM 就会一并结算。",
+    "The plan's order": "计划中的行动顺序",
+    "· at the same time": "· 同时行动",
+    "Put the characters in the order they act. Drag a name onto a step to act with it, or between steps for a step of its own; the arrows do the same. A player who is already Ready and whose place changes is asked to look again.": "按行动顺序排列角色。把名字拖到某一步可一起行动，拖到两步之间可单独行动，也可以用箭头调整。已准备好的玩家若行动位置有变，需要重新确认。",
+    "Save the order": "保存顺序",
+    "Save: all at once": "保存为同时行动",
+    "All at once": "同时行动",
+    "Change the order": "调整顺序",
+    "Set an order": "安排行动顺序",
+    "Hand the plan to the GM now": "立即交给 GM 结算",
+    "Resolve now": "立即结算",
+    "Could not write a draft.": "未能生成草稿。",
+    "Could not record that.": "未能记录这段内容。",
+    "Write down what happened": "记录刚才发生的事",
+    "Anything you narrated out loud. A sentence or two is enough, and it is what the chapter summaries, the recap and the export are built from.": "把口头讲述的内容用一两句话记下来。章节摘要、前情回顾和导出内容都会用到这些记录。",
+    "They talked the reeve out of the toll and learned the mill burned last winter.": "他们说服村长免了通行费，还得知磨坊在去年冬天烧毁了。",
+    "Kind of beat": "情节类型",
+    "Reads what the players typed, what the dice did and what changed on the sheets, then writes a draft for you to edit.": "根据玩家输入、掷骰结果和角色卡的变化生成草稿，你可以继续编辑。",
+    "Draft it for me": "帮我起草",
+    "The AI says your line to the table as full prose. Your own words stay as the first take, one click away on the message.": "AI 会把你写的内容润色为完整叙述，讲给全桌听。在消息上点一下就能查看你的原稿。",
+    "Say it aloud": "朗读",
+    "Recording...": "正在记录…",
+    "Record it": "记下来",
+    "The monsters could not act.": "怪物未能行动。",
+    "Nothing to do.": "暂无可执行的行动。",
+    "Every living enemy takes one action, chosen by the AI and resolved by the rules engine. It does not move the initiative pointer; that stays yours.": "每个存活的敌人各行动一次，由 AI 选择行动，规则引擎负责结算。先攻顺序仍由你手动推进。",
+    "Take the monsters' turn": "让怪物行动",
+    "Could not hand it over.": "未能交给 AI 接管。",
+    "Taking it back...": "正在收回主持权…",
+    "I am back": "我回来了",
+    "They are haggling in the market; keep it light and do not let them leave town.": "他们正在市场里讨价还价，气氛轻松一点，别让他们离开城镇。",
+    "Brief for the AI while you are away": "离开期间给 AI 的指示",
+    "How many answers to hand over": "交给 AI 回复几次",
+    "Step away": "暂时离开",
+    "The AI answered the last stretch you handed over.": "AI 已完成你上次交代的回复。",
+    "Hand it over": "交给 AI",
+    "Whispers to you": "收到的密语",
+    "Private messages from the players. Only you and the sender see them; a player can have two waiting on you at a time.": "只有你和发信人能看到这些密语。每位玩家最多可以有两条待回复的密语。",
+    "Answered": "已回复",
+    "No whispers yet.": "还没有密语。",
+    "The board": "棋盘",
+    "An exploration scene is on the table. The party can walk it freely.": "当前是探索场景，队伍可以自由移动。",
+    "Nothing is on the table yet": "桌上还没有场景",
+    "Close the scene": "关闭场景",
+    "The scene on the table": "桌上的场景",
+    "The board on the table": "桌上的棋盘",
+    "The forge above rolls a new board where nobody else can see it. Put it on the table when you like it; everyone is stood somewhere legal on the new ground.": "上方的地图工坊会生成一张仅你可见的新棋盘。满意后再放到桌上，所有人都会被安置在可以站立的位置。",
+    "Go to the forge": "前往地图工坊",
+    "Open the battle map to pick, or type the numbers.": "打开战斗地图选取位置，或直接输入坐标。",
+    "Tap the square on the map.": "请点选地图上的方格。",
+    "Pick on the board": "在棋盘上选取",
+    "That entry is not one you can read, or it has been removed.": "你无权阅读该条目，或条目已被移除。",
+    "Innkeeper": "旅店老板",
+    "Barrel": "木桶",
+    "Tileset": "地图图块",
+    "The old flat diagram. A choice for this device, not the map.": "使用原有的平面示意图。此选择仅对本设备生效。",
+    "Flat": "平面",
+    "Painted by the renderer the table plays on.": "使用本桌的渲染器绘制。",
+    "Back to the skin's own materials": "恢复为皮肤默认材质",
+    "Find a material: granite, moss, lava": "搜索材质，如花岗岩、苔藓、熔岩",
+    "Find a material": "搜索材质",
+    "skin": "皮肤",
+    "Nothing in the tile set matches that.": "没有匹配的图块。",
+    "The reroll failed; try again.": "重新叙述失败，请重试。",
+    "Reroll the narration": "重新叙述",
+    "Variation": "变化幅度",
+    "How far this take may drift from the last": "本次叙述与上一次可以有多大差别",
+    "Guidance for this take (optional)": "本次叙述的要求（可选）",
+    "darker, more dialogue, shorter...": "更阴暗、增加对白、简短些…",
+    "Writing...": "正在撰写…",
+    "Could not block that player.": "未能屏蔽该玩家。",
+    "Could not send the report.": "未能发送举报。",
+    "Reported. The admins of this server will review it.": "已提交举报，本服务器的管理员会进行审核。",
+    "Block": "屏蔽",
+    "This flags the passage to the admins of this server. Generated narration is only as good as the model behind it, and this is how the operator finds out when it crosses a line.": "这段叙述将提交给本服务器的管理员。模型有时会生成越界内容，举报能让管理员及时发现问题。",
+    "This flags the message to the admins of this server, who can act on it. The player is not told who reported them.": "这条消息将提交给本服务器的管理员处理。被举报的玩家不会知道举报人是谁。",
+    "Reason": "原因",
+    "Anything the admins should know (optional)": "想告诉管理员的其他情况（可选）",
+    "Send report": "提交举报",
+    "Earlier": "提前",
+    "At the same time as the step above": "与上一步同时行动",
+    "A step of their own": "单独行动",
+    "Drawn as": "显示为",
+    "plain marker": "普通标记",
+    "Find an object: barrel, altar, tavern": "搜索物件，如木桶、祭坛、酒馆",
+    "Find an object": "搜索物件",
+    "this map": "本张地图",
+    "Nothing in the object set matches that.": "没有匹配的物件。",
+    "Realistic terrain from above, clear paths": "写实地形俯视图，道路清晰",
+    "Photorealistic, cinematic light": "照片级写实，电影感光影",
+    "The story is waiting": "剧情等待记录",
+    "Write it down": "记下来",
+    "Bright radius, in feet": "明亮光照半径（英尺）",
+    "Rename the prop": "重命名道具",
+    "Change the label": "修改标签",
+    "ChatGPT, Claude, Grok or Meta Muse (add as a custom connector, no sign-in)": "将 ChatGPT、Claude、Grok 或 Meta Muse 添加为自定义连接器，无需登录",
+    "assistant link": "助手链接",
+    "It keeps working when this world is shared again at a new address, and answers whenever it is shared.": "再次分享这个世界时，即使地址改变，链接也会继续生效。只要世界处于分享状态，助手就能响应。",
+    "Painting the cover": "正在绘制封面",
+    "Reason noted.": "已记录原因。",
+    "Fix saved. You can say why with the chips at the top, or ignore them.": "修正已保存。你可以在顶部选择原因，也可以跳过。",
+    "Why the fix": "修正原因",
+    "Noted, thank you.": "已记录，谢谢。",
+    "Why the fix? Optional:": "这次为什么要修正？（可选）",
+    "Close, no reason": "关闭，不提供原因",
+    "From the GM": "来自 GM",
+    "Open the pages": "翻开查看",
+    "Take it down": "撤下",
+    "Fold away": "收起",
+    "This campaign is community-created content and does not ship with Open Game Master.": "本战役由社区创作，未随 Open Game Master 一同提供。",
+    "Unofficial community campaign. ": "非官方社区战役。",
+    "Unofficial community campaign": "非官方社区战役",
+    "Hour": "小时",
+    "Steps": "步骤",
+    "Only the GM reads this": "仅 GM 可读",
+    "{name} will not take orders while what the party did stands between them. Their conscience has to climb back first.": "{name} 仍对队伍之前的行为心存芥蒂，须等良知值回升后才会听从指挥。",
+    "{name} is already an ally the GM plays.": "{name} 已经是由 GM 扮演的盟友。",
+    "{name} is a player's character. Only a character whose library entry is an ally the GM plays can be handed to the GM.": "{name} 是玩家角色。只有在角色库中标为「GM 扮演的盟友」的角色才能交给 GM。",
+    "{name} cannot be handed to the GM yet. {reason} {remedy}": "暂时无法将 {name} 交给 GM。{reason}{remedy}",
+    "A companion cannot join the party here yet. {reason} {remedy}": "同伴暂时无法加入队伍。{reason}{remedy}",
+    "{name} is already at this table.": "{name} 已经在本桌了。",
+    "{name} has left this party. Only the story can bring them back to this table.": "{name} 已经离队，只有剧情发展才能让这名角色回到本桌。",
+    "That is not something the timer does. A timer runs from {min} seconds to an hour.": "计时器不支持此操作。计时时长应在 {min} 秒到 1 小时之间。",
+    "Keep the party backstory under {limit} characters.": "队伍背景故事请控制在 {limit} 字以内。",
+    "{name} paused the table. Only they, the party lead or the GM can resume it.": "{name} 暂停了游戏。只有暂停者、队长或 GM 才能恢复游戏。",
+    "{name} already has a copy at {tables}, so who plays them stays as it is. Duplicate them to file a copy the other way.": "{tables} 中已有 {name} 的副本，无法更改扮演者类型。如需改用另一种类型，请先复制角色。",
+    "That campaign is not one of yours.": "你没有加入该战役。",
+    "This table starts characters with their class's equipment and their background's coin; starting wealth is not rolled here.": "本桌使用职业提供的起始装备和背景提供的金钱，无需掷骰决定起始财富。",
+    "Too many requests. Try again in {seconds}s.": "请求过于频繁，请在 {seconds} 秒后重试。",
+    "{item} on the ground, dropped by {name}": "地上的{item}，由 {name} 丢下",
+    "{item} on the ground": "地上的{item}",
+    "{description}: within reach": "{description}，触手可及",
+    "AI companion · asked by {name}": "AI 同伴 · 应 {name} 的请求行动",
+    "What does {name} do at this step?": "这一步，{name} 要做什么？",
+    "What does {name} do? (\"While Brann talks to the guard, I slip past to the gate.\")": "{name} 要做什么？（例如「趁布兰和守卫交谈时，我悄悄溜到门口。」）",
+    "{name}'s part in the plan": "{name} 在计划中的行动",
+    "Ask {name} to... (optional)": "请 {name} 做什么？（可选）",
+    "Ask {name} to": "向 {name} 提出请求",
+    "waiting on {count}": "还在等 {count} 人",
+    "all ready": "全员就绪",
+    "First": "最先行动",
+    "After step {step}": "第 {step} 步之后",
+    "{names} passed before this step. The GM will leave those actions out.": "{names} 已在此前跳过行动。GM 结算时会略过这些行动。",
+    "The order changed. Wait for {names} to mark it Ready again.": "行动顺序已变更，请等 {names} 重新确认就绪。",
+    "{names} will pass": "{names} 将跳过行动",
+    "Resolve now ({names} pass)": "立即结算（{names} 跳过行动）",
+    "Waiting for {names} to look at the new order and mark it Ready again.": "正在等 {names} 查看新顺序并重新确认就绪。",
+    "Clear {label}": "清除{label}",
+    "Clear: {hint}": "清除后{hint}",
+    "Whisper to {name}...": "向 {name} 发送密语…",
+    "Reply privately to {name}": "私下回复 {name}",
+    "Send the reply to {name}": "将回复发送给 {name}",
+    "Seed {seed}. Nobody else can see this yet.": "种子 {seed}。目前仅你可见。",
+    "waiting on {name}": "等待 {name}",
+    "painted": "绘制模式",
+    "flat fills": "纯色填充",
+    " · yours": " · 自定义",
+    "The GM says the same moment in different words. Nothing else moves: the same rolls, the same damage, the same outcome. Take {taken} of {max}.": "GM 会换一种说法讲述同一幕。掷骰、伤害和结果都保持不变。当前为第 {taken} 版，最多 {max} 版。",
+    " That is every take; browse them and pick one.": "已达到版本上限，请浏览并选择一版。",
+    "{name} is blocked. Their messages are hidden from you, and neither of you can message or friend the other.": "已屏蔽 {name}。你将看不到对方的消息，双方也无法互发私信或好友请求。",
+    "Reported, and {name} is blocked. The admins of this server will review it.": "已举报并屏蔽 {name}。本服务器的管理员会审核举报。",
+    "Block {name}": "屏蔽 {name}",
+    "Report {name}": "举报 {name}",
+    "Blocking hides {name}'s table messages from you on this server, and stops either of you from opening a private chat or sending a friend request. You can undo it any time from Account settings.": "屏蔽后，你将看不到 {name} 在本服务器各桌发送的消息，双方也无法发起私聊或发送好友请求。你可以随时在账户设置中解除屏蔽。",
+    "Also block {name}": "同时屏蔽 {name}",
+    "{name}: step {step} of {steps}, with {count} more.": "{name} 在第 {step} 步行动，共 {steps} 步。另有 {count} 人同时行动。",
+    "{name}: step {step} of {steps}.": "{name} 在第 {step} 步行动，共 {steps} 步。",
+    "Step {step}": "第 {step} 步",
+    " · after step {step}": " · 在第 {step} 步之后",
+    " · first": " · 最先行动",
+    " · at the same time": " · 同时行动",
+    "Move {name} earlier": "让 {name} 提前行动",
+    "Move {name} later": "让 {name} 推后行动",
+    "{name} acts at the same time as step {step}": "让 {name} 与第 {step} 步的角色同时行动",
+    "{name} takes a step of their own": "让 {name} 单独行动",
+    " The chapter summaries and the recap are built from it.": "章节摘要和前情回顾都会用到这些记录。",
+    "{kind}: {name}": "{kind} · {name}",
+    "Copy {label}": "复制{label}",
+    "This campaign is a fan-created work and is not affiliated with, sponsored by, or endorsed by {holder}.": "本战役由爱好者创作，与 {holder} 无关联，也未获得其赞助或认可。",
+    "{expression} came to {result}. Roll it again": "{expression} 的结果为 {result}，再掷一次",
+    "Roll {expression}": "掷 {expression}",
+    "Nothing by this name yet": "暂时没有这个名称的条目",
+    "Label at {x},{y} (opens {kind})": "标签位于 ({x}, {y})，可打开{kind}",
+    "Label at {x},{y}": "标签位于 ({x}, {y})",
+    "Bystander at {x},{y}": "旁观者位于 ({x}, {y})",
+    "Prop at {x},{y}": "道具位于 ({x}, {y})",
+    "Light {feet} ft": "光源 · {feet} 尺",
+    "at {x},{y}, dim to {feet} ft": "位于 ({x}, {y})，微光延伸至 {feet} 尺",
+    "at {x},{y}": "位于 ({x}, {y})",
+    "{x0},{y0} to {x1},{y1}": "从 ({x0}, {y0}) 到 ({x1}, {y1})",
+    "{kind} in {tone}": "{tone}{kind}",
+    "{name} is an AI companion; stage a request for them instead.": "{name} 是 AI 同伴，请向这位同伴提出行动请求。",
+    "Only {name}'s player stages their part.": "只有扮演 {name} 的玩家才能安排其行动。",
+    "Say what {name} does before marking it ready, or pass.": "请先写下 {name} 要做的事，再确认就绪。也可以跳过行动。",
+    "This plan has already been resolved or set aside.": "这项计划已经结算或搁置。",
+    "The lead has just changed the order. Look at where your character stands now, then mark it Ready.": "队长刚刚调整了顺序。请查看角色现在的位置，再确认就绪。",
+    "That character is not part of this plan.": "这名角色未参与本次计划。",
+    "Requests are for the AI companions in the plan.": "只能向参与计划的 AI 同伴提出请求。",
+    "The order must name each character in the plan once.": "行动顺序须包含计划中的每名角色，且各出现一次。",
+    "Coordinated actions are for a table the AI narrates; a GM in the seat already takes the party's moves together.": "协同行动适用于 AI 主持的游戏。真人 GM 可以直接合并处理队伍的行动。",
+    "A fight is running; the initiative order takes the turns now.": "战斗正在进行，请按先攻顺序行动。",
+    "The party is already coordinating; resolve or set aside that plan first.": "队伍已有协同行动，请先结算或搁置当前计划。",
+    "Pick at least one player's character to coordinate.": "请至少选择一名玩家角色参与协同行动。",
+    "Only a player in the plan may ask a companion for something.": "只有参与计划的玩家才能向同伴提出请求。",
+    "The order changed after {names} was ready; wait for that player to mark it Ready again, or change the order back.": "{names} 就绪后行动顺序发生了变化。请等待对方重新确认就绪，或恢复原来的顺序。",
+    "The order changed after {names} were ready; wait for those players to mark it Ready again, or change the order back.": "{names} 就绪后行动顺序发生了变化。请等待这些玩家重新确认就绪，或恢复原来的顺序。",
+    "That turn is already being retried.": "正在重试该回合。",
+    "Voice request failed.": "语音请求失败。",
+    "The connection idled too long and the call let you go. Join again.": "连接闲置过久，已退出通话。请重新加入。",
+    "Could not join voice chat.": "无法加入语音聊天。",
+    "Your microphone is off, but the call could not be told you muted.": "麦克风已关闭，但未能向其他通话成员同步静音状态。",
+    "Could not unmute. Your microphone is still off.": "无法取消静音，麦克风仍处于关闭状态。",
+    "Could not switch microphone.": "无法切换麦克风。",
+    "Could not raise your hand.": "未能举手。",
+    "Wrong rule": "规则有误",
+    "Wrong number": "数值有误",
+    "Wrong target": "目标有误",
+    "Changed my mind": "改变了主意",
+    "Harassment or bullying": "骚扰或欺凌",
+    "Hate or discrimination": "仇恨或歧视",
+    "Graphic violence or threats": "血腥暴力或威胁",
+    "Spam or off topic": "垃圾消息或无关内容",
+    "Something else": "其他原因",
+    "Passed": "已跳过",
+    "darker": "更阴暗",
+    "more dialogue": "增加对白",
+    "shorter": "简短些",
+    "more sensory detail": "增加感官细节",
+    "A character": "角色",
+    "A map": "地图",
+    "bright zone": "明亮区域",
+    "dim zone": "微光区域",
+    "dark zone": "黑暗区域",
+    "Could not load the campaign.": "无法加载战役。",
+    "Only a person at the table can pause or resume it.": "只有本桌成员才能暂停或恢复游戏。",
+    "AI companions is set to Off at this table, so no companion can join the party.": "本桌已关闭 AI 同伴，队伍无法接纳同伴。",
+    "AI companions is on Auto, and at a table the AI runs for several players Auto allows only temporary guests. A companion who travels with the party is a lasting one.": "AI 同伴设为自动。在 AI 主持的多人游戏中，自动模式只允许临时访客加入，随队旅行的同伴属于长期同伴。",
+    "AI companions is set to \"Temporary guests only\", which allows no lasting party companions.": "AI 同伴设为「仅临时访客」，长期同伴无法入队。",
+    "To allow one, set AI companions to \"Party members and guests\" (Settings tab, Table settings, Allies). That setting lets the GM keep other lasting companions at this table too.": "请在「设置」的「跑团桌设置」中打开「盟友」，将 AI 同伴设为「队伍成员和访客」。GM 也能借此保留其他长期同伴。",
+    "Raise \"Most lasting party companions allowed at once\" (Settings tab, Table settings, Allies), or dismiss a companion first.": "请在「设置」的「跑团桌设置」中打开「盟友」，提高长期同伴人数上限，或先遣散一名同伴。",
+    "Dismiss a companion first.": "请先遣散一名同伴。",
+    "The party already has 0 lasting companions, the most this table allows.": "队伍已有 0 名长期同伴，已达本桌上限。",
+    "The party already has 1 lasting companion, the most this table allows.": "队伍已有 1 名长期同伴，已达本桌上限。",
+    "The party already has 2 lasting companions, the most this table allows.": "队伍已有 2 名长期同伴，已达本桌上限。",
+    "The party already has 3 lasting companions, the most this table allows.": "队伍已有 3 名长期同伴，已达本桌上限。",
+    "The party already has 4 lasting companions, the most this table allows.": "队伍已有 4 名长期同伴，已达本桌上限。",
+    "**{rule}**: {description}": "**{rule}**　{description}",
+    "**Rest lengths**: {options}.": "**休息时长**　{options}。",
+    "Each dawn every character eats a ration from their pack and drinks, unless a lifestyle or a meal in the story covers it; going without costs exhaustion on the SRD's schedule, and that exhaustion stays until they eat. Off: the party is assumed supplied.": "每天黎明，每名角色都要消耗背包中的一份口粮并饮水，生活方式或剧情中的用餐已包含饮食时除外。缺少饮食会按规则累积力竭，进食前无法消除。关闭后，视为队伍补给充足。",
+    "That GM turn is not part of this campaign.": "该 GM 回合不属于本战役。",
+    "This campaign is not active.": "本战役未在进行。",
+    "That turn already finished.": "该回合已经结束。",
+    "The GM is already working on that turn.": "GM 正在处理该回合。",
+    "That turn is waiting on dice. Submit the roll to continue.": "该回合正在等待掷骰，请提交结果以继续。",
+    "The story has moved on since that turn. Send a new action instead.": "该回合之后剧情已有进展，请发送新的行动。",
+    "The sessions could not be loaded.": "无法加载场次列表。",
+    "The sessions could not be loaded. Check your connection.": "无法加载场次列表，请检查网络连接。",
+    "The microphone could not be opened. Allow it for this site in the browser's settings, then try again.": "无法开启麦克风。请在浏览器设置中允许本站使用麦克风，然后重试。",
+    "The last part of the recording could not reach the server. Check the connection and press Add it to the story again.": "最后一段录音未能传到服务器。请检查网络连接，再点一次「加入剧情」。",
+    "A piece of the recording did not arrive.": "有一段录音未能上传。",
+    "Not logged in.": "尚未登录。",
+    "Not a character file.": "这不是角色文件。",
+    "Not an Open Game Master character file.": "这不是 Open Game Master 角色文件。",
+    "Unsupported character file version ({version}).": "不支持角色文件版本 {version}。",
+    "Invalid character file.": "角色文件无效。",
+    "Portrait is larger than 8MB.": "肖像文件超过了 8 MB。",
+    "Portrait must be a PNG, JPEG or WebP data URL.": "肖像必须是 PNG、JPEG 或 WebP 格式的数据网址。",
+    "Portrait type does not match its data.": "肖像类型与实际数据不符。",
+    "Portrait is empty or larger than 8MB.": "肖像文件为空或超过了 8 MB。",
+    "A character holds one place in the formation; that order names one twice.": "队形中有重复角色，每名角色只能占一个位置。",
+    "That order names a character who is not in this party. Reload the Party panel and arrange it again.": "队形中有角色不在队伍里。请重新加载队伍面板，再安排队形。",
+    "That is the formation already.": "队伍已经采用这一队形。",
+    "There is no formation change to answer.": "暂无需要回应的队形调整。",
+    "That change does not move this character, so there is nothing to answer for them.": "这名角色的位置没有变化，无需回应。",
+    "There is no proposed formation to make active.": "暂无可启用的队形提案。",
+    "There is no formation change to withdraw.": "暂无可撤回的队形调整。",
+    "Build a character at this table first: the party backstory is written by the players, the party lead and the GM.": "请先在本桌创建角色。队伍背景故事由玩家、队长和 GM 共同编写。",
+    "The server rolls for you, the moment a roll is called.": "每当需要掷骰时，服务器会立即代你掷骰。",
+    "Your rolls wait for you, and you roll them on screen: press Roll, throw the die, or shake your phone.": "需要掷骰时，游戏会等你操作。点「掷骰」、在屏幕上抛出骰子，或摇一摇手机即可。",
+    "You roll real dice and type what they show, or a Bluetooth die reports it.": "掷实体骰后手动输入点数，也可以让蓝牙骰子自动上报。",
+    "Physical": "实体骰",
+    "Attacks and damage": "攻击与伤害",
+    "Healing and other dice": "治疗及其他掷骰",
+    "Skill checks included.": "包含技能检定。",
+    "Hit dice, potions, and the dice your features roll.": "包含生命骰、药水和特性所需的掷骰。",
+    "Rest pace": "休息节奏",
+    "saving throws": "豁免检定",
+    "expertise picks": "专精选择",
+    "tool proficiencies": "工具熟练项",
+    "equipment": "装备",
+    "feat choices": "专长选择",
+    "hit points": "生命值",
+    "armor class": "护甲等级",
+    "backstory": "背景故事",
+    "Set to": "设为",
+    "the ComfyUI install this server is set up with": "服务器配置的 ComfyUI",
+    "the FLUX worker (mflux) on this server": "本服务器上的 FLUX 工作进程（mflux）",
+    "the FLUX worker (sdnq) on this server": "本服务器上的 FLUX 工作进程（sdnq）",
+    "an OpenAI-compatible images API": "兼容 OpenAI 的图像接口",
+    "the server's agent program": "服务器的智能体程序",
+    "Your turn ends when you press End turn or say so, or by itself once your action, bonus action and movement are all used.": "点击「结束回合」或说明要结束回合即可。动作、附赠动作和移动力全部用完后，回合会自动结束。",
+    "hit point maximum": "生命值上限",
+    "temporary hit points": "临时生命值",
+    "death saves": "死亡豁免",
+    "conditions": "状态",
+    "spell slots": "法术位",
+    "hit dice": "生命骰",
+    "Wild Shape": "荒野形态",
+    "extra feats": "额外专长",
+    "Damage rolls": "伤害掷骰",
+    "an amount": "数值",
+    "a set-to value": "目标值",
+    "Mercy shown": "施以仁慈",
+    "The dead laid to rest": "安葬死者",
+    "Captives set free": "释放俘虏",
+    "A wrongdoer handed to the law": "将罪犯移交执法者",
+    "Cruelty": "残暴行径",
+    "Betrayal": "背叛",
+    "A broken word": "违背承诺",
+    "Killing the helpless": "杀害无力反抗者",
+    "Torture": "施以酷刑",
+    "Robbing people with little": "劫掠穷人",
+    "Desecration": "亵渎",
+    "Slaving": "奴役他人",
+    "Voice chat is switched off on this server.": "此服务器未开启语音聊天。",
+    "Voice chat is switched off for this campaign.": "本战役未开启语音聊天。"
   },
   "contexts": {
     "Surface": {
@@ -16593,7 +17079,8 @@
     },
     "Arcane": {
       "appearance.theme.arcane": "奥术",
-      "workshop.adjust.element": "奥术"
+      "workshop.adjust.element": "奥术",
+      "map.catalogue": "奥术"
     },
     "Ancient Woodland": {
       "appearance.theme.woodland": "古老林地"
@@ -16632,7 +17119,8 @@
       "appearance.theme.neon": "霓虹街区"
     },
     "Wasteland": {
-      "appearance.theme.wasteland": "废土"
+      "appearance.theme.wasteland": "废土",
+      "map.catalogue": "废土"
     },
     "Gaslight": {
       "appearance.theme.gaslight": "煤气灯"
@@ -16658,7 +17146,8 @@
     "Light": {
       "appearance.brightness.light": "浅色",
       "workshop.option": "轻型",
-      "map.tool": "光源"
+      "map.tool": "光源",
+      "map.object": "光源"
     },
     "Mount": {
       "table.hand.card.mount": "骑乘"
@@ -19409,7 +19898,8 @@
       "book.page": "上一页"
     },
     "Later": {
-      "book.page": "下一页"
+      "book.page": "下一页",
+      "coordination": "推后"
     },
     "blinded": {
       "workshop.option": "目盲"
@@ -19791,7 +20281,8 @@
       "monster.dragon-color": "赤铜"
     },
     "gold": {
-      "monster.dragon-color": "金"
+      "monster.dragon-color": "金",
+      "map.object": "金色"
     },
     "silver": {
       "monster.dragon-color": "银"
@@ -22010,10 +22501,12 @@
       "builder.class.option": "海岸"
     },
     "Desert": {
-      "builder.class.option": "沙漠"
+      "builder.class.option": "沙漠",
+      "map.catalogue": "沙漠"
     },
     "Forest": {
-      "builder.class.option": "森林"
+      "builder.class.option": "森林",
+      "map.catalogue": "森林"
     },
     "Grassland": {
       "builder.class.option": "草原"
@@ -22022,7 +22515,8 @@
       "builder.class.option": "山地"
     },
     "Swamp": {
-      "builder.class.option": "沼泽"
+      "builder.class.option": "沼泽",
+      "map.catalogue": "沼泽"
     },
     "Underdark": {
       "builder.class.option": "幽暗地域"
@@ -22859,22 +23353,1922 @@
       "map.tool": "选择"
     },
     "Door": {
-      "map.tool": "门"
+      "map.tool": "门",
+      "map.object": "门"
     },
     "Label": {
-      "map.tool": "标注"
+      "map.tool": "标注",
+      "map.object": "标签"
     },
     "Prop": {
-      "map.tool": "道具"
+      "map.tool": "道具",
+      "map.object": "道具"
     },
     "Light zone": {
-      "map.tool": "光照区域"
+      "map.tool": "光照区域",
+      "map.object": "光照区域"
     },
     "Moving part": {
       "map.tool": "活动部件"
     },
     "Align picture": {
       "map.tool": "对齐图片"
+    },
+    "Alchemy bench": {
+      "map.catalogue": "炼金工作台"
+    },
+    "Altar": {
+      "map.catalogue": "祭坛"
+    },
+    "Amphora": {
+      "map.catalogue": "双耳陶罐"
+    },
+    "Anchor": {
+      "map.catalogue": "船锚"
+    },
+    "Anthill": {
+      "map.catalogue": "蚁丘"
+    },
+    "Anvil": {
+      "map.catalogue": "铁砧"
+    },
+    "Armour stand": {
+      "map.catalogue": "盔甲架"
+    },
+    "Banner pole": {
+      "map.catalogue": "旗杆"
+    },
+    "Bar counter": {
+      "map.catalogue": "吧台"
+    },
+    "Barrel": {
+      "map.catalogue": "木桶"
+    },
+    "Barrel open": {
+      "map.catalogue": "敞口木桶"
+    },
+    "Basket": {
+      "map.catalogue": "篮子"
+    },
+    "Bed": {
+      "map.catalogue": "床"
+    },
+    "Bedroll": {
+      "map.catalogue": "铺盖卷"
+    },
+    "Beehive": {
+      "map.catalogue": "蜂巢"
+    },
+    "Bench": {
+      "map.catalogue": "长凳"
+    },
+    "Bier": {
+      "map.catalogue": "停尸架"
+    },
+    "Boat": {
+      "map.catalogue": "小船"
+    },
+    "Bones": {
+      "map.catalogue": "骸骨"
+    },
+    "Book pile": {
+      "map.catalogue": "书堆"
+    },
+    "Bookshelf": {
+      "map.catalogue": "书架"
+    },
+    "Boulder": {
+      "map.catalogue": "巨石"
+    },
+    "Boulder large": {
+      "map.catalogue": "大型巨石"
+    },
+    "Brazier": {
+      "map.catalogue": "火盆"
+    },
+    "Broken cart wheel": {
+      "map.catalogue": "破车轮"
+    },
+    "Broken pipe": {
+      "map.catalogue": "破管道"
+    },
+    "Broken wall": {
+      "map.catalogue": "断墙"
+    },
+    "Bucket": {
+      "map.catalogue": "水桶"
+    },
+    "Burnt timber": {
+      "map.catalogue": "烧焦的木料"
+    },
+    "Bush": {
+      "map.catalogue": "灌木"
+    },
+    "Bush berry": {
+      "map.catalogue": "浆果灌木"
+    },
+    "Butcher block": {
+      "map.catalogue": "剁肉墩"
+    },
+    "Cabinet": {
+      "map.catalogue": "柜子"
+    },
+    "Cactus": {
+      "map.catalogue": "仙人掌"
+    },
+    "Cage": {
+      "map.catalogue": "笼子"
+    },
+    "Campfire": {
+      "map.catalogue": "篝火"
+    },
+    "Candelabra": {
+      "map.catalogue": "枝形烛台"
+    },
+    "Candles": {
+      "map.catalogue": "蜡烛"
+    },
+    "Cannon": {
+      "map.catalogue": "火炮"
+    },
+    "Cannonballs": {
+      "map.catalogue": "炮弹"
+    },
+    "Cart": {
+      "map.catalogue": "手推车"
+    },
+    "Cart wreck": {
+      "map.catalogue": "手推车残骸"
+    },
+    "Cauldron": {
+      "map.catalogue": "大锅"
+    },
+    "Cave pool": {
+      "map.catalogue": "洞中水潭"
+    },
+    "Chair": {
+      "map.catalogue": "椅子"
+    },
+    "Cheese wheels": {
+      "map.catalogue": "奶酪轮"
+    },
+    "Chest": {
+      "map.catalogue": "宝箱"
+    },
+    "Chest open": {
+      "map.catalogue": "打开的宝箱"
+    },
+    "Clay jars": {
+      "map.catalogue": "陶罐"
+    },
+    "Coffin": {
+      "map.catalogue": "棺材"
+    },
+    "Cookfire": {
+      "map.catalogue": "炊火"
+    },
+    "Barrel chem": {
+      "map.catalogue": "化学品桶"
+    },
+    "Body bag": {
+      "map.catalogue": "裹尸袋"
+    },
+    "Cable spool": {
+      "map.catalogue": "电缆卷筒"
+    },
+    "Car": {
+      "map.catalogue": "汽车"
+    },
+    "Crate plastic": {
+      "map.catalogue": "塑料箱"
+    },
+    "Drone wreck": {
+      "map.catalogue": "无人机残骸"
+    },
+    "Dumpster": {
+      "map.catalogue": "大型垃圾箱"
+    },
+    "Holo table": {
+      "map.catalogue": "全息桌"
+    },
+    "Med pod": {
+      "map.catalogue": "医疗舱"
+    },
+    "Motorcycle": {
+      "map.catalogue": "摩托车"
+    },
+    "Neon sign": {
+      "map.catalogue": "霓虹招牌"
+    },
+    "Noodle cart": {
+      "map.catalogue": "面摊推车"
+    },
+    "Server rack": {
+      "map.catalogue": "服务器机架"
+    },
+    "Street light": {
+      "map.catalogue": "路灯"
+    },
+    "Terminal": {
+      "map.catalogue": "终端机"
+    },
+    "Trash pile": {
+      "map.catalogue": "垃圾堆"
+    },
+    "Turret": {
+      "map.catalogue": "炮塔"
+    },
+    "Vending machine": {
+      "map.catalogue": "自动售货机"
+    },
+    "Crate": {
+      "map.catalogue": "木箱"
+    },
+    "Crate stack": {
+      "map.catalogue": "成摞的木箱"
+    },
+    "Crystal ball": {
+      "map.catalogue": "水晶球"
+    },
+    "Crystals": {
+      "map.catalogue": "水晶簇"
+    },
+    "Desert skull": {
+      "map.catalogue": "沙漠颅骨"
+    },
+    "Desk": {
+      "map.catalogue": "书桌"
+    },
+    "Dock crate": {
+      "map.catalogue": "码头货箱"
+    },
+    "Driftwood": {
+      "map.catalogue": "浮木"
+    },
+    "Egg cluster": {
+      "map.catalogue": "卵团"
+    },
+    "Fallen column": {
+      "map.catalogue": "倒塌的石柱"
+    },
+    "Fence post": {
+      "map.catalogue": "栅栏桩"
+    },
+    "Fern": {
+      "map.catalogue": "蕨类植物"
+    },
+    "Fire pit": {
+      "map.catalogue": "火坑"
+    },
+    "Fish baskets": {
+      "map.catalogue": "鱼篓"
+    },
+    "Fishing net": {
+      "map.catalogue": "渔网"
+    },
+    "Flowers": {
+      "map.catalogue": "花丛"
+    },
+    "Font": {
+      "map.catalogue": "圣水盆"
+    },
+    "Forge hearth": {
+      "map.catalogue": "锻炉"
+    },
+    "Fountain": {
+      "map.catalogue": "喷泉"
+    },
+    "Frozen corpse": {
+      "map.catalogue": "冻尸"
+    },
+    "Fruit crates": {
+      "map.catalogue": "水果箱"
+    },
+    "Glowworm moss": {
+      "map.catalogue": "荧光苔藓"
+    },
+    "Grave mound": {
+      "map.catalogue": "坟丘"
+    },
+    "Gravestone": {
+      "map.catalogue": "墓碑"
+    },
+    "Grindstone": {
+      "map.catalogue": "磨刀石"
+    },
+    "Hay bale": {
+      "map.catalogue": "干草捆"
+    },
+    "Hay pile": {
+      "map.catalogue": "散落的干草"
+    },
+    "Haystack": {
+      "map.catalogue": "干草垛"
+    },
+    "Hearth": {
+      "map.catalogue": "炉膛"
+    },
+    "Hedge round": {
+      "map.catalogue": "圆形树篱"
+    },
+    "Altar bloody": {
+      "map.catalogue": "染血的祭坛"
+    },
+    "Bathtub": {
+      "map.catalogue": "浴缸"
+    },
+    "Bones pile": {
+      "map.catalogue": "骨堆"
+    },
+    "Cage hanging": {
+      "map.catalogue": "吊笼"
+    },
+    "Candles black": {
+      "map.catalogue": "黑蜡烛"
+    },
+    "Chains": {
+      "map.catalogue": "铁链"
+    },
+    "Cocoon": {
+      "map.catalogue": "茧"
+    },
+    "Coffin open": {
+      "map.catalogue": "打开的棺材"
+    },
+    "Doll": {
+      "map.catalogue": "玩偶"
+    },
+    "Gramophone": {
+      "map.catalogue": "留声机"
+    },
+    "Mirror": {
+      "map.catalogue": "镜子"
+    },
+    "Operating table": {
+      "map.catalogue": "手术台"
+    },
+    "Pew": {
+      "map.catalogue": "教堂长椅"
+    },
+    "Ritual circle": {
+      "map.catalogue": "仪式法阵"
+    },
+    "Scarecrow fallen": {
+      "map.catalogue": "倒下的稻草人"
+    },
+    "Wheelchair": {
+      "map.catalogue": "轮椅"
+    },
+    "Ice boulder": {
+      "map.catalogue": "大冰块"
+    },
+    "Idol": {
+      "map.catalogue": "神像"
+    },
+    "Iron maiden": {
+      "map.catalogue": "铁处女刑具"
+    },
+    "Keg rack": {
+      "map.catalogue": "酒桶架"
+    },
+    "Lantern": {
+      "map.catalogue": "提灯"
+    },
+    "Lava rock": {
+      "map.catalogue": "熔岩石"
+    },
+    "Lectern": {
+      "map.catalogue": "讲经台"
+    },
+    "Lever": {
+      "map.catalogue": "拉杆"
+    },
+    "Lily pads": {
+      "map.catalogue": "睡莲叶"
+    },
+    "Log": {
+      "map.catalogue": "原木"
+    },
+    "Loom": {
+      "map.catalogue": "织布机"
+    },
+    "Lumber pile": {
+      "map.catalogue": "木料堆"
+    },
+    "Market stall": {
+      "map.catalogue": "市集摊位"
+    },
+    "Mooring post": {
+      "map.catalogue": "系船桩"
+    },
+    "Mushroom giant": {
+      "map.catalogue": "巨型蘑菇"
+    },
+    "Mushrooms": {
+      "map.catalogue": "蘑菇丛"
+    },
+    "Armchair": {
+      "map.catalogue": "扶手椅"
+    },
+    "Bookcase low": {
+      "map.catalogue": "矮书柜"
+    },
+    "Carriage": {
+      "map.catalogue": "马车"
+    },
+    "Corpse sheet": {
+      "map.catalogue": "盖着布的尸体"
+    },
+    "Crates dock": {
+      "map.catalogue": "码头货箱堆"
+    },
+    "Dining table": {
+      "map.catalogue": "餐桌"
+    },
+    "Fireplace": {
+      "map.catalogue": "壁炉"
+    },
+    "Hat stand": {
+      "map.catalogue": "帽架"
+    },
+    "Newspaper stack": {
+      "map.catalogue": "报纸堆"
+    },
+    "Piano": {
+      "map.catalogue": "钢琴"
+    },
+    "Street lamp": {
+      "map.catalogue": "街灯"
+    },
+    "Tea set": {
+      "map.catalogue": "茶具"
+    },
+    "Trunk": {
+      "map.catalogue": "旅行箱"
+    },
+    "Umbrella stand": {
+      "map.catalogue": "伞架"
+    },
+    "Writing desk": {
+      "map.catalogue": "写字台"
+    },
+    "Obelisk": {
+      "map.catalogue": "方尖碑"
+    },
+    "Obsidian shards": {
+      "map.catalogue": "黑曜石碎片"
+    },
+    "Ore cart": {
+      "map.catalogue": "矿车"
+    },
+    "Overgrown statue": {
+      "map.catalogue": "爬满藤蔓的雕像"
+    },
+    "Campfire barrel": {
+      "map.catalogue": "篝火桶"
+    },
+    "Car wreck": {
+      "map.catalogue": "汽车残骸"
+    },
+    "Crate supplies": {
+      "map.catalogue": "补给箱"
+    },
+    "Fuel barrel": {
+      "map.catalogue": "燃油桶"
+    },
+    "Gas mask": {
+      "map.catalogue": "防毒面具"
+    },
+    "Generator": {
+      "map.catalogue": "发电机"
+    },
+    "Mattress": {
+      "map.catalogue": "床垫"
+    },
+    "Radio": {
+      "map.catalogue": "收音机"
+    },
+    "Sandbag nest": {
+      "map.catalogue": "沙袋掩体"
+    },
+    "Scrap pile": {
+      "map.catalogue": "废料堆"
+    },
+    "Shopping cart": {
+      "map.catalogue": "购物车"
+    },
+    "Signpost": {
+      "map.catalogue": "路牌"
+    },
+    "Skeleton": {
+      "map.catalogue": "骷髅"
+    },
+    "Tent tarp": {
+      "map.catalogue": "防水布帐篷"
+    },
+    "Tyre": {
+      "map.catalogue": "轮胎"
+    },
+    "Water tank": {
+      "map.catalogue": "水箱"
+    },
+    "Pack": {
+      "map.catalogue": "背包"
+    },
+    "Palm": {
+      "map.catalogue": "棕榈树"
+    },
+    "Pickaxe pile": {
+      "map.catalogue": "矿镐堆"
+    },
+    "Pillar": {
+      "map.catalogue": "石柱"
+    },
+    "Pillar broken": {
+      "map.catalogue": "断柱"
+    },
+    "Planter": {
+      "map.catalogue": "花槽"
+    },
+    "Portcullis lever": {
+      "map.catalogue": "闸门拉杆"
+    },
+    "Pot cooking": {
+      "map.catalogue": "炊锅"
+    },
+    "Pressure plate": {
+      "map.catalogue": "压力板"
+    },
+    "Quench tub": {
+      "map.catalogue": "淬火槽"
+    },
+    "Rack": {
+      "map.catalogue": "刑架"
+    },
+    "Rat nest": {
+      "map.catalogue": "鼠窝"
+    },
+    "Reeds": {
+      "map.catalogue": "芦苇"
+    },
+    "Rocks": {
+      "map.catalogue": "岩石"
+    },
+    "Rope coil": {
+      "map.catalogue": "绳圈"
+    },
+    "Rubble": {
+      "map.catalogue": "碎石"
+    },
+    "Rug": {
+      "map.catalogue": "地毯"
+    },
+    "Rug round": {
+      "map.catalogue": "圆毯"
+    },
+    "Sacks": {
+      "map.catalogue": "麻袋"
+    },
+    "Saddle": {
+      "map.catalogue": "马鞍"
+    },
+    "Sand dune rock": {
+      "map.catalogue": "沙丘岩石"
+    },
+    "Sarcophagus": {
+      "map.catalogue": "石棺"
+    },
+    "Scarecrow": {
+      "map.catalogue": "稻草人"
+    },
+    "Scroll pile": {
+      "map.catalogue": "卷轴堆"
+    },
+    "Sewer grate": {
+      "map.catalogue": "下水道格栅"
+    },
+    "Shackles": {
+      "map.catalogue": "镣铐"
+    },
+    "Shelf jars": {
+      "map.catalogue": "罐子架"
+    },
+    "Shield sword": {
+      "map.catalogue": "剑与盾"
+    },
+    "Ship wheel": {
+      "map.catalogue": "舵轮"
+    },
+    "Shrine": {
+      "map.catalogue": "神龛"
+    },
+    "Siege ladder": {
+      "map.catalogue": "攻城梯"
+    },
+    "Skulls": {
+      "map.catalogue": "颅骨堆"
+    },
+    "Sled": {
+      "map.catalogue": "雪橇"
+    },
+    "Sludge pile": {
+      "map.catalogue": "污泥堆"
+    },
+    "Snow pile": {
+      "map.catalogue": "雪堆"
+    },
+    "Airship crate": {
+      "map.catalogue": "飞艇货箱"
+    },
+    "Automaton wreck": {
+      "map.catalogue": "自动机械残骸"
+    },
+    "Boiler": {
+      "map.catalogue": "锅炉"
+    },
+    "Coal cart": {
+      "map.catalogue": "运煤车"
+    },
+    "Crate explosives": {
+      "map.catalogue": "炸药箱"
+    },
+    "Gaslamp": {
+      "map.catalogue": "煤气灯"
+    },
+    "Gear cluster": {
+      "map.catalogue": "齿轮组"
+    },
+    "Globe": {
+      "map.catalogue": "地球仪"
+    },
+    "Oil can": {
+      "map.catalogue": "油壶"
+    },
+    "Pipe stack": {
+      "map.catalogue": "管道堆"
+    },
+    "Pressure gauge": {
+      "map.catalogue": "压力表"
+    },
+    "Steam engine": {
+      "map.catalogue": "蒸汽机"
+    },
+    "Telescope": {
+      "map.catalogue": "望远镜"
+    },
+    "Toolbox": {
+      "map.catalogue": "工具箱"
+    },
+    "Workbench": {
+      "map.catalogue": "工作台"
+    },
+    "Spike barricade": {
+      "map.catalogue": "尖刺路障"
+    },
+    "Spinning wheel": {
+      "map.catalogue": "纺车"
+    },
+    "Stalagmite tall": {
+      "map.catalogue": "高石笋"
+    },
+    "Stalagmites": {
+      "map.catalogue": "石笋群"
+    },
+    "Statue broken": {
+      "map.catalogue": "破损的雕像"
+    },
+    "Statue knight": {
+      "map.catalogue": "骑士雕像"
+    },
+    "Stocks": {
+      "map.catalogue": "足枷"
+    },
+    "Stool": {
+      "map.catalogue": "凳子"
+    },
+    "Straw pallet": {
+      "map.catalogue": "稻草床垫"
+    },
+    "Stump": {
+      "map.catalogue": "树桩"
+    },
+    "Sulphur vent": {
+      "map.catalogue": "硫磺喷口"
+    },
+    "Summoning circle": {
+      "map.catalogue": "召唤法阵"
+    },
+    "Supply pile": {
+      "map.catalogue": "补给堆"
+    },
+    "Table long": {
+      "map.catalogue": "长桌"
+    },
+    "Table round": {
+      "map.catalogue": "圆桌"
+    },
+    "Tent": {
+      "map.catalogue": "帐篷"
+    },
+    "Tent round": {
+      "map.catalogue": "圆帐篷"
+    },
+    "Tomb altar": {
+      "map.catalogue": "墓室祭坛"
+    },
+    "Tool bench": {
+      "map.catalogue": "工具台"
+    },
+    "Torch stand": {
+      "map.catalogue": "火把架"
+    },
+    "Trapdoor open": {
+      "map.catalogue": "打开的活板门"
+    },
+    "Tree autumn": {
+      "map.catalogue": "秋树"
+    },
+    "Tree dead": {
+      "map.catalogue": "枯树"
+    },
+    "Tree oak": {
+      "map.catalogue": "橡树"
+    },
+    "Tree pine": {
+      "map.catalogue": "松树"
+    },
+    "Tree willow": {
+      "map.catalogue": "柳树"
+    },
+    "Trough": {
+      "map.catalogue": "水槽"
+    },
+    "Urn": {
+      "map.catalogue": "瓮"
+    },
+    "Wagon": {
+      "map.catalogue": "货车"
+    },
+    "Wardrobe": {
+      "map.catalogue": "衣柜"
+    },
+    "Weapon rack": {
+      "map.catalogue": "武器架"
+    },
+    "Web cocoon": {
+      "map.catalogue": "蛛丝茧"
+    },
+    "Well": {
+      "map.catalogue": "水井"
+    },
+    "Collapsed floor": {
+      "map.catalogue": "坍塌地板"
+    },
+    "Dark pit": {
+      "map.catalogue": "幽暗深坑"
+    },
+    "Ice crevasse": {
+      "map.catalogue": "冰隙"
+    },
+    "Lava fissure": {
+      "map.catalogue": "熔岩裂缝"
+    },
+    "Rocky crevasse": {
+      "map.catalogue": "岩石裂隙"
+    },
+    "Void starry": {
+      "map.catalogue": "星空虚境"
+    },
+    "Cp elevator shaft": {
+      "map.catalogue": "电梯井"
+    },
+    "Hr abyss eyes": {
+      "map.catalogue": "深渊之眼"
+    },
+    "My cellar drop": {
+      "map.catalogue": "地窖落口"
+    },
+    "Pa sinkhole": {
+      "map.catalogue": "塌陷坑"
+    },
+    "Sp gear pit": {
+      "map.catalogue": "齿轮深坑"
+    },
+    "Cp door blast": {
+      "map.catalogue": "防爆门"
+    },
+    "Cp door cage": {
+      "map.catalogue": "铁笼门"
+    },
+    "Cp door sliding glass": {
+      "map.catalogue": "玻璃移门"
+    },
+    "Arcane portal": {
+      "map.catalogue": "奥术传送门"
+    },
+    "Cave mouth": {
+      "map.catalogue": "洞口"
+    },
+    "Cell bars": {
+      "map.catalogue": "牢房铁栏"
+    },
+    "Curtain beaded": {
+      "map.catalogue": "珠帘"
+    },
+    "Double ornate": {
+      "map.catalogue": "华丽双开门"
+    },
+    "Gate timber": {
+      "map.catalogue": "木制大门"
+    },
+    "Iron reinforced": {
+      "map.catalogue": "加固铁门"
+    },
+    "Portcullis": {
+      "map.catalogue": "吊闸"
+    },
+    "Rotted broken": {
+      "map.catalogue": "腐朽破门"
+    },
+    "Secret stone": {
+      "map.catalogue": "石制暗门"
+    },
+    "Stone slab": {
+      "map.catalogue": "石板门"
+    },
+    "Trapdoor wood": {
+      "map.catalogue": "木活板门"
+    },
+    "Vault round": {
+      "map.catalogue": "圆形金库门"
+    },
+    "Webbed shut": {
+      "map.catalogue": "蛛网封门"
+    },
+    "Wood iron banded": {
+      "map.catalogue": "铁箍木门"
+    },
+    "Wood plain": {
+      "map.catalogue": "普通木门"
+    },
+    "Hr door flesh": {
+      "map.catalogue": "血肉之门"
+    },
+    "Hr door iron gate": {
+      "map.catalogue": "铁栅门"
+    },
+    "Hr door nailed": {
+      "map.catalogue": "钉死的门"
+    },
+    "My door panelled": {
+      "map.catalogue": "镶板门"
+    },
+    "My door servants": {
+      "map.catalogue": "仆役门"
+    },
+    "My door shop": {
+      "map.catalogue": "商铺门"
+    },
+    "Pa door bunker": {
+      "map.catalogue": "地堡门"
+    },
+    "Pa door chain gate": {
+      "map.catalogue": "链网门"
+    },
+    "Pa door welded": {
+      "map.catalogue": "焊死的门"
+    },
+    "Sp door brass": {
+      "map.catalogue": "黄铜门"
+    },
+    "Sp door cage lift": {
+      "map.catalogue": "笼式升降梯门"
+    },
+    "Sp door iron hatch": {
+      "map.catalogue": "铁舱门"
+    },
+    "Ash grey": {
+      "map.catalogue": "灰烬地面"
+    },
+    "Basalt columns": {
+      "map.catalogue": "玄武岩柱"
+    },
+    "Blood stained": {
+      "map.catalogue": "血迹斑斑"
+    },
+    "Bone floor": {
+      "map.catalogue": "白骨地板"
+    },
+    "Brick pale": {
+      "map.catalogue": "浅色砖"
+    },
+    "Brick red": {
+      "map.catalogue": "红砖"
+    },
+    "Carpet blue": {
+      "map.catalogue": "蓝地毯"
+    },
+    "Carpet red": {
+      "map.catalogue": "红地毯"
+    },
+    "Cave rock rough": {
+      "map.catalogue": "粗糙洞岩"
+    },
+    "Cave rock smooth": {
+      "map.catalogue": "光滑洞岩"
+    },
+    "Cobblestone street": {
+      "map.catalogue": "鹅卵石街道"
+    },
+    "Cobblestone wet": {
+      "map.catalogue": "湿鹅卵石"
+    },
+    "Coral floor": {
+      "map.catalogue": "珊瑚地面"
+    },
+    "Cp alley trash": {
+      "map.catalogue": "垃圾小巷"
+    },
+    "Cp asphalt wet": {
+      "map.catalogue": "湿沥青"
+    },
+    "Cp concrete plaza": {
+      "map.catalogue": "混凝土广场"
+    },
+    "Cp deck plating": {
+      "map.catalogue": "甲板覆板"
+    },
+    "Cp holo tile": {
+      "map.catalogue": "全息地砖"
+    },
+    "Cp rooftop gravel": {
+      "map.catalogue": "屋顶砾石"
+    },
+    "Cp rubber mat": {
+      "map.catalogue": "橡胶垫"
+    },
+    "Cp server floor": {
+      "map.catalogue": "机房地板"
+    },
+    "Cp steel grating": {
+      "map.catalogue": "钢格栅"
+    },
+    "Crystal floor": {
+      "map.catalogue": "水晶地面"
+    },
+    "Dirt cracked": {
+      "map.catalogue": "干裂泥地"
+    },
+    "Dirt packed": {
+      "map.catalogue": "夯土地面"
+    },
+    "Flagstone cracked": {
+      "map.catalogue": "开裂石板"
+    },
+    "Flagstone granite": {
+      "map.catalogue": "花岗岩石板"
+    },
+    "Flagstone sandstone": {
+      "map.catalogue": "砂岩石板"
+    },
+    "Fungal mat": {
+      "map.catalogue": "菌毯"
+    },
+    "Grass dark": {
+      "map.catalogue": "深色草地"
+    },
+    "Grass dry": {
+      "map.catalogue": "干草地"
+    },
+    "Grass meadow": {
+      "map.catalogue": "草甸"
+    },
+    "Gravel grey": {
+      "map.catalogue": "灰砾石"
+    },
+    "Hr boards rotten": {
+      "map.catalogue": "腐朽木板"
+    },
+    "Hr carpet rotting": {
+      "map.catalogue": "腐烂地毯"
+    },
+    "Hr flagstone wet": {
+      "map.catalogue": "湿滑石板"
+    },
+    "Hr flesh floor": {
+      "map.catalogue": "血肉地板"
+    },
+    "Hr grave earth": {
+      "map.catalogue": "墓地泥土"
+    },
+    "Hr hospital lino": {
+      "map.catalogue": "医院油毡"
+    },
+    "Hr tiles blood": {
+      "map.catalogue": "染血瓷砖"
+    },
+    "Ice glacier": {
+      "map.catalogue": "冰川"
+    },
+    "Ice sheet": {
+      "map.catalogue": "冰面"
+    },
+    "Leaf litter": {
+      "map.catalogue": "落叶层"
+    },
+    "Marble black": {
+      "map.catalogue": "黑色大理石"
+    },
+    "Marble polished": {
+      "map.catalogue": "抛光大理石"
+    },
+    "Metal grate": {
+      "map.catalogue": "金属格栅"
+    },
+    "Metal plate": {
+      "map.catalogue": "金属板"
+    },
+    "Mosaic broken": {
+      "map.catalogue": "破损马赛克"
+    },
+    "Mosaic temple": {
+      "map.catalogue": "神殿马赛克"
+    },
+    "Moss stone": {
+      "map.catalogue": "苔藓石"
+    },
+    "Mud flat": {
+      "map.catalogue": "泥滩"
+    },
+    "My boards study": {
+      "map.catalogue": "书房木地板"
+    },
+    "My carpet persian": {
+      "map.catalogue": "波斯地毯"
+    },
+    "My cobbles wet": {
+      "map.catalogue": "湿石子路"
+    },
+    "My gravel drive": {
+      "map.catalogue": "砾石车道"
+    },
+    "My parquet victorian": {
+      "map.catalogue": "维多利亚拼花地板"
+    },
+    "My pavement flag": {
+      "map.catalogue": "石板人行道"
+    },
+    "My tiles hall": {
+      "map.catalogue": "大厅地砖"
+    },
+    "Obsidian glass": {
+      "map.catalogue": "黑曜石玻璃"
+    },
+    "Pa ash dust": {
+      "map.catalogue": "灰尘与余烬"
+    },
+    "Pa asphalt cracked": {
+      "map.catalogue": "开裂沥青"
+    },
+    "Pa bunker concrete": {
+      "map.catalogue": "地堡混凝土"
+    },
+    "Pa dead earth": {
+      "map.catalogue": "荒芜泥地"
+    },
+    "Pa glass litter": {
+      "map.catalogue": "玻璃碎屑"
+    },
+    "Pa linoleum": {
+      "map.catalogue": "油毡"
+    },
+    "Pa rusted plate": {
+      "map.catalogue": "生锈钢板"
+    },
+    "Peat swamp": {
+      "map.catalogue": "泥炭沼泽"
+    },
+    "Pine needles": {
+      "map.catalogue": "松针"
+    },
+    "Rune stone": {
+      "map.catalogue": "符文石"
+    },
+    "Salt flat": {
+      "map.catalogue": "盐滩"
+    },
+    "Sand beach": {
+      "map.catalogue": "沙滩"
+    },
+    "Sand desert": {
+      "map.catalogue": "沙漠"
+    },
+    "Sewer brick": {
+      "map.catalogue": "下水道砖"
+    },
+    "Ship deck": {
+      "map.catalogue": "船甲板"
+    },
+    "Slate tile": {
+      "map.catalogue": "板岩砖"
+    },
+    "Snow packed": {
+      "map.catalogue": "压实积雪"
+    },
+    "Sp airship deck": {
+      "map.catalogue": "飞艇甲板"
+    },
+    "Sp brass plate": {
+      "map.catalogue": "黄铜板"
+    },
+    "Sp cobbles gaslit": {
+      "map.catalogue": "煤气灯下的石子路"
+    },
+    "Sp iron plate": {
+      "map.catalogue": "铁板地面"
+    },
+    "Sp parquet": {
+      "map.catalogue": "拼花地板"
+    },
+    "Sp tiles victorian": {
+      "map.catalogue": "维多利亚瓷砖"
+    },
+    "Sp workshop boards": {
+      "map.catalogue": "工坊木板"
+    },
+    "Terracotta tile": {
+      "map.catalogue": "陶土地砖"
+    },
+    "Thatch reed": {
+      "map.catalogue": "芦苇茅草"
+    },
+    "Tilled soil": {
+      "map.catalogue": "耕地"
+    },
+    "Tomb slab": {
+      "map.catalogue": "墓室石板"
+    },
+    "Wood parquet": {
+      "map.catalogue": "木质拼花地板"
+    },
+    "Wood plank dark": {
+      "map.catalogue": "深色木板"
+    },
+    "Wood plank worn": {
+      "map.catalogue": "磨损木板"
+    },
+    "Cp acid spill": {
+      "map.catalogue": "泄漏的强酸"
+    },
+    "Cp electrified floor": {
+      "map.catalogue": "通电地板"
+    },
+    "Cp fire jet": {
+      "map.catalogue": "火焰喷口"
+    },
+    "Acid pool": {
+      "map.catalogue": "酸液池"
+    },
+    "Caltrops": {
+      "map.catalogue": "铁蒺藜"
+    },
+    "Corrupted flesh": {
+      "map.catalogue": "腐化血肉"
+    },
+    "Electrified": {
+      "map.catalogue": "带电地面"
+    },
+    "Embers coals": {
+      "map.catalogue": "炽热余烬"
+    },
+    "Frost rime": {
+      "map.catalogue": "霜冻"
+    },
+    "Glyph trap": {
+      "map.catalogue": "符文陷阱"
+    },
+    "Green slime": {
+      "map.catalogue": "绿色黏液"
+    },
+    "Lava molten": {
+      "map.catalogue": "熔岩"
+    },
+    "Quicksand": {
+      "map.catalogue": "流沙"
+    },
+    "Spike pit": {
+      "map.catalogue": "尖刺坑"
+    },
+    "Thorn vines": {
+      "map.catalogue": "荆棘藤"
+    },
+    "Hr hellfire": {
+      "map.catalogue": "地狱火"
+    },
+    "Hr spike pit bloody": {
+      "map.catalogue": "染血尖刺坑"
+    },
+    "Hr tendrils": {
+      "map.catalogue": "触须"
+    },
+    "My broken glass": {
+      "map.catalogue": "碎玻璃"
+    },
+    "My gas leak": {
+      "map.catalogue": "煤气泄漏"
+    },
+    "Pa burning debris": {
+      "map.catalogue": "燃烧的残骸"
+    },
+    "Pa radiation glow": {
+      "map.catalogue": "辐射辉光"
+    },
+    "Pa razor wire": {
+      "map.catalogue": "刀片铁丝网"
+    },
+    "Sp furnace coals": {
+      "map.catalogue": "炉中炭火"
+    },
+    "Sp steam vent": {
+      "map.catalogue": "蒸汽喷口"
+    },
+    "Cp lowwall console": {
+      "map.catalogue": "控制台矮墙"
+    },
+    "Cp lowwall crash barrier": {
+      "map.catalogue": "防撞护栏"
+    },
+    "Cp lowwall crates": {
+      "map.catalogue": "货箱矮墙"
+    },
+    "Cp lowwall vending": {
+      "map.catalogue": "售货机掩体"
+    },
+    "Hr lowwall cages": {
+      "map.catalogue": "牢笼矮墙"
+    },
+    "Hr lowwall coffins": {
+      "map.catalogue": "棺材矮墙"
+    },
+    "Hr lowwall gurneys": {
+      "map.catalogue": "担架床掩体"
+    },
+    "Hr lowwall pews": {
+      "map.catalogue": "教堂长椅掩体"
+    },
+    "Altar block": {
+      "map.catalogue": "祭坛石块"
+    },
+    "Barrel row": {
+      "map.catalogue": "成排木桶"
+    },
+    "Broken stub": {
+      "map.catalogue": "断墙残段"
+    },
+    "Hedge low": {
+      "map.catalogue": "低矮树篱"
+    },
+    "Iron railing": {
+      "map.catalogue": "铁栏杆"
+    },
+    "Log barricade": {
+      "map.catalogue": "原木路障"
+    },
+    "Market counter": {
+      "map.catalogue": "市场柜台"
+    },
+    "Pew bench": {
+      "map.catalogue": "教堂长凳"
+    },
+    "Picket fence": {
+      "map.catalogue": "木桩栅栏"
+    },
+    "Rubble heap": {
+      "map.catalogue": "碎石堆"
+    },
+    "Sandbag": {
+      "map.catalogue": "沙袋"
+    },
+    "Stalagmite row": {
+      "map.catalogue": "成排石笋"
+    },
+    "Stone parapet": {
+      "map.catalogue": "石护墙"
+    },
+    "Wood fence": {
+      "map.catalogue": "木栅栏"
+    },
+    "My lowwall counter": {
+      "map.catalogue": "柜台矮墙"
+    },
+    "My lowwall hedge": {
+      "map.catalogue": "树篱矮墙"
+    },
+    "My lowwall railing": {
+      "map.catalogue": "低栏杆"
+    },
+    "My lowwall sofa": {
+      "map.catalogue": "沙发掩体"
+    },
+    "Pa lowwall car body": {
+      "map.catalogue": "车身掩体"
+    },
+    "Pa lowwall junk fence": {
+      "map.catalogue": "废料围栏"
+    },
+    "Pa lowwall sandbags": {
+      "map.catalogue": "沙袋矮墙"
+    },
+    "Pa lowwall tyre row": {
+      "map.catalogue": "轮胎矮墙"
+    },
+    "Sp lowwall crate row": {
+      "map.catalogue": "货箱排障"
+    },
+    "Sp lowwall pipe rail": {
+      "map.catalogue": "管道护栏"
+    },
+    "Sp lowwall workbench": {
+      "map.catalogue": "工作台掩体"
+    },
+    "Cp broken glass": {
+      "map.catalogue": "破碎玻璃"
+    },
+    "Cp cable tangle": {
+      "map.catalogue": "缠绕的电缆"
+    },
+    "Cp rubble concrete": {
+      "map.catalogue": "混凝土碎块"
+    },
+    "Cp scrap electronics": {
+      "map.catalogue": "电子废料"
+    },
+    "Hr bone heap": {
+      "map.catalogue": "骨堆"
+    },
+    "Hr rot debris": {
+      "map.catalogue": "腐烂残骸"
+    },
+    "Hr thorn dead": {
+      "map.catalogue": "枯刺丛"
+    },
+    "Hr viscera": {
+      "map.catalogue": "内脏"
+    },
+    "My leaves wet": {
+      "map.catalogue": "潮湿落叶"
+    },
+    "My papers scattered": {
+      "map.catalogue": "散落纸张"
+    },
+    "My rubbish alley": {
+      "map.catalogue": "小巷垃圾"
+    },
+    "Pa bone dust": {
+      "map.catalogue": "骨灰"
+    },
+    "Pa debris plaster": {
+      "map.catalogue": "灰泥碎块"
+    },
+    "Pa scrap field": {
+      "map.catalogue": "废料场"
+    },
+    "Pa tyre heap": {
+      "map.catalogue": "轮胎堆"
+    },
+    "Ash drifts": {
+      "map.catalogue": "积灰"
+    },
+    "Bone scatter": {
+      "map.catalogue": "散落骸骨"
+    },
+    "Boulder field": {
+      "map.catalogue": "巨石地"
+    },
+    "Bramble": {
+      "map.catalogue": "荆棘丛"
+    },
+    "Cactus scrub": {
+      "map.catalogue": "仙人掌灌丛"
+    },
+    "Debris crates": {
+      "map.catalogue": "破碎木箱"
+    },
+    "Fungal cluster": {
+      "map.catalogue": "菌丛"
+    },
+    "Ice rubble": {
+      "map.catalogue": "碎冰"
+    },
+    "Mud churned": {
+      "map.catalogue": "翻搅的泥地"
+    },
+    "Pottery shards": {
+      "map.catalogue": "陶片"
+    },
+    "Reed bed": {
+      "map.catalogue": "芦苇荡"
+    },
+    "Roots tangled": {
+      "map.catalogue": "盘根"
+    },
+    "Rubble scree": {
+      "map.catalogue": "碎石坡"
+    },
+    "Snow deep": {
+      "map.catalogue": "深雪"
+    },
+    "Spider webs": {
+      "map.catalogue": "蛛网"
+    },
+    "Tall grass": {
+      "map.catalogue": "高草"
+    },
+    "Vine choked": {
+      "map.catalogue": "密藤"
+    },
+    "Sp coal heap": {
+      "map.catalogue": "煤堆"
+    },
+    "Sp gear scrap": {
+      "map.catalogue": "废齿轮"
+    },
+    "Sp pipe debris": {
+      "map.catalogue": "管道碎片"
+    },
+    "Bridge fallen log": {
+      "map.catalogue": "倒木桥"
+    },
+    "Bridge rope planks": {
+      "map.catalogue": "绳索木板桥"
+    },
+    "Bridge stone arch": {
+      "map.catalogue": "石拱桥"
+    },
+    "Bridge wood timber": {
+      "map.catalogue": "木桥"
+    },
+    "Cp catwalk": {
+      "map.catalogue": "高架走道"
+    },
+    "Cp stair steel": {
+      "map.catalogue": "钢梯"
+    },
+    "Hr stair rotten": {
+      "map.catalogue": "腐朽楼梯"
+    },
+    "Hr stair stone bloody": {
+      "map.catalogue": "染血石阶"
+    },
+    "Ladder wood": {
+      "map.catalogue": "木梯"
+    },
+    "My stair area": {
+      "map.catalogue": "地下室外梯"
+    },
+    "My stair grand": {
+      "map.catalogue": "大楼梯"
+    },
+    "Pa bridge plank": {
+      "map.catalogue": "木板桥"
+    },
+    "Pa stair concrete": {
+      "map.catalogue": "混凝土楼梯"
+    },
+    "Ramp earth": {
+      "map.catalogue": "土坡"
+    },
+    "Sp gangway": {
+      "map.catalogue": "舷梯"
+    },
+    "Sp stair iron spiral": {
+      "map.catalogue": "铁制螺旋梯"
+    },
+    "Carved rock": {
+      "map.catalogue": "岩凿台阶"
+    },
+    "Grand landing": {
+      "map.catalogue": "宽阔平台"
+    },
+    "Stone spiral": {
+      "map.catalogue": "螺旋石梯"
+    },
+    "Stone straight": {
+      "map.catalogue": "直石梯"
+    },
+    "Wood straight": {
+      "map.catalogue": "直木梯"
+    },
+    "Well shaft": {
+      "map.catalogue": "井筒"
+    },
+    "Cp wall chainlink": {
+      "map.catalogue": "铁丝网墙"
+    },
+    "Cp wall chrome": {
+      "map.catalogue": "镀铬墙"
+    },
+    "Cp wall concrete barrier": {
+      "map.catalogue": "混凝土隔墙"
+    },
+    "Cp wall container": {
+      "map.catalogue": "集装箱墙"
+    },
+    "Cp wall glass": {
+      "map.catalogue": "玻璃墙"
+    },
+    "Cp wall neon": {
+      "map.catalogue": "霓虹墙"
+    },
+    "Cp wall pipes": {
+      "map.catalogue": "管道墙"
+    },
+    "Cp wall server rack": {
+      "map.catalogue": "服务器机架墙"
+    },
+    "Hr wall boarded": {
+      "map.catalogue": "木板封墙"
+    },
+    "Hr wall bone": {
+      "map.catalogue": "骨墙"
+    },
+    "Hr wall flesh": {
+      "map.catalogue": "血肉墙"
+    },
+    "Hr wall hedge dead": {
+      "map.catalogue": "枯树篱"
+    },
+    "Hr wall mould brick": {
+      "map.catalogue": "发霉砖墙"
+    },
+    "Hr wall padded": {
+      "map.catalogue": "软垫墙"
+    },
+    "My wall bookcase": {
+      "map.catalogue": "书柜墙"
+    },
+    "My wall brick alley": {
+      "map.catalogue": "小巷砖墙"
+    },
+    "My wall hedge clipped": {
+      "map.catalogue": "修剪整齐的树篱"
+    },
+    "My wall iron fence": {
+      "map.catalogue": "铁栅栏"
+    },
+    "My wall panelling": {
+      "map.catalogue": "镶板墙"
+    },
+    "My wall wallpaper": {
+      "map.catalogue": "壁纸墙"
+    },
+    "Pa wall car wrecks": {
+      "map.catalogue": "废车墙"
+    },
+    "Pa wall container rust": {
+      "map.catalogue": "锈蚀集装箱墙"
+    },
+    "Pa wall corrugated": {
+      "map.catalogue": "波纹铁皮墙"
+    },
+    "Pa wall rubble barricade": {
+      "map.catalogue": "瓦砾路障"
+    },
+    "Pa wall ruined brick": {
+      "map.catalogue": "残破砖墙"
+    },
+    "Pa wall tyres": {
+      "map.catalogue": "轮胎墙"
+    },
+    "Sp wall boiler": {
+      "map.catalogue": "锅炉墙"
+    },
+    "Sp wall brick soot": {
+      "map.catalogue": "煤烟砖墙"
+    },
+    "Sp wall gears": {
+      "map.catalogue": "齿轮墙"
+    },
+    "Sp wall iron lattice": {
+      "map.catalogue": "铁格墙"
+    },
+    "Sp wall panelled": {
+      "map.catalogue": "蒸汽风镶板墙"
+    },
+    "Sp wall pipes copper": {
+      "map.catalogue": "铜管墙"
+    },
+    "Adobe": {
+      "map.catalogue": "土坯"
+    },
+    "Bamboo": {
+      "map.catalogue": "竹墙"
+    },
+    "Bone ossuary": {
+      "map.catalogue": "藏骨堂"
+    },
+    "Castle block": {
+      "map.catalogue": "城堡石墙"
+    },
+    "Cave rock": {
+      "map.catalogue": "洞穴岩壁"
+    },
+    "Coral reef": {
+      "map.catalogue": "珊瑚礁"
+    },
+    "Crystal": {
+      "map.catalogue": "水晶"
+    },
+    "Dungeon mossy": {
+      "map.catalogue": "长满苔藓的地城墙"
+    },
+    "Earth cut": {
+      "map.catalogue": "土壁"
+    },
+    "Fungal": {
+      "map.catalogue": "菌墙"
+    },
+    "Granite hewn": {
+      "map.catalogue": "切削花岗岩"
+    },
+    "Hedge dense": {
+      "map.catalogue": "浓密树篱"
+    },
+    "Ice": {
+      "map.catalogue": "冰墙"
+    },
+    "Iron plate": {
+      "map.catalogue": "铁板"
+    },
+    "Mangrove": {
+      "map.catalogue": "红树林"
+    },
+    "Marble panel": {
+      "map.catalogue": "大理石饰面"
+    },
+    "Mine timber": {
+      "map.catalogue": "矿井木支架"
+    },
+    "Obsidian": {
+      "map.catalogue": "黑曜石"
+    },
+    "Palisade": {
+      "map.catalogue": "木桩围墙"
+    },
+    "Rubble collapsed": {
+      "map.catalogue": "坍塌瓦砾"
+    },
+    "Ruined overgrown": {
+      "map.catalogue": "藤蔓废墟"
+    },
+    "Runic arcane": {
+      "map.catalogue": "奥术符文"
+    },
+    "Sandstone carved": {
+      "map.catalogue": "雕花砂岩"
+    },
+    "Sewer stone": {
+      "map.catalogue": "下水道石墙"
+    },
+    "Stucco": {
+      "map.catalogue": "灰泥墙"
+    },
+    "Thatch": {
+      "map.catalogue": "茅草"
+    },
+    "Tomb relief": {
+      "map.catalogue": "墓室浮雕"
+    },
+    "Tree canopy": {
+      "map.catalogue": "树冠"
+    },
+    "Volcanic": {
+      "map.catalogue": "火山岩"
+    },
+    "Wood log": {
+      "map.catalogue": "原木墙"
+    },
+    "Wood plank": {
+      "map.catalogue": "木板墙"
+    },
+    "Cp coolant": {
+      "map.catalogue": "冷却液"
+    },
+    "Cp oil slick": {
+      "map.catalogue": "浮油"
+    },
+    "Cp toxic runoff": {
+      "map.catalogue": "有毒废水"
+    },
+    "Hr bile pool": {
+      "map.catalogue": "胆汁池"
+    },
+    "Hr black water": {
+      "map.catalogue": "黑水"
+    },
+    "Hr blood pool": {
+      "map.catalogue": "血池"
+    },
+    "My canal": {
+      "map.catalogue": "运河"
+    },
+    "My pond lily": {
+      "map.catalogue": "睡莲池"
+    },
+    "My puddle rain": {
+      "map.catalogue": "雨水坑"
+    },
+    "Pa oil pool": {
+      "map.catalogue": "油池"
+    },
+    "Pa rust water": {
+      "map.catalogue": "锈水"
+    },
+    "Pa toxic sludge": {
+      "map.catalogue": "有毒污泥"
+    },
+    "Sp oil tank": {
+      "map.catalogue": "油罐"
+    },
+    "Sp steam pool": {
+      "map.catalogue": "蒸汽池"
+    },
+    "Sp water canal": {
+      "map.catalogue": "水渠"
+    },
+    "Blood pool": {
+      "map.catalogue": "鲜血池"
+    },
+    "Deep blue": {
+      "map.catalogue": "深蓝水域"
+    },
+    "Flooded floor": {
+      "map.catalogue": "积水地板"
+    },
+    "Frozen cracked": {
+      "map.catalogue": "破裂冰面"
+    },
+    "Hot spring": {
+      "map.catalogue": "温泉"
+    },
+    "Icy slush": {
+      "map.catalogue": "冰水混合物"
+    },
+    "Reed shallows": {
+      "map.catalogue": "芦苇浅滩"
+    },
+    "River flowing": {
+      "map.catalogue": "流动河水"
+    },
+    "Sea waves": {
+      "map.catalogue": "海浪"
+    },
+    "Sewer sludge": {
+      "map.catalogue": "下水道污泥"
+    },
+    "Shallow clear": {
+      "map.catalogue": "清浅水域"
+    },
+    "Swamp murky": {
+      "map.catalogue": "浑浊沼泽"
+    },
+    "Tar black": {
+      "map.catalogue": "黑色焦油"
+    },
+    "Barracks": {
+      "map.catalogue": "兵营"
+    },
+    "Camp": {
+      "map.catalogue": "营地"
+    },
+    "Cave": {
+      "map.catalogue": "洞穴"
+    },
+    "Crypt": {
+      "map.catalogue": "墓穴"
+    },
+    "Cyberpunk": {
+      "map.catalogue": "赛博朋克"
+    },
+    "Dungeon": {
+      "map.catalogue": "地城"
+    },
+    "Field": {
+      "map.catalogue": "原野"
+    },
+    "Forge": {
+      "map.catalogue": "锻造坊"
+    },
+    "Frozen": {
+      "map.catalogue": "冰封之地"
+    },
+    "Garden": {
+      "map.catalogue": "花园"
+    },
+    "Graveyard": {
+      "map.catalogue": "墓地"
+    },
+    "Horror": {
+      "map.catalogue": "恐怖"
+    },
+    "Kitchen": {
+      "map.catalogue": "厨房"
+    },
+    "Laboratory": {
+      "map.catalogue": "实验室"
+    },
+    "Library": {
+      "map.catalogue": "图书馆"
+    },
+    "Market": {
+      "map.catalogue": "市场"
+    },
+    "Mine": {
+      "map.catalogue": "矿井"
+    },
+    "Mystery": {
+      "map.catalogue": "推理"
+    },
+    "Prison": {
+      "map.catalogue": "监狱"
+    },
+    "River": {
+      "map.catalogue": "河流"
+    },
+    "Ruin": {
+      "map.catalogue": "废墟"
+    },
+    "Sewer": {
+      "map.catalogue": "下水道"
+    },
+    "Ship": {
+      "map.catalogue": "船舶"
+    },
+    "Steampunk": {
+      "map.catalogue": "蒸汽朋克"
+    },
+    "Tavern": {
+      "map.catalogue": "酒馆"
+    },
+    "Temple": {
+      "map.catalogue": "神殿"
+    },
+    "Throne room": {
+      "map.catalogue": "王座厅"
+    },
+    "Drawing": {
+      "map.object": "绘图"
+    },
+    "table": {
+      "map.object": "随机表"
+    },
+    "monster": {
+      "map.object": "怪物"
+    },
+    "lore": {
+      "map.object": "背景资料"
+    },
+    "npc": {
+      "map.object": "NPC"
+    },
+    "darkness": {
+      "map.object": "黑暗"
+    },
+    "magical darkness": {
+      "map.object": "魔法黑暗"
+    },
+    "ember": {
+      "map.object": "余烬红"
+    },
+    "sky": {
+      "map.object": "天蓝色"
+    },
+    "moss": {
+      "map.object": "苔绿色"
+    },
+    "bone": {
+      "map.object": "骨白色"
+    },
+    "stroke": {
+      "map.object": "笔画"
+    },
+    "rect": {
+      "map.object": "矩形"
+    },
+    "ellipse": {
+      "map.object": "椭圆"
+    },
+    "arrow": {
+      "map.object": "箭头"
+    },
+    "{count} points": {
+      "map.object": "{count} 个点"
+    },
+    "Pass": {
+      "coordination": "跳过"
+    },
+    "Ask": {
+      "coordination": "提出请求"
     }
   },
   "plurals": {
@@ -24149,6 +26543,26 @@
     "{count} thing selected\u0000{count} things selected": [
       "已选中 {count} 个物件",
       "已选中 {count} 个物件"
+    ],
+    "{count} monster acted. See the log.\u0000{count} monsters acted. See the log.": [
+      "{count} 个怪物已行动，详情见日志。",
+      "{count} 个怪物已行动，详情见日志。"
+    ],
+    "{count} answer\u0000{count} answers": [
+      "回复 {count} 次",
+      "回复 {count} 次"
+    ],
+    "{count} roll since anything was written down.\u0000{count} rolls since anything was written down.": [
+      "上次记录后，已掷骰 {count} 次。",
+      "上次记录后，已掷骰 {count} 次。"
+    ],
+    "{count} player action since anything was written down.\u0000{count} player actions since anything was written down.": [
+      "上次记录后，玩家已行动 {count} 次。",
+      "上次记录后，玩家已行动 {count} 次。"
+    ],
+    "A fight is on the table, with {count} enemy.\u0000A fight is on the table, with {count} enemies.": [
+      "战斗正在进行，场上有 {count} 个敌人。",
+      "战斗正在进行，场上有 {count} 个敌人。"
     ]
   }
 }
