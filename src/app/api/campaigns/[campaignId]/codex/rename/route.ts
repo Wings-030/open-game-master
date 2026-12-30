@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority, seesStorytellerSecrets } from "@/lib/campaign-api";
 import { applyRename, previewRename } from "@/lib/codex/rename";
@@ -31,7 +32,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say who or what to rename, and the new name." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say who or what to rename, and the new name.") }, { status: 400 });
   }
   const { kind, id, to, apply, skip, worldGroup } = parsed.data;
   const storyteller = seesStorytellerSecrets(context);

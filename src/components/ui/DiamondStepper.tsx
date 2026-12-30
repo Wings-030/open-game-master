@@ -42,7 +42,7 @@ export function DiamondStepper({
     // and these are buttons.
     // A named stepper keeps a row for the names under it, in rem as the
     // names are, so the step heading below stays clear at any text size.
-    <ol className={cn("diamond-stepper", named && "pb-7", className)} data-named={named || undefined} aria-label="Steps">
+    <ol className={cn("diamond-stepper", named && "pb-7", className)} data-named={named || undefined} aria-label={t("Steps")}>
       {steps.map((step, index) => {
         const state = index < current ? "done" : index === current ? "current" : "upcoming";
         const canGoBack = state === "done" && Boolean(onSelect);

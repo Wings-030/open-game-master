@@ -42,7 +42,7 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -50,7 +50,7 @@ export async function PATCH(
   const raw = await request.json().catch(() => ({}));
   const parsed = patchMeSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid member update." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid member update.") }, { status: 400 });
   }
 
   const mine = listMembers(campaignId).find((entry) => entry.userId === context.user.id);
@@ -71,7 +71,7 @@ export async function PATCH(
   const asksPhysical = next ? ROLL_GROUPS.some((group) => next[group] === "physical" && diceChoicesOf(mine)[group] !== "physical") : parsed.data.useRealDice === true;
   if (context.campaign.gameSettings.dicePolicy !== "real_allowed" && asksPhysical) {
     return Response.json(
-      { error: "This campaign does not allow physical dice." },
+      { error: requestT(request)("This campaign does not allow physical dice.") },
       { status: 400 },
     );
   }

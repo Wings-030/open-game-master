@@ -51,12 +51,19 @@ export type StampGroup = { set: string; label: string; objects: ObjectEntry[]; o
 // Pure, so scripts/test-map-editor.mjs can hold it to its promises: every
 // object appears under each of its sets, the map's own sets lead, and a search
 // matches the label, the id or the set's name.
-export function groupStamps(objects: readonly ObjectEntry[], ownSets: readonly string[], query: string): StampGroup[] {
+type Translator = (key: string, vars?: Record<string, string | number>) => string;
+
+export function catalogueLabel(t: Translator | undefined, label: string): string {
+  return t ? t(label, { context: "map.catalogue" }) : label;
+}
+
+export function groupStamps(objects: readonly ObjectEntry[], ownSets: readonly string[], query: string, t?: Translator): StampGroup[] {
   const found = nameSearch(query);
   const bySet = new Map<string, ObjectEntry[]>();
   for (const object of objects) {
+    const label = catalogueLabel(t, object.label ?? object.id);
     for (const set of object.sets) {
-      if (found(object.label ?? "", object.id, setLabel(set)) === null) {
+      if (found(object.label ?? "", object.id, setLabel(set), label, catalogueLabel(t, setLabel(set))) === null) {
         continue;
       }
       const list = bySet.get(set) ?? [];
@@ -66,7 +73,7 @@ export function groupStamps(objects: readonly ObjectEntry[], ownSets: readonly s
   }
   const groups = [...bySet.entries()].map(([set, list]) => ({
     set,
-    label: setLabel(set),
+    label: catalogueLabel(t, setLabel(set)),
     objects: [...list].sort((a, b) => compareNames(a.label ?? a.id, b.label ?? b.id)),
     own: ownSets.includes(set),
   }));
@@ -92,7 +99,7 @@ export function materialChoices(
   genre: string | null | undefined,
   theme: string,
   query: string,
-  t?: (key: string, vars?: Record<string, string | number>) => string,
+  t?: Translator,
 ): MaterialGroup[] {
   const word = (key: string): string => (t ? t(key) : GROUP_EN[key] ?? key);
   const setting = (genre || "").toLowerCase().replace(/-/g, "_");
@@ -101,7 +108,7 @@ export function materialChoices(
   const allowed = tiles.filter(
     (tile) =>
       SKIN_ROLES[char].categories.includes(tile.category ?? "") &&
-      found(tile.label ?? "", tile.id) !== null,
+      found(tile.label ?? "", tile.id, catalogueLabel(t, tile.label ?? tile.id)) !== null,
   );
   const order = (list: TileEntry[]) =>
     [...list].sort(

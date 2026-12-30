@@ -79,7 +79,7 @@ export function SessionRecordPane({
             ? t("Paused. Nothing is recorded until you carry on.")
             : state.status === "stopping"
               ? t("Sending the last of the recording...")
-              : state.error || t("Stopped.");
+              : state.error ? t(state.error) : t("Stopped.");
 
   return (
     <div className="reveal space-y-4" data-session-recorder={state.status}>
@@ -112,7 +112,7 @@ export function SessionRecordPane({
 
       {error ? (
         <p role="alert" className="text-sm text-red-300">
-          {error}
+          {t(error)}
         </p>
       ) : null}
 

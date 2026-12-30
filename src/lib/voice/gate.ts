@@ -3,6 +3,7 @@ import {
   requireMember,
   type MemberContext,
 } from "@/lib/campaign-api";
+import { requestT } from "@/lib/request-locale";
 import { voiceConfig } from "@/lib/voice/config";
 
 // Voice is off unless BOTH switches allow it: the server owner's (they may not
@@ -27,19 +28,21 @@ export function voiceAvailability(campaign: { gameSettings: { voice: { enabled: 
 // it still has to report WHY voice is unavailable.
 export async function requireVoiceMember(
   campaignId: string,
+  request: Request,
 ): Promise<MemberContext | Response> {
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const availability = voiceAvailability(context.campaign);
   if (!availability.available) {
+    const t = requestT(request);
     return Response.json(
       {
         error:
           availability.reason === "server"
-            ? "Voice chat is switched off on this server."
-            : "Voice chat is switched off for this campaign.",
+            ? t("Voice chat is switched off on this server.")
+            : t("Voice chat is switched off for this campaign."),
       },
       { status: 403 },
     );

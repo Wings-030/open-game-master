@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import {
   capsFor,
@@ -62,7 +63,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -74,7 +75,7 @@ export async function GET(
   if (asked !== null) {
     const realm = getRealm(campaignId, asked);
     if (!realm || (!secrets && !realm.discovered)) {
-      return Response.json({ error: "There is no such realm on this table's map." }, { status: 404 });
+      return Response.json({ error: requestT(request)("There is no such realm on this table's map.") }, { status: 404 });
     }
   }
   return Response.json(overworldView(campaignId, secrets, asked ?? undefined));
@@ -200,18 +201,18 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const { base, rest } = takeBase(await request.json().catch(() => ({})));
   const parsed = patchSchema.safeParse(rest);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid overworld update." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid overworld update.") }, { status: 400 });
   }
   const patch = parsed.data;
   if (patch.realmId !== undefined && !getRealm(campaignId, patch.realmId)) {
-    return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
+    return Response.json({ error: requestT(request)("There is no such realm in this campaign.") }, { status: 400 });
   }
   const realmId = patch.realmId ?? partyRealm(campaignId);
   // In a shared workshop a realm's region map is held whole: an edit made
@@ -225,7 +226,7 @@ export async function PATCH(
   // an import would leave the marker behind without a word. Clearing an old
   // one stays allowed.
   if (patch.partyXy && context.campaign.kind === "workshop") {
-    return Response.json({ error: "A workshop has no party to place. The party is placed at the table, as it travels." }, { status: 400 });
+    return Response.json({ error: requestT(request)("A workshop has no party to place. The party is placed at the table, as it travels.") }, { status: 400 });
   }
   // Painting first: a refused paint is the DM's picture being rejected, and
   // they should hear about it instead of it being buried under whatever else
@@ -252,7 +253,7 @@ export async function PATCH(
   }
   if (patch.backdropPath !== undefined) {
     if (patch.backdropPath !== "" && !isUploadedImagePath(patch.backdropPath)) {
-      return Response.json({ error: "That is not an uploaded image." }, { status: 400 });
+      return Response.json({ error: requestT(request)("That is not an uploaded image.") }, { status: 400 });
     }
     setOverworldBackdrop(campaignId, patch.backdropPath, realmId);
   }
@@ -286,7 +287,7 @@ export async function PATCH(
   if (patch.rename) {
     const renamed = renameLocation(campaignId, patch.rename.locationId, patch.rename.name);
     if (!renamed) {
-      return Response.json({ error: "That name is already taken here." }, { status: 409 });
+      return Response.json({ error: requestT(request)("That name is already taken here.") }, { status: 409 });
     }
     // The area list reads places from the table's stream, which has to hear
     // the new name and the parts that now name it.
@@ -302,7 +303,7 @@ export async function PATCH(
   if (patch.placeHidden) {
     const marked = setLocationHidden(campaignId, patch.placeHidden.locationId, patch.placeHidden.hidden);
     if (!marked) {
-      return Response.json({ error: "That place is not in this campaign." }, { status: 404 });
+      return Response.json({ error: requestT(request)("That place is not in this campaign.") }, { status: 404 });
     }
     // Shown now: the players' area list hears of it the way it hears of an
     // arrival. Hidden: their map refetches below and leaves it out.

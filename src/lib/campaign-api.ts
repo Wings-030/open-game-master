@@ -32,7 +32,7 @@ export async function requireMember(
   const scope = openUsageScope();
   const user = await currentUser(scope);
   if (!user) {
-    return unauthorized();
+    return unauthorized(refusalT(request));
   }
   const t = refusalT(request);
   if (user.mustChangePassword) {

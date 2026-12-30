@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse } from "@/lib/campaign-api";
 import { requireVoiceMember } from "@/lib/voice/gate";
@@ -20,26 +21,26 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoiceMember(campaignId);
+  const context = await requireVoiceMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const text = await request.text();
   if (text.length > MESH_SIGNAL_MAX_BYTES) {
-    return Response.json({ error: "Signal too large." }, { status: 413 });
+    return Response.json({ error: requestT(request)("Signal too large.") }, { status: 413 });
   }
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
   const parsed = signalSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
   if (!meshSignal(campaignId, context.user.id, parsed.data.to, parsed.data.data)) {
-    return Response.json({ error: "That peer is not on the call." }, { status: 404 });
+    return Response.json({ error: requestT(request)("That peer is not on the call.") }, { status: 404 });
   }
   return Response.json({ ok: true });
 }

@@ -34,17 +34,17 @@ export async function POST(
   const raw = await request.json().catch(() => ({}));
   const parsed = muteSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: t("Invalid request.") }, { status: 400 });
   }
   const { userId, muted } = parsed.data;
   if (userId === user.id) {
-    return Response.json({ error: "You cannot mute yourself." }, { status: 400 });
+    return Response.json({ error: t("You cannot mute yourself.") }, { status: 400 });
   }
   if (userId === campaign.ownerUserId) {
-    return Response.json({ error: "The owner of the campaign cannot be muted." }, { status: 400 });
+    return Response.json({ error: t("The owner of the campaign cannot be muted.") }, { status: 400 });
   }
   if (!setMemberMuted(campaignId, userId, muted)) {
-    return Response.json({ error: "That user is not in this campaign." }, { status: 404 });
+    return Response.json({ error: t("That user is not in this campaign.") }, { status: 404 });
   }
   // The mute covers the voice call as well. Only when voice has been used in
   // this process is there a call to reach (the hook is set by the voice

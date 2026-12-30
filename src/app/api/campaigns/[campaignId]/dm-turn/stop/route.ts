@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { runningDmJob, stopDmJob } from "@/lib/dm/queue";
@@ -21,17 +22,17 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = stopSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid stop request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid stop request.") }, { status: 400 });
   }
   const job = runningDmJob(campaignId);
   if (!job || job.id !== parsed.data.jobId) {
-    return Response.json({ error: "The GM already finished that." }, { status: 409 });
+    return Response.json({ error: requestT(request)("The GM already finished that.") }, { status: 409 });
   }
   if (job.stopping) {
     return Response.json({ ok: true, stopping: true });

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getCampaignMessage } from "@/lib/db/messages";
@@ -24,14 +25,14 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const raw = await request.json().catch(() => ({}));
   const parsed = reportSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid report." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid report.") }, { status: 400 });
   }
   const { messageId, reason, details } = parsed.data;
 
@@ -41,22 +42,22 @@ export async function POST(
   if (messageId) {
     const message = getCampaignMessage(messageId);
     if (!message || message.campaignId !== campaignId) {
-      return Response.json({ error: "That message is not in this campaign." }, { status: 404 });
+      return Response.json({ error: requestT(request)("That message is not in this campaign.") }, { status: 404 });
     }
     if (hasReported(context.user.id, messageId)) {
-      return Response.json({ error: "You already reported that message." }, { status: 409 });
+      return Response.json({ error: requestT(request)("You already reported that message.") }, { status: 409 });
     }
     excerpt = message.content;
     authorType = message.authorType;
     reportedUserId = reportedUserId ?? message.userId;
   } else if (!reportedUserId) {
-    return Response.json({ error: "Report a message or a player." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Report a message or a player.") }, { status: 400 });
   }
   if (reportedUserId === context.user.id) {
-    return Response.json({ error: "You cannot report yourself." }, { status: 400 });
+    return Response.json({ error: requestT(request)("You cannot report yourself.") }, { status: 400 });
   }
   if (reportedUserId && !getUserById(reportedUserId)) {
-    return Response.json({ error: "That player no longer exists." }, { status: 404 });
+    return Response.json({ error: requestT(request)("That player no longer exists.") }, { status: 404 });
   }
 
   const report = createReport({

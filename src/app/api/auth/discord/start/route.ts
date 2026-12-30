@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { cookieSecure } from "@/lib/auth";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const credentials = discordCredentials();
   if (!credentials) {
-    return Response.json({ error: "Discord sign-in is not configured." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Discord sign-in is not configured.") }, { status: 404 });
   }
 
   const state = randomBytes(16).toString("base64url");

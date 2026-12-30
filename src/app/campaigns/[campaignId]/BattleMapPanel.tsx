@@ -1837,7 +1837,7 @@ export function BattleMapPanel({
             className="motion-press rounded-md border border-[rgba(107,99,148,0.5)] bg-[rgba(21,18,41,0.8)] px-2 py-0.5 text-[#aeaac6] hover:text-[#e9e6f4]"
           >
             {/* The size sits on a span: globals.css resets a button's own font. */}
-            <span className="font-code text-[11px]">esc</span>
+            <span className="font-code text-[11px]">{t("esc")}</span>
           </button>
         </div>
       ) : null}

@@ -148,10 +148,10 @@ const mara = world.addHero({ name: "Mara", class: "cleric", level: 3 });
 getDatabase().prepare(`UPDATE character_sheets SET is_companion = 1 WHERE id = ?`).run(mara.id);
 
 const userById = (id) => ({ id, username: id === world.owner.id ? world.owner.username : "dana" });
-async function post(user, body) {
+async function post(user, body, locale = "en") {
   world.signIn(user);
   const response = await route.POST(
-    new Request("http://test/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+    new Request("http://test/", { method: "POST", headers: { "content-type": "application/json", "X-Odm-Locale": locale }, body: JSON.stringify(body) }),
     { params: Promise.resolve({ campaignId: world.campaignId }) },
   );
   return { status: response.status, json: await response.json() };
@@ -277,6 +277,12 @@ await test("A reorder after Ready: the player is told, the lead cannot resolve o
   const early = await post(world.owner, { action: "resolve" });
   assert.equal(early.status, 409);
   assert.match(early.json.error, /order changed after Brann was ready/);
+  const zh = await post(world.owner, { action: "resolve" }, "zh");
+  assert.equal(zh.status, 409);
+  assert.match(zh.json.error, /Brann.*重新确认就绪/);
+  const wrongSeat = await post(world.owner, { action: "plan", characterId: brann.id, state: "pass" }, "zh");
+  assert.equal(wrongSeat.status, 400);
+  assert.match(wrongSeat.json.error, /只有扮演 Brann 的玩家/);
   await post(world.owner, { action: "plan", characterId: tavi.id, text: "I hold the rope.", state: "ready" });
   assert.equal(currentCoordination(world.campaignId).status, "drafting", "Brann's new Ready is still owed");
   const stale = await post(userById(brann.userId), { action: "plan", characterId: brann.id, state: "ready", orderSeen: JSON.stringify(null) });

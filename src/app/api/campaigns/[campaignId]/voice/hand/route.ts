@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse } from "@/lib/campaign-api";
 import { requireVoiceMember } from "@/lib/voice/gate";
@@ -22,17 +23,17 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoiceMember(campaignId);
+  const context = await requireVoiceMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = schema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Malformed hand request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Malformed hand request.") }, { status: 400 });
   }
   const peer = findPeer(campaignId, context.user.id);
   if (!peer) {
-    return Response.json({ error: "You are not on the call." }, { status: 409 });
+    return Response.json({ error: requestT(request)("You are not on the call.") }, { status: 409 });
   }
   setHandRaised(peer, parsed.data.raised);
   publishRoster(campaignId);

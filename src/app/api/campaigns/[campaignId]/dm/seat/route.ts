@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { campaignSeats, listMembers, setAssistantDm, setHumanDm } from "@/lib/db/campaigns";
@@ -29,7 +30,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -48,38 +49,38 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const { campaign, user } = context;
   if (campaign.gameSettings.dmMode === "ai") {
     return Response.json(
-      { error: "The AI runs this game; there is no GM seat to fill." },
+      { error: requestT(request)("The AI runs this game; there is no GM seat to fill.") },
       { status: 400 },
     );
   }
   if (!isPrimaryDm(campaignSeats(campaign), user.id) && campaign.ownerUserId !== user.id) {
     return Response.json(
-      { error: "Only the Game Master can hand out the GM seats." },
+      { error: requestT(request)("Only the Game Master can hand out the GM seats.") },
       { status: 403 },
     );
   }
 
   const parsed = seatSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say which seat, and who fills it." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say which seat, and who fills it.") }, { status: 400 });
   }
   const { seat, userId } = parsed.data;
 
   if (userId && !listMembers(campaignId).some((member) => member.userId === userId)) {
-    return Response.json({ error: "That player is not at this table." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That player is not at this table.") }, { status: 400 });
   }
   // The two seats cannot be the same person: a co-DM who is also the DM is
   // just the DM, and the pair would then disagree about who may re-seat whom.
   if (userId && seat === "assistant" && userId === campaign.dmUserId) {
     return Response.json(
-      { error: "They already run the game; a co-GM has to be someone else." },
+      { error: requestT(request)("They already run the game; a co-GM has to be someone else.") },
       { status: 400 },
     );
   }
@@ -90,7 +91,7 @@ export async function POST(
   }
   if (seat === "dm" && !userId) {
     return Response.json(
-      { error: "A human-run game needs someone in the GM seat. Switch to the AI instead." },
+      { error: requestT(request)("A human-run game needs someone in the GM seat. Switch to the AI instead.") },
       { status: 400 },
     );
   }
@@ -98,7 +99,7 @@ export async function POST(
   const applied =
     seat === "dm" ? setHumanDm(campaignId, userId) : setAssistantDm(campaignId, userId);
   if (!applied) {
-    return Response.json({ error: "Could not move that seat." }, { status: 409 });
+    return Response.json({ error: requestT(request)("Could not move that seat.") }, { status: 409 });
   }
   // Persisted and table-wide: who is running the game is not a private fact,
   // and a player whose adjudicator changed mid-session is owed the news.

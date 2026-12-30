@@ -149,7 +149,7 @@ export function PropDial({
       <input
         value={value.name}
         maxLength={SCENE_LIMITS.propName}
-        placeholder={value.kind === "npc" ? "Innkeeper" : "Barrel"}
+        placeholder={value.kind === "npc" ? t("Innkeeper") : t("Barrel")}
         aria-label={t("Prop name")}
         list={suggest ? listId : undefined}
         onChange={(event) => onChange({ ...value, name: event.target.value })}

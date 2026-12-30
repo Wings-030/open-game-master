@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { listRecordVersions, RECORD_VERSION_KINDS, type RecordVersion, type RecordVersionKind } from "@/lib/db/record-versions";
@@ -36,18 +37,18 @@ function recordHere(kind: RecordVersionKind, campaignId: string, id: string): bo
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const url = new URL(request.url);
   const parsed = querySchema.safeParse({ kind: url.searchParams.get("kind"), id: url.searchParams.get("id") });
   if (!parsed.success) {
-    return Response.json({ error: "Name the record whose earlier versions to read." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Name the record whose earlier versions to read.") }, { status: 400 });
   }
   const { kind, id } = parsed.data;
   if (!recordHere(kind, campaignId, id)) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   return Response.json({
     versions: listRecordVersions(kind, campaignId, id).map((version: RecordVersion) => ({

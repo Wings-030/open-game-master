@@ -4,6 +4,7 @@
 // returns the new lists for the caller to save whole, so the selection
 // model, the objects panel and the undo ring all speak the same shape.
 
+import { interpolate, type TranslateVars } from "../i18n/translate.ts";
 import type { MapLight, XY } from "@/lib/battlemap/types";
 import type {
   DoorStates,
@@ -88,13 +89,18 @@ export function objectAt(objects: MapObjects, x: number, y: number): ObjectRef |
 }
 
 // Every object, in a stable reading order for the objects panel.
-export function listObjects(objects: MapObjects): Array<{ ref: ObjectRef; name: string; detail: string; dmOnly: boolean }> {
+export function listObjects(
+  objects: MapObjects,
+  t: (key: string, vars?: TranslateVars) => string = interpolate,
+): Array<{ ref: ObjectRef; name: string; detail: string; dmOnly: boolean }> {
   const out: Array<{ ref: ObjectRef; name: string; detail: string; dmOnly: boolean }> = [];
   for (const label of objects.labels) {
     out.push({
       ref: { kind: "labels", x: label.x, y: label.y },
       name: label.text,
-      detail: `Label at ${label.x},${label.y}${label.ref ? ` (opens ${label.ref.kind})` : ""}`,
+      detail: label.ref
+        ? t("Label at {x},{y} (opens {kind})", { x: label.x, y: label.y, kind: t(label.ref.kind, { context: "map.object" }) })
+        : t("Label at {x},{y}", { x: label.x, y: label.y }),
       dmOnly: label.dmOnly,
     });
   }
@@ -102,37 +108,49 @@ export function listObjects(objects: MapObjects): Array<{ ref: ObjectRef; name: 
     out.push({
       ref: { kind: "props", x: prop.x, y: prop.y },
       name: prop.name,
-      detail: `${prop.kind === "npc" ? "Bystander" : "Prop"} at ${prop.x},${prop.y}`,
+      detail: prop.kind === "npc"
+        ? t("Bystander at {x},{y}", { x: prop.x, y: prop.y })
+        : t("Prop at {x},{y}", { x: prop.x, y: prop.y }),
       dmOnly: prop.hidden === true,
     });
   }
   for (const light of objects.lights) {
     out.push({
       ref: { kind: "lights", x: light.x, y: light.y },
-      name: `Light ${light.brightRadius * 5} ft`,
-      detail: `at ${light.x},${light.y}, dim to ${light.dimRadius * 5} ft`,
+      name: t("Light {feet} ft", { feet: light.brightRadius * 5 }),
+      detail: t("at {x},{y}, dim to {feet} ft", { x: light.x, y: light.y, feet: light.dimRadius * 5 }),
       dmOnly: false,
     });
   }
   for (const [key, state] of Object.entries(objects.doors)) {
     const at = parseDoorKey(key);
     if (at) {
-      out.push({ ref: { kind: "doors", ...at }, name: `${state === "locked" ? "Locked" : "Secret"} door`, detail: `at ${at.x},${at.y}`, dmOnly: true });
+      out.push({
+        ref: { kind: "doors", ...at },
+        name: state === "locked" ? t("Locked door") : t("Secret door"),
+        detail: t("at {x},{y}", at),
+        dmOnly: true,
+      });
     }
   }
   objects.zones.forEach((zone, index) => {
     out.push({
       ref: { kind: "zones", index },
-      name: zone.kind === "light" ? `${zone.ambient} zone` : zone.kind.replace("_", " "),
-      detail: `${zone.x0},${zone.y0} to ${zone.x1},${zone.y1}`,
+      name: zone.kind === "light"
+        ? t({ bright: "bright zone", dim: "dim zone", dark: "dark zone" }[zone.ambient])
+        : t(zone.kind === "darkness" ? "darkness" : "magical darkness", { context: "map.object" }),
+      detail: t("{x0},{y0} to {x1},{y1}", { x0: zone.x0, y0: zone.y0, x1: zone.x1, y1: zone.y1 }),
       dmOnly: false,
     });
   });
   for (const drawing of objects.drawings) {
     out.push({
       ref: { kind: "drawings", id: drawing.id },
-      name: `${drawing.kind} in ${drawing.tone}`,
-      detail: `${drawing.points.length} points`,
+      name: t("{kind} in {tone}", {
+        kind: t(drawing.kind, { context: "map.object" }),
+        tone: t(drawing.tone, { context: "map.object" }),
+      }),
+      detail: t("{count} points", { count: drawing.points.length, context: "map.object" }),
       dmOnly: drawing.dmOnly,
     });
   }

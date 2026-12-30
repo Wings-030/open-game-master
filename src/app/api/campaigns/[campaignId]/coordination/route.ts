@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import {
@@ -58,7 +59,7 @@ const bodySchema = z.discriminatedUnion("action", [
 
 export async function GET(_request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -67,50 +68,50 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cam
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: t("Invalid request.") }, { status: 400 });
   }
   const { campaign, user } = context;
   const steers = capsFor(context).steersStory;
   const body = parsed.data;
   const answer = (result: { phase: unknown } | { error: string; status: number }) =>
-    "error" in result ? Response.json({ error: result.error }, { status: result.status }) : Response.json({ phase: result.phase });
+    "error" in result ? Response.json({ error: t(result.error) }, { status: result.status }) : Response.json({ phase: result.phase });
 
   // Between sessions a plan neither opens, moves nor resolves: resolving
   // writes the party's lines into the story and wakes the storyteller
   // (src/lib/dm/session-hold.ts). Setting one aside still works.
   const between = body.action === "cancel" ? null : sessionHoldOn(campaignId);
   if (between) {
-    return Response.json({ error: sessionRefusal(between), sessionHold: between }, { status: 409 });
+    return Response.json({ error: sessionRefusal(between, t), sessionHold: between }, { status: 409 });
   }
 
   switch (body.action) {
     case "open":
       if (!steers) {
-        return Response.json({ error: "Whoever steers the story opens a coordinated plan." }, { status: 403 });
+        return Response.json({ error: t("Whoever steers the story opens a coordinated plan.") }, { status: 403 });
       }
       return answer(
         openCoordination(campaign, user.id, { characterIds: body.characterIds, prompt: body.prompt, sequence: body.sequence ?? null }),
       );
     case "order":
       if (!steers) {
-        return Response.json({ error: "Whoever steers the story sets the plan's order." }, { status: 403 });
+        return Response.json({ error: t("Whoever steers the story sets the plan's order.") }, { status: 403 });
       }
       return answer(orderCoordination(campaignId, body.sequence));
     case "plan":
       return answer(
-        stageCoordination(campaignId, user.id, {
-          kind: "plan",
-          characterId: body.characterId,
-          text: body.text,
-          state: body.state,
-          orderSeen: body.orderSeen,
-        }),
+        stageCoordination(
+          campaignId,
+          user.id,
+          { kind: "plan", characterId: body.characterId, text: body.text, state: body.state, orderSeen: body.orderSeen },
+          t,
+        ),
       );
     case "request":
       return answer(
@@ -120,13 +121,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
       );
     case "resolve": {
       if (!steers) {
-        return Response.json({ error: "Only the lead resolves the plan early." }, { status: 403 });
+        return Response.json({ error: t("Only the lead resolves the plan early.") }, { status: 403 });
       }
       const phase = currentCoordination(campaignId);
       if (!phase) {
-        return Response.json({ error: "The party is not coordinating right now." }, { status: 409 });
+        return Response.json({ error: t("The party is not coordinating right now.") }, { status: 409 });
       }
-      const refusal = earlyResolveRefusal(phase);
+      const refusal = earlyResolveRefusal(phase, t);
       if (refusal) {
         return Response.json({ error: refusal }, { status: 409 });
       }
@@ -134,7 +135,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     }
     case "cancel":
       if (!steers) {
-        return Response.json({ error: "Only the lead sets the plan aside." }, { status: 403 });
+        return Response.json({ error: t("Only the lead sets the plan aside.") }, { status: 403 });
       }
       return Response.json({ phase: cancelCoordination(campaignId) });
   }

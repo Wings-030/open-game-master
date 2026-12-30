@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { inlineExpression } from "@/lib/dm/inline-dice-logic";
 import { Dices } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -97,6 +98,7 @@ const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
 // the server rolls them by (inline-dice-logic.ts), so the chips count the
 // dice the way the kept totals do.
 function RollChip({ expression, index, kept, onRoll }: { expression: string; index: number; kept?: number; onRoll?: (expression: string, index: number) => Promise<number | null> }) {
+  const t = useT();
   const [result, setResult] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const shown = result ?? kept ?? null;
@@ -116,8 +118,8 @@ function RollChip({ expression, index, kept, onRoll }: { expression: string; ind
           setBusy(false);
         }
       }}
-      title={onRoll ? (shown !== null ? `${expression} came to ${shown}. Roll it again` : `Roll ${expression}`) : expression}
-      aria-label={onRoll ? (shown !== null ? `${expression} came to ${shown}. Roll it again` : `Roll ${expression}`) : expression}
+      title={onRoll ? (shown !== null ? t("{expression} came to {result}. Roll it again", { expression, result: shown }) : t("Roll {expression}", { expression })) : expression}
+      aria-label={onRoll ? (shown !== null ? t("{expression} came to {result}. Roll it again", { expression, result: shown }) : t("Roll {expression}", { expression })) : expression}
       data-testid="inline-die"
       className="motion-press inline-flex min-h-7 items-center gap-1 rounded-md border border-amber-700/60 bg-amber-950/40 px-1.5 py-0 align-baseline font-mono text-[0.85em] text-amber-100 hover:bg-amber-900/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 disabled:opacity-70"
     >
@@ -137,6 +139,7 @@ type InlineOptions = {
 };
 
 function inline(
+  t: ReturnType<typeof useT>,
   text: string,
   targets: LoreLinkTarget[],
   onLink?: (target: LoreLinkTarget) => void,
@@ -165,7 +168,7 @@ function inline(
           <span
             key={`link-${index}`}
             className={cn("rounded-sm", segment.target ? "text-amber-200" : "text-stone-400 line-through decoration-stone-600")}
-            title={segment.target ? `A ${segment.target.kind}` : "Nothing by this name yet"}
+            title={segment.target ? t({ lore: "A lore entry", npc: "A character", place: "A place", map: "A map" }[segment.target.kind]) : t("Nothing by this name yet")}
           >
             {segment.name}
           </span>
@@ -225,6 +228,7 @@ export function Markdown({
   // The totals already kept for the text's dice at a table, by index.
   totals?: Record<number, number>;
 }) {
+  const t = useT();
   const rendered = blocks(source);
   const look = STYLE_CLASS[style];
   const options: InlineOptions = { onRoll, totals, dice: { next: 0 } };
@@ -237,7 +241,7 @@ export function Markdown({
         }
         return (
           <div key={key} className="rounded-md border border-dashed border-violet-700/70 bg-violet-950/30 px-2 py-1.5">
-            <p className="mb-1 text-[10px] uppercase tracking-wide text-violet-300">Only the GM reads this</p>
+            <p className="mb-1 text-[10px] uppercase tracking-wide text-violet-300">{t("Only the GM reads this")}</p>
             <div className="space-y-1.5">{renderBlocks(block.blocks, `${key}-`)}</div>
           </div>
         );
@@ -253,7 +257,7 @@ export function Markdown({
         const size = block.level === 1 ? "text-base" : block.level === 2 ? "text-sm" : "text-[13px]";
         return (
           <p key={key} className={cn(look.heading, size)}>
-            {inline(block.text, targets, onLink, options)}
+            {inline(t, block.text, targets, onLink, options)}
           </p>
         );
       }
@@ -262,14 +266,14 @@ export function Markdown({
         return (
           <Tag key={key} className={cn("space-y-0.5 pl-5", block.ordered ? "list-decimal" : "list-disc")}>
             {block.items.map((item, at) => (
-              <li key={at}>{inline(item, targets, onLink, options)}</li>
+              <li key={at}>{inline(t, item, targets, onLink, options)}</li>
             ))}
           </Tag>
         );
       }
       return (
         <p key={key} className={look.body}>
-          {inline(block.text, targets, onLink, options)}
+          {inline(t, block.text, targets, onLink, options)}
         </p>
       );
     });

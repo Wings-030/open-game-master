@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { useCallback, useMemo, useState } from "react";
 import { PromptDialog } from "@/components/ui/PromptDialog";
 import { SelectionBar, type SelectionAction } from "@/components/ui/SelectionBar";
@@ -45,6 +46,7 @@ export function useMapSelection({
   save: Save;
   kinds: Array<keyof MapObjects>;
 }) {
+  const t = useT();
   // A prop kept from the players (scene.ts MapProp hidden): an older host
   // drops the flag unread, so it is not offered there.
   const hiddenProps = hostOffers(useCapabilities(), "mapSecrets");
@@ -209,9 +211,10 @@ export function useMapSelection({
     if (!first) {
       return "";
     }
-    const row = listObjects(objects).find((entry) => sameRef(entry.ref, first));
-    return row ? `${OBJECT_LABELS[first.kind]}: ${row.name}` : OBJECT_LABELS[first.kind];
-  }, [live, objects]);
+    const row = listObjects(objects, t).find((entry) => sameRef(entry.ref, first));
+    const kind = t(OBJECT_LABELS[first.kind], { context: "map.object" });
+    return row ? t("{kind}: {name}", { kind, name: row.name }) : kind;
+  }, [live, objects, t]);
 
   const actions = useMemo<SelectionAction[]>(() => {
     const first = live[0];
@@ -248,10 +251,10 @@ export function useMapSelection({
             }
           }}
           title={
-            editing?.kind === "lights" ? "Bright radius, in feet" : editing?.kind === "props" ? "Rename the prop" : "Change the label"
+            editing?.kind === "lights" ? t("Bright radius, in feet") : editing?.kind === "props" ? t("Rename the prop") : t("Change the label")
           }
           defaultValue={editValue}
-          submitLabel="Apply"
+          submitLabel={t("Apply")}
           onSubmit={submitEdit}
         />
   );

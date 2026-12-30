@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 
-const world = await openWorld();
+const world = await openWorld({ gameSettings: { voice: { enabled: false } } });
 const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { breakDown } = await import("../src/lib/dm/calendar.ts");
 const { PREGENS, pregenById } = await import("../src/lib/starter/pregens.ts");
@@ -23,6 +23,21 @@ function request(path, body, locale = "zh") {
 
 try {
   world.signIn(world.owner);
+  const library = await world.route("characters/import");
+  for (const [body, words] of [
+    [{ kind: "other" }, /角色文件/],
+    [{ kind: "odm.character", version: 42 }, /版本.*42/],
+  ]) {
+    const invalid = await library.POST(request("characters/import", body));
+    assert.equal(invalid.status, 400);
+    assert.match((await invalid.json()).error, words);
+  }
+  const voice = await world.route("campaigns/[campaignId]/voice/mesh/join");
+  const unavailable = await voice.POST(request("voice/mesh/join", {}), {
+    params: Promise.resolve({ campaignId: world.campaignId }),
+  });
+  assert.equal(unavailable.status, 403);
+  assert.match((await unavailable.json()).error, /语音聊天/);
   const starter = await world.route("starter");
   const preview = await (await starter.GET(request("starter"))).json();
   assert.deepEqual(Object.keys(preview.oneShot).sort(), ["description", "id", "tagline", "title"]);

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { allocateSeq, campaignSeats, countPartySlots } from "@/lib/db/campaigns";
 import { companionSlotsFree } from "@/lib/schemas/game-settings";
@@ -20,12 +21,12 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
   if (context.campaign.status !== "active") {
-    return Response.json({ error: "The campaign is not active." }, { status: 409 });
+    return Response.json({ error: requestT(_request)("The campaign is not active.") }, { status: 409 });
   }
   // Nothing to ask. This route posts a note addressed to the AI and wakes a
   // DM turn; with a person in the seat the turn never comes and the note is
@@ -33,13 +34,13 @@ export async function POST(
   // (/companions/create), which is the door this whole route stands beside.
   if (hasHumanDm(campaignSeats(context.campaign))) {
     return Response.json(
-      { error: "This table has its own Game Master. Build the companion instead." },
+      { error: requestT(_request)("This table has its own Game Master. Build the companion instead.") },
       { status: 409 },
     );
   }
   const mode = companionMode(context.campaign);
   if (mode === "off") {
-    return Response.json({ error: "Companions are disabled for this campaign." }, { status: 409 });
+    return Response.json({ error: requestT(_request)("Companions are disabled for this campaign.") }, { status: 409 });
   }
   const sheets = listSheets(campaignId);
   const kinds = listCompanions(sheets).map((sheet) =>
@@ -47,7 +48,7 @@ export async function POST(
   );
   if (!companionSlotsFree(context.campaign.gameSettings, countPartySlots(campaignId), kinds)) {
     return Response.json(
-      { error: "The party already has its full number of companions." },
+      { error: requestT(_request)("The party already has its full number of companions.") },
       { status: 409 },
     );
   }

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import {
@@ -69,13 +70,13 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireDm(campaignId);
+  const context = await requireDm(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "That is not something the board can do." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That is not something the board can do.") }, { status: 400 });
   }
   const body = parsed.data;
   const { campaign } = context;
@@ -100,7 +101,7 @@ export async function POST(
     });
     return readout
       ? Response.json(readout)
-      : Response.json({ error: "There is no board on the table." }, { status: 404 });
+      : Response.json({ error: requestT(request)("There is no board on the table.") }, { status: 404 });
   }
 
   const outcome =
@@ -120,7 +121,7 @@ export async function POST(
             ? setTokenVisibility(campaign, body.tokenId, body.hidden)
             : body.refId
               ? setCombatantVisibility(campaign, body.refId, body.hidden)
-              : { error: "Name the token or the combatant to hide." };
+              : { error: requestT(request)("Name the token or the combatant to hide.") };
 
   return "error" in outcome
     ? Response.json({ error: outcome.error }, { status: 409 })

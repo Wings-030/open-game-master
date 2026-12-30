@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { duplicateCharacter } from "@/lib/db/characters";
 import { portraitStatus } from "@/lib/portrait";
@@ -17,12 +18,12 @@ export async function POST(
 ) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(_request));
   }
   const { characterId } = await params;
   const character = duplicateCharacter(user.id, characterId);
   if (!character) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("Character not found.") }, { status: 404 });
   }
   return Response.json(
     {

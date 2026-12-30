@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import type { RtpCapabilities } from "mediasoup/types";
 import { isErrorResponse } from "@/lib/campaign-api";
@@ -24,17 +25,17 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoiceMember(campaignId);
+  const context = await requireVoiceMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = schema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Malformed consume request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Malformed consume request.") }, { status: 400 });
   }
   const peer = findPeer(campaignId, context.user.id);
   if (!peer) {
-    return Response.json({ error: "You are not on the call." }, { status: 409 });
+    return Response.json({ error: requestT(request)("You are not on the call.") }, { status: 409 });
   }
   // The matrix has to be current before new consumers are handed out, or a
   // caller could be told to subscribe to somebody they are not allowed to

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { keepCompanion } from "@/lib/characters/keep-companion";
 import { getSheetById } from "@/lib/db/sheets";
@@ -16,13 +17,13 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string; characterId: string }> },
 ) {
   const { campaignId, characterId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
   const sheet = getSheetById(characterId);
   if (!sheet || sheet.campaignId !== campaignId) {
-    return Response.json({ error: "That is not a companion at this table." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("That is not a companion at this table.") }, { status: 404 });
   }
   const kept = keepCompanion(sheet, context.user.id);
   if ("error" in kept) {

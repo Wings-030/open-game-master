@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { setCurtain } from "@/lib/dm/table-curtain";
@@ -16,13 +17,13 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireDm(campaignId);
+  const context = await requireDm(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say whether the standby screen goes down or up." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say whether the standby screen goes down or up.") }, { status: 400 });
   }
   const curtain = setCurtain(campaignId, parsed.data.down, context.user.username);
   return Response.json({ ok: true, curtain });

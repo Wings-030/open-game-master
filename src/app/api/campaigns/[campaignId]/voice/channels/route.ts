@@ -22,7 +22,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoiceMember(campaignId);
+  const context = await requireVoiceMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }

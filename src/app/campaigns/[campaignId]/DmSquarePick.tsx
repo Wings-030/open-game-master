@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { useEffect, useRef, useState } from "react";
 import { Crosshair } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -41,6 +42,7 @@ export function DmSquarePick({
   values: Values;
   onPick: (square: { x: number; y: number }) => void;
 }) {
+  const t = useT();
   const [state, setState] = useState<"idle" | "asking" | "armed" | "absent">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pickRef = useRef(onPick);
@@ -104,9 +106,9 @@ export function DmSquarePick({
   return (
     <span className="ml-auto inline-flex items-center gap-1.5">
       {state === "absent" ? (
-        <span className="motion-shake text-[11px] text-stone-400">Open the battle map to pick, or type the numbers.</span>
+        <span className="motion-shake text-[11px] text-stone-400">{t("Open the battle map to pick, or type the numbers.")}</span>
       ) : state === "armed" ? (
-        <span className="animate-fade-up text-[11px] text-amber-200/90">Tap the square on the map.</span>
+        <span className="animate-fade-up text-[11px] text-amber-200/90">{t("Tap the square on the map.")}</span>
       ) : null}
       <button
         type="button"
@@ -119,7 +121,7 @@ export function DmSquarePick({
         )}
       >
         <Crosshair className="size-3.5" />
-        {state === "armed" ? "Stop" : "Pick on the board"}
+        {state === "armed" ? t("Stop") : t("Pick on the board")}
       </button>
     </span>
   );

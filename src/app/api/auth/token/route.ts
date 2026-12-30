@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { PasswordBusyError, dummyPasswordHash, mintSession, passwordBusyResponse, verifyPassword } from "@/lib/auth";
 import { getUserByUsername } from "@/lib/db/users";
@@ -18,14 +19,14 @@ export async function POST(request: Request) {
   const raw = await request.json().catch(() => ({}));
   const parsed = tokenSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
 
   const ip = clientIp(request);
   const gate = checkPasswordAttempt(parsed.data.username, ip);
   if (gate.blocked) {
     return Response.json(
-      { error: `Too many attempts. Try again in ${gate.retryAfterSec}s.` },
+      { error: requestT(request)("Too many attempts. Try again in {seconds}s.", { seconds: gate.retryAfterSec }) },
       { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
     );
   }
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
   }
   if (!user || !valid) {
     recordPasswordFailure(parsed.data.username, ip);
-    return Response.json({ error: "Wrong username or password." }, { status: 401 });
+    return Response.json({ error: requestT(request)("Wrong username or password.") }, { status: 401 });
   }
 
   recordPasswordSuccess(parsed.data.username, ip);

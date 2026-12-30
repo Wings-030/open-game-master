@@ -66,7 +66,7 @@ function NewCharacterInner() {
       const id = typeof data?.character?.id === "string" ? data.character.id : "";
       navigateTo(id ? afterFirstSave(id, skipHeroPage.current) : "/characters");
     } catch {
-      setError("Could not reach the server.");
+      setError(t("Could not reach the server."));
     } finally {
       setBusy(false);
     }

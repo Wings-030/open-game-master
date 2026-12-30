@@ -111,7 +111,7 @@ export default function CampaignPage({
       <main className="flex flex-1 flex-col items-center justify-center gap-3 p-6">
         <EmptyState
           art="map"
-          title={state.error || t("Campaign not found.")}
+          title={state.error ? t(state.error) : t("Campaign not found.")}
           hint={state.answeredBy ? t("Answered by {name}", { name: state.answeredBy }) : undefined}
           action={
             <Link href="/" className={ui.btnSecondary}>

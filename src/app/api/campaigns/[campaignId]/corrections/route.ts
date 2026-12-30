@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { CORRECTION_REASONS } from "@/lib/correction-reasons";
@@ -20,13 +21,13 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Name the fixes and one reason." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Name the fixes and one reason.") }, { status: 400 });
   }
   const changed = setCorrectionReason(campaignId, context.user.id, parsed.data.ids, parsed.data.reason);
   return Response.json({ ok: true, changed });

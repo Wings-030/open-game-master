@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { handlePlaySting, handleSetAmbience } from "@/lib/dm/ambience-tools";
@@ -19,13 +20,13 @@ const bodySchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return Response.json({ error: "Name a bed, a music cue or a sound." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Name a bed, a music cue or a sound.") }, { status: 400 });
   }
   const { bed, music, hold, sting } = parsed.data;
   const results: Record<string, unknown> = {};
@@ -44,7 +45,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     results.played = result.played;
   }
   if (!Object.keys(results).length) {
-    return Response.json({ error: "Name a bed, a music cue or a sound." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Name a bed, a music cue or a sound.") }, { status: 400 });
   }
   return Response.json(results);
 }

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
@@ -73,7 +74,7 @@ export async function POST(
 
   const parsed = clockSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say how to move the clock." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say how to move the clock.") }, { status: 400 });
   }
   const body = parsed.data;
 
@@ -102,7 +103,7 @@ export async function POST(
   if (body.do === "calendar") {
     const definition = body.definition ? normalizeCalendarDefinition(body.definition) : null;
     if (!definition && !body.preset) {
-      return Response.json({ error: "Pick a preset or write a calendar." }, { status: 400 });
+      return Response.json({ error: requestT(request)("Pick a preset or write a calendar.") }, { status: 400 });
     }
     const clock = setCalendar(campaignId, definition ?? calendarPreset(body.preset ?? ""));
     publishPersisted(campaignId, "clock_changed", { clock });

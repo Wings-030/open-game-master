@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getActiveBoard } from "@/lib/db/encounters";
@@ -37,23 +38,23 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const caps = capsFor(context);
   const dm = caps.adjudicates;
   if (!dm && context.campaign.gameSettings.boardDrawing === false) {
-    return Response.json({ error: "Drawing on the board is off at this table." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Drawing on the board is off at this table.") }, { status: 403 });
   }
   const parsed = drawSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "That is not a drawing." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That is not a drawing.") }, { status: 400 });
   }
   const board = getActiveBoard(campaignId);
   const map = board ? getBattleMapForEncounter(board.id) : null;
   if (!board || !map) {
-    return Response.json({ error: "There is no board to draw on." }, { status: 404 });
+    return Response.json({ error: requestT(request)("There is no board to draw on.") }, { status: 404 });
   }
   const drawing = normalizeDrawing(
     {
@@ -66,7 +67,7 @@ export async function POST(
     map.height,
   );
   if (!drawing) {
-    return Response.json({ error: "That is not a drawing." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That is not a drawing.") }, { status: 400 });
   }
   const drawings = [...map.drawings, drawing].slice(-SCENE_LIMITS.drawings);
   setBattleMapScene(map.id, { drawings });
@@ -79,19 +80,19 @@ export async function DELETE(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const dm = capsFor(context).adjudicates;
   const parsed = eraseSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say which drawing." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say which drawing.") }, { status: 400 });
   }
   const board = getActiveBoard(campaignId);
   const map = board ? getBattleMapForEncounter(board.id) : null;
   if (!board || !map) {
-    return Response.json({ error: "There is no board." }, { status: 404 });
+    return Response.json({ error: requestT(request)("There is no board.") }, { status: 404 });
   }
   const id = parsed.data.id;
   const drawings = map.drawings.filter((drawing) => {
@@ -102,7 +103,7 @@ export async function DELETE(
     return !dm && drawing.authorId !== context.user.id;
   });
   if (drawings.length === map.drawings.length) {
-    return Response.json({ error: "Nothing of yours to erase." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Nothing of yours to erase.") }, { status: 404 });
   }
   setBattleMapScene(map.id, { drawings });
   publishBattleMapUpdate(campaignId);

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { resumeAfterXCard } from "@/lib/dm/safety";
@@ -13,13 +14,13 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid action." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid action.") }, { status: 400 });
   }
   const outcome = await resumeAfterXCard(campaignId, parsed.data.action);
   if ("error" in outcome) {

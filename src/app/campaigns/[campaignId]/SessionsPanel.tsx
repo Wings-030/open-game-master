@@ -44,7 +44,7 @@ export function SessionsPanel({ campaignId, steersStory }: { campaignId: string;
   }
 
   if (error) {
-    return <LoadFailed error={error} onRetry={reload} />;
+    return <LoadFailed error={t(error)} onRetry={reload} />;
   }
   if (!loaded) {
     return (

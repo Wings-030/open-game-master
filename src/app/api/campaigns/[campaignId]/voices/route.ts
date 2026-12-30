@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isDm, isErrorResponse, requireMember, steersStory, type MemberContext } from "@/lib/campaign-api";
 import { publishCast } from "@/lib/dm/cast";
@@ -33,7 +34,7 @@ function visibleRoster(context: MemberContext): Array<Omit<RosterEntry, "gender"
 
 export async function GET(_request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -48,13 +49,13 @@ const putSchema = z.object({
 
 export async function PUT(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = putSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Pick a voice." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Pick a voice.") }, { status: 400 });
   }
   const { key } = parsed.data;
   const voice = parsed.data.voice ? normalizeNpcVoice(parsed.data.voice) : null;
@@ -68,13 +69,13 @@ export async function PUT(request: Request, { params }: { params: Promise<{ camp
     entry = { key: `monster:${textKey(name)}`, name, kind: "monster", ownerUserId: "" };
   }
   if (!entry) {
-    return Response.json({ error: "No one by that name at this table." }, { status: 404 });
+    return Response.json({ error: requestT(request)("No one by that name at this table.") }, { status: 404 });
   }
   if (!all && entry.ownerUserId !== context.user.id) {
-    return Response.json({ error: "Only the Game Master can choose that voice." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Only the Game Master can choose that voice.") }, { status: 403 });
   }
   if (!setRosterVoice(campaignId, entry, voice)) {
-    return Response.json({ error: "No one by that name at this table." }, { status: 404 });
+    return Response.json({ error: requestT(request)("No one by that name at this table.") }, { status: 404 });
   }
   if (entry.kind === "npc") {
     publishCast(campaignId);
@@ -85,12 +86,12 @@ export async function PUT(request: Request, { params }: { params: Promise<{ camp
 // Cast everyone who has no voice yet, in one go.
 export async function POST(_request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
   if (!runsTheTable(context)) {
-    return Response.json({ error: "Only the Game Master can cast the table." }, { status: 403 });
+    return Response.json({ error: requestT(_request)("Only the Game Master can cast the table.") }, { status: 403 });
   }
   const cast = await castUnvoiced(campaignId, voiceRoster(campaignId), context.campaign.gameSettings.ttsVoice);
   return Response.json({ roster: visibleRoster(context), cast });

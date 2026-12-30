@@ -289,7 +289,7 @@ export function VoicePanel({ compact = false }: { compact?: boolean }) {
         </p>
       ) : null}
 
-      {voice.error ? <p className="motion-shake mt-2 text-xs text-red-400">{voice.error}</p> : null}
+      {voice.error ? <p className="motion-shake mt-2 text-xs text-red-400">{t(voice.error)}</p> : null}
 
       {showSettings && voice.connected ? (
         <VoiceSettings

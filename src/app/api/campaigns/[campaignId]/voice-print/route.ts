@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { hasPrepAuthority, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
@@ -31,15 +32,15 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ c
   }
   const parsed = deleteSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say whose voice print to forget." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say whose voice print to forget.") }, { status: 400 });
   }
   const userId = parsed.data.userId ?? context.user.id;
   if (userId !== context.user.id) {
     if (!hasPrepAuthority(context)) {
-      return Response.json({ error: "Only the Game Master can forget another person's voice print." }, { status: 403 });
+      return Response.json({ error: requestT(request)("Only the Game Master can forget another person's voice print.") }, { status: 403 });
     }
     if (!listMembers(campaignId).some((member) => member.userId === userId)) {
-      return Response.json({ error: "That person is not at this table." }, { status: 400 });
+      return Response.json({ error: requestT(request)("That person is not at this table.") }, { status: 400 });
     }
   }
   return Response.json({ forgotten: forgetVoicePrint(context.campaign, userId), sessions: 0 });

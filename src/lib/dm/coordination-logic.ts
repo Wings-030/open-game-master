@@ -17,6 +17,7 @@
 // Pure, and free of alias imports, so scripts/test-coordination.mjs reads it
 // directly.
 
+import { interpolate } from "../i18n/translate.ts";
 import { normalizeSequence, type PlanSequence } from "./plan-order.ts";
 
 export type { PlanSequence } from "./plan-order.ts";
@@ -97,6 +98,7 @@ export function stagePlan(
     orderSeen?: string;
   },
   now: string,
+  t: PlanTranslator = interpolate,
 ): { phase: CoordinationPhase } | { error: string } {
   if (phase.status !== "drafting") {
     return { error: "This plan has already been resolved or set aside." };
@@ -109,14 +111,14 @@ export function stagePlan(
     return { error: "That character is not part of this plan." };
   }
   if (entry.companion) {
-    return { error: `${entry.name} is an AI companion; stage a request for them instead.` };
+    return { error: t("{name} is an AI companion; stage a request for them instead.", { name: entry.name }) };
   }
   if (entry.userId !== input.userId) {
-    return { error: `Only ${entry.name}'s player stages their part.` };
+    return { error: t("Only {name}'s player stages their part.", { name: entry.name }) };
   }
   const text = input.text === undefined ? entry.text : clamp(input.text);
   if (input.state === "ready" && !text) {
-    return { error: `Say what ${entry.name} does before marking it ready, or pass.` };
+    return { error: t("Say what {name} does before marking it ready, or pass.", { name: entry.name }) };
   }
   return {
     phase: {
@@ -271,12 +273,12 @@ export function unconfirmedOrder(phase: Pick<CoordinationPhase, "entries">): str
 
 // The shape of a translator, as the pure sentence builders take it: the
 // surface that shows the words passes its own.
-type T = (key: string, vars?: Record<string, string | number>) => string;
+export type PlanTranslator = (key: string, vars?: Record<string, string | number>) => string;
 
 // Where a character stands in an ordered plan, in words: "step 2 of 3,
 // after Nysa, at the same time as Brann". The words are the dictionaries'
 // (coordination.place.*); the showing surface passes its translator.
-export function placeWords(t: T, phase: Pick<CoordinationPhase, "entries">, characterId: string): string {
+export function placeWords(t: PlanTranslator, phase: Pick<CoordinationPhase, "entries">, characterId: string): string {
   const sequence = sequenceOf(phase);
   if (!sequence) {
     return t("everyone acts at once");
@@ -295,7 +297,7 @@ export function placeWords(t: T, phase: Pick<CoordinationPhase, "entries">, char
   ].join(", ");
 }
 
-function listWords(t: T, names: string[]): string {
+function listWords(t: PlanTranslator, names: string[]): string {
   return names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} ${t("and")} ${names[names.length - 1]}`;
 }
 

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, steersStory, requireMember } from "@/lib/campaign-api";
 import { createPin, deletePin, listPins } from "@/lib/db/pins";
@@ -51,12 +52,12 @@ export async function POST(
   const raw = await request.json().catch(() => ({}));
   const parsed = createSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid pin." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid pin.") }, { status: 400 });
   }
 
   const message = getCampaignMessage(parsed.data.messageId);
   if (!message || message.campaignId !== campaignId) {
-    return Response.json({ error: "Message not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Message not found.") }, { status: 404 });
   }
 
   // The cap is checked against what is currently stored, not against what the
@@ -92,7 +93,7 @@ export async function DELETE(
   const raw = await request.json().catch(() => ({}));
   const parsed = deleteSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid unpin." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid unpin.") }, { status: 400 });
   }
   // Own pin, or the lead. A pin rides in every prompt, so unpinning someone
   // else's silently changes what the DM remembers for the whole table.
@@ -103,7 +104,7 @@ export async function DELETE(
     })
   ) {
     return Response.json(
-      { error: "That pin is not yours to remove." },
+      { error: requestT(request)("That pin is not yours to remove.") },
       { status: 403 },
     );
   }

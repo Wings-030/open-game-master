@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { getParty, updateParty } from "@/lib/db/party";
@@ -36,7 +37,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireDm(campaignId);
+  const context = await requireDm(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -56,7 +57,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireDm(campaignId);
+  const context = await requireDm(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -64,7 +65,7 @@ export async function POST(
 
   const parsed = partySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say what to change about the party." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say what to change about the party.") }, { status: 400 });
   }
   const body = parsed.data;
 

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { currentSessionTokenHash, currentUser } from "@/lib/auth";
 import { sessionHolder } from "@/lib/db/users";
 import { streamCapacityLeft, trackStream } from "@/lib/live-streams";
@@ -15,10 +16,10 @@ const HEARTBEAT_MS = 20_000;
 export async function GET(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return Response.json({ error: "Not signed in." }, { status: 401 });
+    return Response.json({ error: requestT(request)("Not signed in.") }, { status: 401 });
   }
   if (!streamCapacityLeft()) {
-    return Response.json({ error: "Too many live connections." }, { status: 503, headers: { "Retry-After": "30" } });
+    return Response.json({ error: requestT(request)("Too many live connections.") }, { status: 503, headers: { "Retry-After": "30" } });
   }
   const tokenHash = await currentSessionTokenHash();
 

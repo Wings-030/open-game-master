@@ -9,6 +9,7 @@ import { requestDmTurn } from "@/lib/dm/loop";
 import { answerSpotlight } from "@/lib/dm/spotlight-answer";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { interpolate } from "@/lib/i18n/translate";
 import {
   coordinationBlock,
   frozenEntries,
@@ -21,6 +22,7 @@ import {
   stageRequest,
   unconfirmedOrder,
   withSequence,
+  type PlanTranslator,
   type CoordinationEntry,
   type CoordinationPhase,
 } from "@/lib/dm/coordination-logic";
@@ -137,6 +139,7 @@ export function stageCoordination(
   input:
     | { kind: "plan"; characterId: string; text?: string; state: "drafting" | "ready" | "pass"; orderSeen?: string }
     | { kind: "request"; characterId: string; text: string; requestedBy: string | null },
+  t?: PlanTranslator,
 ): { phase: CoordinationPhase } | { error: string; status: number } {
   const phase = currentCoordination(campaignId);
   if (!phase) {
@@ -148,7 +151,7 @@ export function stageCoordination(
   const now = nowIso();
   const staged =
     input.kind === "plan"
-      ? stagePlan(phase, { characterId: input.characterId, userId, text: input.text, state: input.state, orderSeen: input.orderSeen }, now)
+      ? stagePlan(phase, { characterId: input.characterId, userId, text: input.text, state: input.state, orderSeen: input.orderSeen }, now, t)
       : stageRequest(phase, { characterId: input.characterId, text: input.text, requestedBy: input.requestedBy }, now);
   if ("error" in staged) {
     return { error: staged.error, status: 400 };
@@ -183,11 +186,13 @@ export function orderCoordination(
 
 // Why the lead cannot resolve the plan early, or null: a player has not yet
 // seen the order the lead changed after they were Ready.
-export function earlyResolveRefusal(phase: CoordinationPhase): string | null {
+export function earlyResolveRefusal(phase: CoordinationPhase, t?: PlanTranslator): string | null {
   const waiting = unconfirmedOrder(phase);
-  return waiting.length
-    ? `The order changed after ${waiting.join(" and ")} ${waiting.length === 1 ? "was" : "were"} ready; wait for ${waiting.length === 1 ? "that player" : "those players"} to mark it Ready again, or change the order back.`
-    : null;
+  if (!waiting.length) return null;
+  const message = waiting.length === 1
+    ? "The order changed after {names} was ready; wait for that player to mark it Ready again, or change the order back."
+    : "The order changed after {names} were ready; wait for those players to mark it Ready again, or change the order back.";
+  return (t ?? interpolate)(message, { names: waiting.join(t ? ` ${t("and")} ` : " and ") });
 }
 
 // Freezes the plan and hands it to the DM: each player's line is posted as

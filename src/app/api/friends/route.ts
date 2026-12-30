@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import {
@@ -39,16 +40,16 @@ export async function GET() {
 export async function POST(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = requestSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Enter a username." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Enter a username.") }, { status: 400 });
   }
 
   // Every attempt costs a strike, hit or miss, because the response below is
@@ -58,7 +59,7 @@ export async function POST(request: Request) {
   const gate = checkLogin(throttle);
   if (gate.blocked) {
     return Response.json(
-      { error: `Too many requests. Try again in ${gate.retryAfterSec}s.` },
+      { error: requestT(request)("Too many requests. Try again in {seconds}s.", { seconds: gate.retryAfterSec }) },
       { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
     );
   }
@@ -87,16 +88,16 @@ export async function POST(request: Request) {
 export async function DELETE(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = removeSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid request.") }, { status: 400 });
   }
 
   declineOrRemove(user.id, parsed.data.userId);

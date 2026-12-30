@@ -198,6 +198,6 @@ export async function currentUser(scope: UsageScope = openUsageScope()): Promise
   return user;
 }
 
-export function unauthorized() {
-  return Response.json({ error: "Not logged in." }, { status: 401 });
+export function unauthorized(t?: (key: string) => string) {
+  return Response.json({ error: t ? t("Not logged in.") : "Not logged in." }, { status: 401 });
 }

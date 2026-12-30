@@ -16,7 +16,7 @@ import {
   type SkinChar,
 } from "@/lib/battlemap/skins";
 import type { TileEntry } from "@/lib/battlemap/render/painted";
-import { materialChoices } from "@/app/campaigns/[campaignId]/mapCatalogue";
+import { catalogueLabel, materialChoices } from "@/app/campaigns/[campaignId]/mapCatalogue";
 import type { Catalogue } from "@/app/campaigns/[campaignId]/useMapPaint";
 import { Chip, FinePrint, PanelHead, Swatch, mapInput } from "@/app/campaigns/[campaignId]/mapUi";
 import { useT } from "@/lib/locale";
@@ -62,13 +62,13 @@ export function MapTilesetPanel({
 
   return (
     <section className="space-y-1.5">
-      <PanelHead aside={painted ? "painted" : "flat fills"}>Tileset</PanelHead>
+      <PanelHead aside={painted ? t("painted") : t("flat fills")}>{t("Tileset")}</PanelHead>
       <div className="grid grid-cols-2 gap-1">
-        <Chip active={!painted} onClick={() => onPainted(false)} title="The old flat diagram. A choice for this device, not the map.">
-          Flat
+        <Chip active={!painted} onClick={() => onPainted(false)} title={t("The old flat diagram. A choice for this device, not the map.")}>
+          {t("Flat")}
         </Chip>
-        <Chip active={painted} onClick={() => onPainted(true)} title="Painted by the renderer the table plays on.">
-          Painted
+        <Chip active={painted} onClick={() => onPainted(true)} title={t("Painted by the renderer the table plays on.")}>
+          {t("Painted")}
         </Chip>
       </div>
 
@@ -112,8 +112,8 @@ export function MapTilesetPanel({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[11px] text-stone-200">{skinRoleLabel(t, char)}</span>
                   <span className="block truncate font-mono text-[9px] text-stone-500">
-                    {material?.label ?? resolved.bind[char]}
-                    {own ? " · yours" : ""}
+                    {material?.label ? catalogueLabel(t, material.label) : resolved.bind[char]}
+                    {own ? t(" · yours") : ""}
                   </span>
                 </span>
                 <span className="font-mono text-[9px] tabular-nums text-amber-200/80">{counts[char] ?? 0}</span>
@@ -128,7 +128,7 @@ export function MapTilesetPanel({
           onClick={() => onSkin({ id: skin.id, bind: {} })}
           className="flex min-h-8 items-center gap-1 text-[11px] text-stone-400 hover:text-amber-200"
         >
-          <RotateCcw className="size-3" /> Back to the skin&apos;s own materials
+          <RotateCcw className="size-3" /> {t("Back to the skin's own materials")}
         </button>
       ) : null}
 
@@ -197,8 +197,8 @@ function MaterialPicker({
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Find a material: granite, moss, lava"
-        aria-label="Find a material"
+        placeholder={t("Find a material: granite, moss, lava")}
+        aria-label={t("Find a material")}
         className={cn(mapInput, "mb-3")}
       />
       <div className="space-y-4">
@@ -228,15 +228,15 @@ function MaterialPicker({
                     }
                   />
                   <span className="block truncate px-1.5 py-1 text-[10px] text-stone-200">
-                    {tile.label ?? tile.id}
-                    {tile.id === skinsOwn ? <span className="ml-1 text-amber-400/80">skin</span> : null}
+                    {catalogueLabel(t, tile.label ?? tile.id)}
+                    {tile.id === skinsOwn ? <span className="ml-1 text-amber-400/80">{t("skin")}</span> : null}
                   </span>
                 </button>
               ))}
             </div>
           </section>
         ))}
-        {!groups.length ? <FinePrint>Nothing in the tile set matches that.</FinePrint> : null}
+        {!groups.length ? <FinePrint>{t("Nothing in the tile set matches that.")}</FinePrint> : null}
       </div>
     </Dialog>
   );

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { serverVersion } from "@/lib/addons/installed";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { buildCharacterBundle, characterBundleFilename } from "@/lib/character-bundle";
@@ -21,12 +22,12 @@ export async function GET(
 ) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(_request));
   }
   const { characterId } = await params;
   const character = getCharacterForUser(user.id, characterId);
   if (!character) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("Character not found.") }, { status: 404 });
   }
   // The Homebrew the sheet stands on rides along, and the sheet names it by
   // kind and name, so the file means the same on another account or server.

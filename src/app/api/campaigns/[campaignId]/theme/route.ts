@@ -18,7 +18,7 @@ const bodySchema = z.object({ themeId: z.string().min(1).max(64) });
 // themes are a plain setting (../settings/route.ts).
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) return context;
   const t = requestT(request);
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
@@ -30,7 +30,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const own = takeThemeIntoCampaign(theme, campaignId);
   const gameSettings = updateGameSettings(campaignId, { appearanceTheme: customThemeChoice(own.id) });
   if (!gameSettings) {
-    return Response.json({ error: "Campaign not found." }, { status: 404 });
+    return Response.json({ error: t("Campaign not found.") }, { status: 404 });
   }
   const customTheme = campaignThemeLook({ id: campaignId, gameSettings });
   publishPersisted(campaignId, "campaign_updated", { gameSettings, customTheme });

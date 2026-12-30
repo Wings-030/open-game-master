@@ -19,6 +19,7 @@ import { publicParty, type PartyState } from "@/lib/dm/party-logic";
 import { formationPartyIds } from "@/lib/dm/roster";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { requestProblem } from "@/lib/schemas/request-problem-logic";
 import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
@@ -66,9 +67,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (isErrorResponse(context)) {
     return context;
   }
-  const parsed = formationSchema.safeParse(await request.json().catch(() => ({})));
+  const raw = await request.json().catch(() => ({}));
+  const parsed = formationSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: parsed.error.issues[0]?.message || "Say what to change about the formation." }, { status: 400 });
+    return Response.json({ error: requestProblem(parsed.error, raw, t, t("Say what to change about the formation.")) }, { status: 400 });
   }
   const body = parsed.data;
   const sheets = listSheets(campaignId);
@@ -98,7 +100,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (body.do === "set" || body.do === "propose") {
     const problem = formationProblem(body.order, partyIds);
     if (problem) {
-      return Response.json({ error: problem }, { status: 400 });
+      return Response.json({ error: t(problem) }, { status: 400 });
     }
     // The players asked: those whose characters the change moves, never the
     // arranger's own characters and never an ally the DM plays.
@@ -127,7 +129,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     // Only for a character of the player's own: an answer is theirs to give.
     const sheet = ownSheetFor(campaignId, context.user.id, body.characterId);
     if (!sheet) {
-      return Response.json({ error: "That is not one of your characters." }, { status: 404 });
+      return Response.json({ error: t("That is not one of your characters.") }, { status: 404 });
     }
     party = updateParty(campaignId, (current) => {
       const answered = answerFormation(current, sheet.id, body.answer, body.note ?? "", now);
@@ -162,7 +164,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
 
   if (outcome.error) {
-    return Response.json({ error: outcome.error }, { status: 409 });
+    return Response.json({ error: t(outcome.error) }, { status: 409 });
   }
   publishPersisted(campaignId, "party_updated", { party });
   // A line on the table for the players a change asks, and for the lead when

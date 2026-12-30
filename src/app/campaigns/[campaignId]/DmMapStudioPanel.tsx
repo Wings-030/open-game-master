@@ -8,7 +8,7 @@ import { removeObjects, setDmOnly, type MapObjects } from "@/lib/battlemap/objec
 import type { MapTheme } from "@/lib/battlemap/generate";
 import type { MovingPart } from "@/lib/battlemap/moving-parts";
 import { BRUSH_LABEL_KEYS, type Brush as BrushName } from "@/lib/battlemap/paint";
-import { useT } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { resolveSkin, type MapSkin } from "@/lib/battlemap/skins";
 import { TERRAIN, tileAt, type AmbientLight, type MapLight } from "@/lib/battlemap/types";
@@ -109,6 +109,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
   const { toasts, push } = useMapToasts();
   const forgeRef = useRef<HTMLDivElement>(null);
   const t = useT();
+  const tp = useTp();
 
   // The state lands in a .then callback rather than after an await, so the
   // refetch reads as "subscribe to an external system" to React and to the
@@ -143,7 +144,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError((payload as { error?: string }).error ?? "That did not work.");
+        setError((payload as { error?: string }).error ?? t("That did not work."));
         return null;
       }
       return payload as Record<string, unknown>;
@@ -191,13 +192,13 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
       });
       if (!response.ok) {
         const payload = await response.json().catch(() => ({}));
-        push((payload as { error?: string }).error ?? "That was refused.");
+        push((payload as { error?: string }).error ?? t("That was refused."));
         return false;
       }
       await load();
       return true;
     },
-    [campaignId, load, push],
+    [campaignId, load, push, t],
   );
 
   const board = state.map;
@@ -361,13 +362,13 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
       <section className="rounded-lg border border-stone-800 bg-stone-950/60 px-2.5 py-2">
         <p className="mb-1.5 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-stone-500">
           <MapPinned className="size-3.5" />
-          The board
+          {t("The board")}
         </p>
         <p className="text-xs text-stone-400">
           {state.board === "fight"
-            ? `A fight is on the table, with ${state.enemyCount} ${state.enemyCount === 1 ? "enemy" : "enemies"}.`
+            ? tp("A fight is on the table, with {count} enemy.", "A fight is on the table, with {count} enemies.", { count: state.enemyCount })
             : state.board === "scene"
-              ? "An exploration scene is on the table. The party can walk it freely."
+              ? t("An exploration scene is on the table. The party can walk it freely.")
               : t("Nothing is on the table. Open a scene to put the party on a map without a fight.")}
         </p>
       </section>
@@ -387,30 +388,30 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
                     <button
                       type="button"
                       disabled={busy || !state.board}
-                      title={state.board ? "Replace the board's ground with this map" : "Nothing is on the table yet"}
+                      title={state.board ? t("Replace the board's ground with this map") : t("Nothing is on the table yet")}
                       onClick={() => void apply(roll, clear)}
                       className="flex min-h-9 items-center gap-1.5 rounded-lg border border-amber-500/60 bg-amber-400/10 px-3 text-amber-100 disabled:opacity-40 motion-press"
                     >
-                      <Upload className="size-3.5" /> Put it on the table
+                      <Upload className="size-3.5" /> {t("Put it on the table")}
                     </button>
                     <button
                       type="button"
                       disabled={busy || state.board !== null}
-                      title={state.board ? "Something is already on the table" : "Put the party on this map with nobody to fight"}
+                      title={state.board ? t("Something is already on the table") : t("Put the party on this map with nobody to fight")}
                       onClick={() => void scene(true, roll, clear)}
                       className={mapButton}
                     >
-                      <Play className="size-3" /> Open it as a scene
+                      <Play className="size-3" /> {t("Open it as a scene")}
                     </button>
                   </>
                 ) : null}
                 {state.board === "scene" ? (
                   <button type="button" disabled={busy} onClick={() => void scene(false, null, clear)} className={mapButton}>
-                    <Square className="size-3" /> Close the scene
+                    <Square className="size-3" /> {t("Close the scene")}
                   </button>
                 ) : null}
               </div>
-              {roll ? <FinePrint>Seed {roll.seed}. Nobody else can see this yet.</FinePrint> : null}
+              {roll ? <FinePrint>{t("Seed {seed}. Nobody else can see this yet.", { seed: roll.seed })}</FinePrint> : null}
             </div>
           )}
         />
@@ -422,7 +423,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
           <MapEditorShell
             title={
               <h3 className="min-w-0 truncate font-display text-[15px] uppercase tracking-[0.08em] text-amber-100">
-                {state.board === "scene" ? "The scene on the table" : "The board on the table"}
+                {state.board === "scene" ? t("The scene on the table") : t("The board on the table")}
               </h3>
             }
             undo={undo}
@@ -451,11 +452,10 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
                 rollPanel={
                   <div className="space-y-2">
                     <FinePrint>
-                      The forge above rolls a new board where nobody else can see it. Put it on the table when you like it;
-                      everyone is stood somewhere legal on the new ground.
+                      {t("The forge above rolls a new board where nobody else can see it. Put it on the table when you like it; everyone is stood somewhere legal on the new ground.")}
                     </FinePrint>
                     <button type="button" className={mapButton} onClick={() => forgeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-                      Go to the forge
+                      {t("Go to the forge")}
                     </button>
                   </div>
                 }
@@ -521,7 +521,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
                 extra={
                   board.seed ? (
                     <span className="flex shrink-0 items-baseline gap-1.5">
-                      <span className="font-display text-[8px] uppercase tracking-[0.16em] text-stone-600">Seed</span>
+                      <span className="font-display text-[8px] uppercase tracking-[0.16em] text-stone-600">{t("Seed")}</span>
                       <span className="font-code text-[10px] text-stone-300">{board.seed}</span>
                     </span>
                   ) : null

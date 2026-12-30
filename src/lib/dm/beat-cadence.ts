@@ -1,3 +1,5 @@
+import { translatePlural } from "../i18n/translate.ts";
+
 // The story-capture nudge: noticing when a human DM has been narrating out
 // loud long enough that the campaign's memory has stopped being fed.
 //
@@ -83,6 +85,7 @@ export function beatCadence(input: {
   // ISO timestamp the DM snoozed until, if they have.
   snoozedUntil?: string | null;
   now: string;
+  tp?: (one: string, other: string, vars: { count: number }) => string;
 }): BeatCadence {
   const { messages, rolls, threshold, snoozedUntil, now } = input;
   if (threshold.messages <= 0 && threshold.rolls <= 0) {
@@ -108,9 +111,10 @@ export function beatCadence(input: {
 
   // Whichever signal is further past its threshold is the one worth naming.
   const byMessages = messageRatio >= rollRatio;
+  const tp = input.tp ?? translatePlural.bind(null, "en");
   const reason = byMessages
-    ? `${playerMessages} player ${playerMessages === 1 ? "action" : "actions"} since anything was written down.`
-    : `${rollCount} ${rollCount === 1 ? "roll" : "rolls"} since anything was written down.`;
+    ? tp("{count} player action since anything was written down.", "{count} player actions since anything was written down.", { count: playerMessages })
+    : tp("{count} roll since anything was written down.", "{count} rolls since anything was written down.", { count: rollCount });
 
   return {
     level: worst >= 2 ? "overdue" : "due",

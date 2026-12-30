@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { copyText } from "@/lib/clipboard";
@@ -7,13 +8,14 @@ import { copyText } from "@/lib/clipboard";
 // One line of text to copy: a command to run, a token shown once, a setup
 // line. The tick draws itself in when the copy lands.
 export function CopyLine({ text, label, block = false }: { text: string; label: string; block?: boolean }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   return (
     <div className={block ? "hx-code items-start whitespace-pre" : "hx-code"}>
       <code className="select-all">{text}</code>
       <button
         type="button"
-        aria-label={`Copy ${label}`}
+        aria-label={t("Copy {label}", { label })}
         className="motion-press shrink-0 rounded p-1 text-stone-400 hover:text-amber-200"
         onClick={() => {
           void copyText(text).then((landed) => {

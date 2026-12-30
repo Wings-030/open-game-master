@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { currentSessionTokenHash } from "@/lib/auth";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { isCampaignMember, latestSeq } from "@/lib/db/campaigns";
@@ -20,13 +21,13 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   if (!streamCapacityLeft()) {
     return Response.json(
-      { error: "The server is holding too many live connections. Retrying shortly." },
+      { error: requestT(request)("The server is holding too many live connections. Retrying shortly.") },
       { status: 503, headers: { "Retry-After": "5" } },
     );
   }

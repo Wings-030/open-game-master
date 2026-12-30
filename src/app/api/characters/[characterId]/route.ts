@@ -40,12 +40,12 @@ export async function GET(
 ) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(_request));
   }
   const { characterId } = await params;
   const character = getCharacterForUser(user.id, characterId);
   if (!character) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("Character not found.") }, { status: 404 });
   }
   return Response.json({
     character: {
@@ -71,7 +71,7 @@ export async function PATCH(
 ) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   const { characterId } = await params;
   const raw = await request.json().catch(() => ({}));
@@ -79,13 +79,13 @@ export async function PATCH(
     const parsedPortrait = updatePortraitSchema.safeParse(raw);
     if (!parsedPortrait.success) {
       return Response.json(
-        { error: parsedPortrait.error.issues[0]?.message || "Invalid portrait update." },
+        { error: requestProblem(parsedPortrait.error, raw, requestT(request), requestT(request)("Invalid portrait update.")) },
         { status: 400 },
       );
     }
     const character = updateCharacterPortrait(user.id, characterId, parsedPortrait.data.portrait);
     if (!character) {
-      return Response.json({ error: "Character not found." }, { status: 404 });
+      return Response.json({ error: requestT(request)("Character not found.") }, { status: 404 });
     }
     // Manual uploads land on every campaign copy so chat and party views
     // show the character's photo, not the account avatar.
@@ -101,7 +101,7 @@ export async function PATCH(
   }
   const stored = getCharacterForUser(user.id, characterId);
   if (!stored) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Character not found.") }, { status: 404 });
   }
   const role = parsed.data.role;
   if (role && role !== stored.role) {
@@ -109,7 +109,9 @@ export async function PATCH(
     if (tables.length) {
       return Response.json(
         {
-          error: `${stored.name} already has a copy at ${tables.map((table) => table.title).join(", ")}, so who plays them stays as it is. Duplicate them to file a copy the other way.`,
+          error: requestT(request)("{name} already has a copy at {tables}, so who plays them stays as it is. Duplicate them to file a copy the other way.", {
+            name: stored.name, tables: tables.map((table) => table.title).join(", "),
+          }),
         },
         { status: 409 },
       );
@@ -130,7 +132,7 @@ export async function PATCH(
   }
   const character = updateCharacter(user.id, characterId, parsed.data.level, admitted.sheet, role);
   if (!character) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Character not found.") }, { status: 404 });
   }
   admitted.settle();
   // The builder's "Regenerate portrait" clears the saved one to have a new
@@ -154,11 +156,11 @@ export async function DELETE(
 ) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(_request));
   }
   const { characterId } = await params;
   if (!deleteCharacter(user.id, characterId)) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("Character not found.") }, { status: 404 });
   }
   return Response.json({ ok: true });
 }

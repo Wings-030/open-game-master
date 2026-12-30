@@ -106,8 +106,8 @@ export function SheetSections({
         <div className="mt-3">
           <VitalTiles
             vitals={[
-              { glyph: "rest-hp", label: <GameTerm id="hit_points">Hit points</GameTerm>, value: sheet.maxHp },
-              { glyph: "rest-ac", label: <GameTerm id="armor_class">Armor class</GameTerm>, value: sheet.ac },
+              { glyph: "rest-hp", label: <GameTerm id="hit_points">{t("Hit points")}</GameTerm>, value: sheet.maxHp },
+              { glyph: "rest-ac", label: <GameTerm id="armor_class">{t("Armor class")}</GameTerm>, value: sheet.ac },
               // The speed the engine moves them at: armor and features
               // (speedFor), not the raw base on the sheet.
               {
@@ -119,13 +119,13 @@ export function SheetSections({
               { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), " ", locale) },
               {
                 glyph: "rest-initiative",
-                label: <GameTerm id="initiative">Initiative</GameTerm>,
+                label: <GameTerm id="initiative">{t("Initiative")}</GameTerm>,
                 value: formatModifier(derived.initiative),
                 title: explain(derived.parts.initiative),
               },
               {
                 glyph: "sense-passive-perception",
-                label: <GameTerm id="passive_perception">Passive perception</GameTerm>,
+                label: <GameTerm id="passive_perception">{t("Passive perception")}</GameTerm>,
                 value: derived.passivePerception,
                 title: explain(derived.parts.passivePerception),
               },
@@ -138,7 +138,7 @@ export function SheetSections({
         </div>
       </SheetPanel>
 
-      <SheetPanel title={<GameTerm id="skill">Skills</GameTerm>}>
+      <SheetPanel title={<GameTerm id="skill">{t("Skills")}</GameTerm>}>
         <SkillRows
           skills={derived.skills}
           proficient={sheet.proficiencies.skills}

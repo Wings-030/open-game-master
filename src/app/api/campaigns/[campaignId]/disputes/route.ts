@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { capsFor, isErrorResponse, requireMember, requireVoice } from "@/lib/campaign-api";
 import { allocateSeq } from "@/lib/db/campaigns";
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 // knowledge: everyone sees who objected and to what.
 export async function GET(_request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -30,13 +31,13 @@ const raiseSchema = z.object({
 // answers it (the dispute route beside this one).
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireVoice(campaignId);
+  const context = await requireVoice(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = raiseSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say which passage, in a few words." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say which passage, in a few words.") }, { status: 400 });
   }
   const message = getCampaignMessage(parsed.data.messageId);
   const refusal = disputeRefusal({

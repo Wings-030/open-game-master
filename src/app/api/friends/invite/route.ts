@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { getCampaignForUser } from "@/lib/db/campaigns";
@@ -20,29 +21,29 @@ const inviteSchema = z.object({
 export async function POST(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = inviteSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid request.") }, { status: 400 });
   }
 
   // Friends only: the code is shareable anyway, but this route must not let
   // a stranger's inbox be reached by guessing user ids.
   if (!areFriends(user.id, parsed.data.friendUserId)) {
-    return Response.json({ error: "You can only invite friends." }, { status: 403 });
+    return Response.json({ error: requestT(request)("You can only invite friends.") }, { status: 403 });
   }
 
   // Membership gate doubles as the existence check; a non-member learns
   // nothing about the campaign id they guessed.
   const campaign = getCampaignForUser(parsed.data.campaignId, user.id);
   if (!campaign || campaign.kind !== "campaign") {
-    return Response.json({ error: "Campaign not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Campaign not found.") }, { status: 404 });
   }
 
   notifyUsers([parsed.data.friendUserId], {

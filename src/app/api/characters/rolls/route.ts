@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { getCampaignById, isCampaignMember } from "@/lib/db/campaigns";
@@ -33,16 +34,16 @@ const rollSchema = z.discriminatedUnion("kind", [
 ]);
 
 // Whether this table rolls starting wealth for this player, or why not.
-function wealthRefusal(userId: string, campaignId: string): Response | null {
+function wealthRefusal(request: Request, userId: string, campaignId: string): Response | null {
   const campaign = getCampaignById(campaignId);
   if (!campaign || !isCampaignMember(campaignId, userId)) {
-    return Response.json({ error: "That campaign is not one of yours." }, { status: 404 });
+    return Response.json({ error: requestT(request)("That campaign is not one of yours.") }, { status: 404 });
   }
   if ((campaign.gameSettings.startingWealth ?? "equipment") !== "rolled") {
     return Response.json(
       {
         error:
-          "This table starts characters with their class's equipment and their background's coin; starting wealth is not rolled here.",
+          requestT(request)("This table starts characters with their class's equipment and their background's coin; starting wealth is not rolled here."),
       },
       { status: 409 },
     );
@@ -62,17 +63,17 @@ const wealthAnswer = (classId: string, roll: { faces: number[]; gold: number }) 
 export async function GET(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   const params = new URL(request.url).searchParams;
   const campaignId = (params.get("campaignId") ?? "").trim();
   const classId = (params.get("classId") ?? "").trim();
   let wealth = null;
-  if (campaignId && classId && !wealthRefusal(user.id, campaignId)) {
+  if (campaignId && classId && !wealthRefusal(request, user.id, campaignId)) {
     const open = openWealthRoll(user.id, campaignId, classId);
     wealth = open ? wealthAnswer(classId, open) : null;
   }
-  const place = abilityPlace(user.id, campaignId);
+  const place = abilityPlace(request, user.id, campaignId);
   if ("error" in place) {
     return place.error;
   }
@@ -84,13 +85,13 @@ export async function GET(request: Request) {
 // The library, or a table the player belongs to: where their ability roll is
 // kept and the reroll rule it answers to (abilityRollPlace). A table that
 // follows the server answers with the library's six, but only to a member.
-function abilityPlace(userId: string, campaignId: string): AbilityRollPlace | { error: Response } {
+function abilityPlace(request: Request, userId: string, campaignId: string): AbilityRollPlace | { error: Response } {
   if (!campaignId) {
     return abilityRollPlace();
   }
   const campaign = getCampaignById(campaignId);
   if (!campaign || !isCampaignMember(campaignId, userId)) {
-    return { error: Response.json({ error: "That campaign is not one of yours." }, { status: 404 }) };
+    return { error: Response.json({ error: requestT(request)("That campaign is not one of yours.") }, { status: 404 }) };
   }
   return abilityRollPlace(campaign);
 }
@@ -98,25 +99,25 @@ function abilityPlace(userId: string, campaignId: string): AbilityRollPlace | { 
 export async function POST(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   const parsed = rollSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
     return Response.json(
-      { error: "Say which dice to roll: the ability scores, or a class's starting wealth at a table." },
+      { error: requestT(request)("Say which dice to roll: the ability scores, or a class's starting wealth at a table.") },
       { status: 400 },
     );
   }
   if (parsed.data.kind === "abilities") {
     // Six at or over the place's threshold stand: asking again answers with
     // the same six, marked kept.
-    const place = abilityPlace(user.id, parsed.data.campaignId ?? "");
+    const place = abilityPlace(request, user.id, parsed.data.campaignId ?? "");
     if ("error" in place) {
       return place.error;
     }
     return Response.json({ abilities: rollAbilityPool(user.id, place) });
   }
-  const refused = wealthRefusal(user.id, parsed.data.campaignId);
+  const refused = wealthRefusal(request, user.id, parsed.data.campaignId);
   if (refused) {
     return refused;
   }

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse } from "@/lib/campaign-api";
 import { requireVoiceMember } from "@/lib/voice/gate";
@@ -16,16 +17,16 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoiceMember(campaignId);
+  const context = await requireVoiceMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = stateSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
   if (!meshSetState(campaignId, context.user.id, parsed.data)) {
-    return Response.json({ error: "Not on the call anymore." }, { status: 410 });
+    return Response.json({ error: requestT(request)("Not on the call anymore.") }, { status: 410 });
   }
   return Response.json({ ok: true });
 }

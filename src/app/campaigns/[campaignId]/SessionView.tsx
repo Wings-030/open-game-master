@@ -59,7 +59,7 @@ import {
 } from "react";
 import { JOIN_NOTE_PREFIX, latestUnintroducedJoin } from "@/lib/campaign-types";
 import { composerLimit, textLength } from "@/lib/text-limits";
-import { useT } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 import type { TourEnd } from "@/lib/tours/account-logic";
 import { DM_TOUR, DM_TOUR_ID, FIRST_TURN_TOUR, PLAYER_TOUR, PLAYER_TOUR_ID } from "@/lib/tours/table";
 import { finishTour, useTourFinished } from "@/lib/tours/tour-store";
@@ -493,6 +493,7 @@ export function SessionView({
   const testWorkshopId = state.testFight?.workshopId ?? "";
   // The screen's own sentences speak the interface's language.
   const t = useT();
+  const tp = useTp();
   const myDiceLabel = diceChoiceLabel(t, myMember);
   const myDice = useMemo(() => (rollsOwnDice ? { label: myDiceLabel, onOpen: openMyDice } : null), [rollsOwnDice, myDiceLabel, openMyDice]);
   const headerExit = useMemo(
@@ -1225,10 +1226,11 @@ export function SessionView({
             rolls: state.rolls,
             threshold: beatThreshold,
             snoozedUntil: beatSnoozedUntil,
+            tp,
             now: new Date().toISOString(),
           })
         : QUIET_BEAT_CADENCE,
-    [caps.adjudicates, state.messages, state.rolls, beatThreshold, beatSnoozedUntil],
+    [caps.adjudicates, state.messages, state.rolls, beatThreshold, beatSnoozedUntil, tp],
   );
   const openStoryCapture = useCallback(() => selectPanelView("dm"), [selectPanelView]);
   // What a tour step needs on screen before it can point at anything: the

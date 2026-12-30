@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { imagesAvailable } from "@/lib/capabilities";
 import { getCharacterForUser, updateCharacterPortrait } from "@/lib/db/characters";
@@ -18,21 +19,21 @@ export async function POST(
 ) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(_request));
   }
   const { characterId } = await params;
   if (!getCharacterForUser(user.id, characterId)) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("Character not found.") }, { status: 404 });
   }
   if (!(await imagesAvailable())) {
     return Response.json(
-      { error: "This server has no image model to paint with. Upload a portrait instead." },
+      { error: requestT(_request)("This server has no image model to paint with. Upload a portrait instead.") },
       { status: 409 },
     );
   }
   const cleared = updateCharacterPortrait(user.id, characterId, null);
   if (!cleared) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("Character not found.") }, { status: 404 });
   }
   mirrorToCampaignSheets(characterId, null, { overwrite: true });
   queueLibraryPortrait(cleared);

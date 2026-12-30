@@ -38,6 +38,7 @@ const subscribeNever = () => () => {};
 // way back is the app's home, where the world asks for a sign-in the app
 // keeps. The account menu draws no Log out in the app for the same reason.
 function SignedOutDoor({ shell, children }: { shell: ShellHost | null; children: string }) {
+  const t = useT();
   if (shell) {
     return (
       <button
@@ -45,7 +46,7 @@ function SignedOutDoor({ shell, children }: { shell: ShellHost | null; children:
         onClick={() => shell.showServers()}
         className="inline-flex min-h-10 items-center rounded-md text-amber-200 outline-none hover:text-amber-400 focus-visible:ring-2 focus-visible:ring-amber-300/70"
       >
-        App home
+        {t("App home")}
       </button>
     );
   }

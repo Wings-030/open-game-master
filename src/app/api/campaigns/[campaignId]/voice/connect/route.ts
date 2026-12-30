@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import type { DtlsParameters } from "mediasoup/types";
 import { isErrorResponse } from "@/lib/campaign-api";
@@ -22,17 +23,17 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoiceMember(campaignId);
+  const context = await requireVoiceMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = schema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Malformed transport connect." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Malformed transport connect.") }, { status: 400 });
   }
   const peer = findPeer(campaignId, context.user.id);
   if (!peer) {
-    return Response.json({ error: "You are not on the call." }, { status: 409 });
+    return Response.json({ error: requestT(request)("You are not on the call.") }, { status: 409 });
   }
   // The transport id is matched against this peer's own two transports, so a
   // caller cannot connect somebody else's.
@@ -42,7 +43,7 @@ export async function POST(
     parsed.data.dtlsParameters as unknown as DtlsParameters,
   );
   if (!connected) {
-    return Response.json({ error: "Unknown transport." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Unknown transport.") }, { status: 404 });
   }
   return Response.json({ ok: true });
 }

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { deleteStoryClock, getStoryClock, updateStoryClockDraft } from "@/lib/db/story-clocks";
 import { clockAttachOptions } from "@/lib/db/story-views";
@@ -22,7 +23,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const parsed = clockMoveSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return Response.json({ error: "Say how many segments to move it, forward or back." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say how many segments to move it, forward or back.") }, { status: 400 });
   }
   const moved = moveStoryClock(context.campaign, clockId, parsed.data.by, "gm", parsed.data.reason?.trim() ?? "");
   if ("error" in moved) {
@@ -39,11 +40,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   }
   const parsed = clockBodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return Response.json({ error: "That clock could not be read." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That clock could not be read.") }, { status: 400 });
   }
   const current = getStoryClock(campaignId, clockId);
   if (!current) {
-    return Response.json({ error: "That clock is gone. Read the list again." }, { status: 404 });
+    return Response.json({ error: requestT(request)("That clock is gone. Read the list again.") }, { status: 404 });
   }
   const checked = checkClock({ ...current, ...parsed.data });
   if ("error" in checked) {
@@ -51,7 +52,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   }
   const { clock } = checked;
   if (clock.attachKind !== "threat" && !clockAttachOptions(context.campaign)[clock.attachKind].some((entry) => entry.id === clock.attachId)) {
-    return Response.json({ error: "What that clock belongs to is not in this campaign. Pick again." }, { status: 400 });
+    return Response.json({ error: requestT(request)("What that clock belongs to is not in this campaign. Pick again.") }, { status: 400 });
   }
   // The clock's own fields as they stood are kept as an earlier version
   // first, with who wrote them (src/lib/db/record-versions.ts); its ticks
@@ -73,7 +74,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ c
     return context;
   }
   if (!deleteStoryClock(campaignId, clockId)) {
-    return Response.json({ error: "That clock is already gone." }, { status: 404 });
+    return Response.json({ error: requestT(request)("That clock is already gone.") }, { status: 404 });
   }
   publishEphemeral(campaignId, "story_clocks_updated", { at: Date.now() });
   return Response.json({ ok: true });

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireDm, requireMember, steersStory } from "@/lib/campaign-api";
 import { insertCalendarEvent, listCalendarEvents } from "@/lib/db/calendar-events";
@@ -45,7 +46,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const parsed = createSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "An event needs a title and a day." }, { status: 400 });
+    return Response.json({ error: requestT(request)("An event needs a title and a day.") }, { status: 400 });
   }
   const calendar = context.campaign.clock.calendar;
   const body = parsed.data;

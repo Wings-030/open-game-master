@@ -39,7 +39,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -48,7 +48,7 @@ export async function POST(
     return Response.json({ error: requestT(request)("Hand over one or more map files.") }, { status: 400 });
   }
   if (parsed.data.realmId !== undefined && !getRealm(campaignId, parsed.data.realmId)) {
-    return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
+    return Response.json({ error: requestT(request)("There is no such realm in this campaign.") }, { status: 400 });
   }
   const realmId = parsed.data.realmId ?? partyRealm(campaignId);
   const current = getOverworld(campaignId, realmId);

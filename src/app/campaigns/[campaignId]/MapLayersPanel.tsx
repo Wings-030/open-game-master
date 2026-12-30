@@ -67,7 +67,7 @@ export function MapLayersPanel({
 }) {
   const t = useT();
   const [open, setOpen] = useState<Partial<Record<MapLayer, boolean>>>({});
-  const all = useMemo(() => listObjects(objects), [objects]);
+  const all = useMemo(() => listObjects(objects, t), [objects, t]);
   const selectedKeys = new Set(refs.map(refKey));
 
   return (

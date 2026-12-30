@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { acceptRequest, declineOrRemove } from "@/lib/db/friends";
@@ -14,21 +15,21 @@ const respondSchema = z.object({
 export async function POST(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = respondSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid request.") }, { status: 400 });
   }
 
   if (parsed.data.accept) {
     if (!acceptRequest(user.id, parsed.data.userId)) {
-      return Response.json({ error: "No pending request from that user." }, { status: 400 });
+      return Response.json({ error: requestT(request)("No pending request from that user.") }, { status: 400 });
     }
     notifyUsers([parsed.data.userId], {
       kind: "friend_accept",

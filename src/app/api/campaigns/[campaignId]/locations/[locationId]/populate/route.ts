@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getLocation } from "@/lib/db/locations";
@@ -17,13 +18,13 @@ const bodySchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; locationId: string }> }) {
   const { campaignId, locationId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const location = getLocation(locationId);
   if (!location || location.campaignId !== campaignId) {
-    return Response.json({ error: "No such place." }, { status: 404 });
+    return Response.json({ error: requestT(request)("No such place.") }, { status: 404 });
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   const outcome = populateSettlement(context.campaign, location, parsed.success ? parsed.data : {});

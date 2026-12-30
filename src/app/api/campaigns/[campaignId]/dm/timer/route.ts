@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { changeTableTimer } from "@/lib/dm/table-timer";
@@ -30,13 +31,13 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireDm(campaignId);
+  const context = await requireDm(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: `That is not something the timer does. A timer runs from ${MIN_TIMER_SECONDS} seconds to an hour.` }, { status: 400 });
+    return Response.json({ error: requestT(request)("That is not something the timer does. A timer runs from {min} seconds to an hour.", { min: MIN_TIMER_SECONDS }) }, { status: 400 });
   }
   const outcome = changeTableTimer(campaignId, parsed.data);
   if ("error" in outcome) {

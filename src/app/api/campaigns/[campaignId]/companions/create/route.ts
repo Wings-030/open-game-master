@@ -45,7 +45,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -53,11 +53,12 @@ export async function POST(
 
   // Said with the setting that holds it and the way to allow it, as the
   // handoff says it (issue 209).
+  const t = requestT(request);
   const blocked = lastingCompanionProblem(campaign);
   if (blocked) {
     return Response.json(
       {
-        error: `A companion cannot join the party here yet. ${blocked.reason} ${blocked.remedy}`,
+        error: t("A companion cannot join the party here yet. {reason} {remedy}", { reason: t(blocked.reason), remedy: t(blocked.remedy) }),
         code: blocked.code,
         reason: blocked.reason,
         remedy: blocked.remedy,
@@ -70,7 +71,7 @@ export async function POST(
   const parsed = bodySchema.safeParse(raw);
   if (!parsed.success) {
     return Response.json(
-      { error: requestProblem(parsed.error, raw, requestT(request), "Invalid companion sheet.") },
+      { error: requestProblem(parsed.error, raw, t, "Invalid companion sheet.") },
       { status: 400 },
     );
   }
@@ -102,7 +103,7 @@ export async function POST(
   // party lead brings in though it is not theirs.
   const from = fromId ? (getCharacterForUser(context.user.id, fromId) ?? authoredCompanion(campaignId, tableAuthors(campaignId), { id: fromId })) : null;
   if (fromId && (!from || from.role !== "companion")) {
-    return Response.json({ error: "That companion is not in your library." }, { status: 404 });
+    return Response.json({ error: t("That companion is not in your library.") }, { status: 404 });
   }
   // One copy of a kept companion per table: two of the same person in one
   // party would share a name every lookup reads. One who left or fell here
@@ -110,11 +111,11 @@ export async function POST(
   // (issue 661), since a fresh copy would take over the row they left.
   const seen = from ? libraryCompanionsOfCampaign(campaignId).get(from.id) : undefined;
   if (from && seen === "here") {
-    return Response.json({ error: `${from.name} is already at this table.` }, { status: 409 });
+    return Response.json({ error: t("{name} is already at this table.", { name: from.name }) }, { status: 409 });
   }
   if (from && seen === "gone") {
     return Response.json(
-      { error: `${from.name} has left this party. Only the story can bring them back to this table.` },
+      { error: t("{name} has left this party. Only the story can bring them back to this table.", { name: from.name }) },
       { status: 409 },
     );
   }
@@ -142,7 +143,7 @@ export async function POST(
       olderBuilder: olderBuilderOf((raw as { sheet?: unknown } | null)?.sheet),
     });
   } else {
-    return Response.json({ error: "Invalid companion sheet." }, { status: 400 });
+    return Response.json({ error: t("Invalid companion sheet.") }, { status: 400 });
   }
   if (!admitted.ok) {
     return refusal(admitted.problems);

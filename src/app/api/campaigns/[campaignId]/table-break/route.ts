@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { capsFor, isErrorResponse, isLead, requireMember, requireVoice } from "@/lib/campaign-api";
 import { isAgentRequest } from "@/lib/dm/agent-turn";
 import { requestDmTurn } from "@/lib/dm/loop";
@@ -22,20 +23,20 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoice(campaignId);
+  const context = await requireVoice(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   if (isAgentRequest(request)) {
-    return Response.json({ error: AGENT_REFUSAL }, { status: 403 });
+    return Response.json({ error: requestT(request)(AGENT_REFUSAL) }, { status: 403 });
   }
   if (context.campaign.status !== "active") {
-    return Response.json({ error: "The adventure is not running, so there is nothing to pause." }, { status: 400 });
+    return Response.json({ error: requestT(request)("The adventure is not running, so there is nothing to pause.") }, { status: 400 });
   }
   // Between sessions play is already held, until the next session starts.
   const between = sessionHoldOn(campaignId);
   if (between) {
-    return Response.json({ error: sessionRefusal(between) }, { status: 400 });
+    return Response.json({ error: sessionRefusal(between, requestT(request)) }, { status: 400 });
   }
   const { tableBreak, already } = pauseTable(campaignId, context.user);
   // A table waiting for everyone stops its clock and drops its banner until
@@ -49,12 +50,12 @@ export async function DELETE(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   if (isAgentRequest(request)) {
-    return Response.json({ error: AGENT_REFUSAL }, { status: 403 });
+    return Response.json({ error: requestT(request)(AGENT_REFUSAL) }, { status: 403 });
   }
   const current = tableBreakOn(campaignId);
   if (!current) {
@@ -63,7 +64,7 @@ export async function DELETE(
   const viewer = { userId: context.user.id, isLead: isLead(context), isDm: capsFor(context).role === "dm" };
   if (!mayResumeBreak(current, viewer)) {
     return Response.json(
-      { error: `${current.name} paused the table. Only they, the party lead or the GM can resume it.` },
+      { error: requestT(request)("{name} paused the table. Only they, the party lead or the GM can resume it.", { name: current.name }) },
       { status: 403 },
     );
   }

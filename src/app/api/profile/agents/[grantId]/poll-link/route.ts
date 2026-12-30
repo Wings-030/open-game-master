@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { listConnectionGrants } from "@/lib/agents/grants";
 import { createPlayerPollLink, PollLinksOff } from "@/lib/agents/webhooks";
@@ -15,25 +16,25 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request, { params }: { params: Promise<{ grantId: string }> }) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
   const { grantId } = await params;
   const grant = listConnectionGrants(user.id).find((entry) => entry.id === grantId);
   if (!grant) {
-    return Response.json({ error: "Connection not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Connection not found.") }, { status: 404 });
   }
   if (grant.expiresAt <= new Date().toISOString()) {
-    return Response.json({ error: "This connection has expired. Connect the agent again." }, { status: 410 });
+    return Response.json({ error: requestT(request)("This connection has expired. Connect the agent again.") }, { status: 410 });
   }
   if (!grant.campaignId) {
-    return Response.json({ error: "Limit the connection to one campaign to make a poll link for it." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Limit the connection to one campaign to make a poll link for it.") }, { status: 400 });
   }
   const sheet = getSheetForUser(grant.campaignId, user.id);
   if (!sheet) {
-    return Response.json({ error: "Play a character at that table first." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Play a character at that table first.") }, { status: 400 });
   }
   try {
     const created = createPlayerPollLink(grant, { campaignId: grant.campaignId, characterId: sheet.id });
@@ -41,6 +42,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ gra
   } catch (error) {
     // Links switched off is the admin's call, not a clash with another link.
     const status = error instanceof PollLinksOff ? 403 : 409;
-    return Response.json({ error: error instanceof Error ? error.message : "Could not make a poll link." }, { status });
+    return Response.json({ error: error instanceof Error ? error.message : requestT(request)("Could not make a poll link.") }, { status });
   }
 }

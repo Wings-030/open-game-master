@@ -57,13 +57,13 @@ export function DmBeatComposer({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError(data.error || "Could not write a draft.");
+        setError(data.error || t("Could not write a draft."));
         return;
       }
       setBody(String(data.draft ?? ""));
       setSource("drafted");
     } catch {
-      setError("Could not reach the server.");
+      setError(t("Could not reach the server."));
     } finally {
       setDrafting(false);
     }
@@ -84,27 +84,26 @@ export function DmBeatComposer({
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        setError(data.error || "Could not record that.");
+        setError(data.error || t("Could not record that."));
         return;
       }
       setBody("");
       setSource("typed");
     } catch {
-      setError("Could not reach the server.");
+      setError(t("Could not reach the server."));
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <DeskCard glyph="tab-journal" title="Write down what happened">
+    <DeskCard glyph="tab-journal" title={t("Write down what happened")}>
       <p className="mb-2 text-[11px] leading-snug text-stone-400">
-        Anything you narrated out loud. A sentence or two is enough, and it is
-        what the chapter summaries, the recap and the export are built from.
+        {t("Anything you narrated out loud. A sentence or two is enough, and it is what the chapter summaries, the recap and the export are built from.")}
       </p>
 
       <DictateField
-        label="What happened"
+        label={t("What happened")}
         disabled={drafting || saving}
         onTranscript={(text) => {
           setBody((current) => appendDictation(current, text, BEAT_MAX_CHARS));
@@ -115,8 +114,8 @@ export function DmBeatComposer({
           value={body}
           onChange={(event) => setBody(event.target.value.slice(0, BEAT_MAX_CHARS))}
           rows={3}
-          placeholder="They talked the reeve out of the toll and learned the mill burned last winter."
-          aria-label="What happened"
+          placeholder={t("They talked the reeve out of the toll and learned the mill burned last winter.")}
+          aria-label={t("What happened")}
           className={cn(ui.input, "resize-y")}
         />
       </DictateField>
@@ -126,7 +125,7 @@ export function DmBeatComposer({
           value={kind}
           onChange={setKind}
           options={optionsFrom<BeatKind>(BEAT_KINDS.map((option) => [option, beatKindLabel(t, option)]))}
-          label="Kind of beat"
+          label={t("Kind of beat")}
           size="sm"
           className="w-auto min-w-[10rem] max-w-full"
         />
@@ -135,7 +134,7 @@ export function DmBeatComposer({
           type="button"
           onClick={draft}
           disabled={drafting || saving}
-          title="Reads what the players typed, what the dice did and what changed on the sheets, then writes a draft for you to edit."
+          title={t("Reads what the players typed, what the dice did and what changed on the sheets, then writes a draft for you to edit.")}
           aria-busy={drafting}
           className={cn(ui.btnSmall, "min-h-10 text-xs")}
         >
@@ -144,17 +143,17 @@ export function DmBeatComposer({
           ) : (
             <Sparkles className="size-3.5" />
           )}
-          Draft it for me
+          {t("Draft it for me")}
         </button>
 
         {canExpand ? (
           <span
-            title="The AI says your line to the table as full prose. Your own words stay as the first take, one click away on the message."
+            title={t("The AI says your line to the table as full prose. Your own words stay as the first take, one click away on the message.")}
             className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-stone-600/60 bg-stone-900/50 px-2.5 text-xs text-stone-300"
           >
             <GameIcon icon={{ kind: "glyph", key: "cue-horn" }} size="size-5" />
-            Say it aloud
-            <Switch on={expand} onChange={setExpand} label="Say it aloud" />
+            {t("Say it aloud")}
+            <Switch on={expand} onChange={setExpand} label={t("Say it aloud")} />
           </span>
         ) : null}
 
@@ -165,7 +164,7 @@ export function DmBeatComposer({
           aria-busy={saving}
           className={cn(ui.btnPrimary, "ml-auto")}
         >
-          {saving ? "Recording..." : "Record it"}
+          {saving ? t("Recording...") : t("Record it")}
         </button>
       </div>
 

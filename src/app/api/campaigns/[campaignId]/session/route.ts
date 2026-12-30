@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { capsFor, isErrorResponse, isLead, requireMember } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
@@ -30,31 +31,31 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   if (isAgentRequest(request)) {
-    return Response.json({ error: "Only a person at the table can end or start a session." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Only a person at the table can end or start a session.") }, { status: 403 });
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say whether to end the session or start the next one." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say whether to end the session or start the next one.") }, { status: 400 });
   }
   const { campaign, user } = context;
   if (!maySteerSessions({ steersStory: capsFor(context).steersStory, isLead: isLead(context) })) {
     return Response.json(
-      { error: "Only whoever runs the story or the party lead can end or start a session." },
+      { error: requestT(request)("Only whoever runs the story or the party lead can end or start a session.") },
       { status: 403 },
     );
   }
   // A workshop or a test fight is one person's prep, not a table that meets.
   if (isWorkshop(campaign) || isPlaytest(campaign)) {
-    return Response.json({ error: "Only a campaign has sessions." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Only a campaign has sessions.") }, { status: 400 });
   }
   if (campaign.status !== "active") {
     return Response.json(
-      { error: campaign.status === "lobby" ? "The adventure has not begun yet." : "The campaign has ended." },
+      { error: campaign.status === "lobby" ? requestT(request)("The adventure has not begun yet.") : requestT(request)("The campaign has ended.") },
       { status: 400 },
     );
   }
@@ -65,7 +66,7 @@ export async function POST(
     // (the lead's Stop ends a turn that will not).
     if (runningDmJob(campaignId)?.kind === "turn" && !sessionHoldOn(campaignId)) {
       return Response.json(
-        { error: "The story is still being told. End the session once this turn lands, or press Stop first." },
+        { error: requestT(request)("The story is still being told. End the session once this turn lands, or press Stop first.") },
         { status: 409 },
       );
     }

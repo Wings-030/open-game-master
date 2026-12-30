@@ -176,10 +176,12 @@ await test("oversize data URLs are refused", async () => {
   });
   assert.equal(result.ok, false);
   assert.match(result.error, /8MB/);
+  assert.equal(result.status, 413);
   // The declared byte length is judged before the schema runs.
   const huge = parseCharacterBundle(bundle, MAX_BUNDLE_BYTES + 1);
   assert.equal(huge.ok, false);
   assert.match(huge.error, /12MB/);
+  assert.equal(huge.status, 413);
   assert.ok(parseCharacterBundle(bundle, MAX_BUNDLE_BYTES).ok);
 });
 

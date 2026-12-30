@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getOverworld } from "@/lib/db/overworld";
@@ -28,18 +29,18 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = previewSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid preview request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid preview request.") }, { status: 400 });
   }
   const seed = parsed.data.seed ?? (Math.random() * 0xffffffff) >>> 0;
   const dials = normalizeOverworldParams(parsed.data.params);
   if (parsed.data.realmId !== undefined && !getRealm(campaignId, parsed.data.realmId)) {
-    return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
+    return Response.json({ error: requestT(request)("There is no such realm in this campaign.") }, { status: 400 });
   }
   const current = getOverworld(campaignId, parsed.data.realmId ?? partyRealm(campaignId));
   const size = normalizeSize(parsed.data, { width: current.width, height: current.height });

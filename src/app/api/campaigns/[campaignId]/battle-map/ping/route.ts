@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getActiveBattleMap } from "@/lib/battlemap/view";
@@ -22,17 +23,17 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = pingSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid ping." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid ping.") }, { status: 400 });
   }
   const map = getActiveBattleMap(campaignId);
   if (!map || parsed.data.x >= map.width || parsed.data.y >= map.height) {
-    return Response.json({ error: "There is no board to point at." }, { status: 404 });
+    return Response.json({ error: requestT(request)("There is no board to point at.") }, { status: 404 });
   }
   const caps = capsFor(context);
   const sheet = getSheetForUser(campaignId, context.user.id);

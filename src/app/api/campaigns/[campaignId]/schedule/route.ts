@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireLead, requireMember } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
@@ -30,7 +31,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -42,20 +43,20 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireLead(campaignId);
+  const context = await requireLead(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = createSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || "Invalid input." },
+      { error: parsed.error.issues[0]?.message || requestT(request)("Invalid input.") },
       { status: 400 },
     );
   }
   const startsAt = new Date(parsed.data.startsAt).toISOString();
   if (Date.parse(startsAt) < Date.now() - 60 * 60 * 1000) {
-    return Response.json({ error: "That time is in the past." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That time is in the past.") }, { status: 400 });
   }
   const session = createScheduledSession(campaignId, context.user.id, {
     ...parsed.data,

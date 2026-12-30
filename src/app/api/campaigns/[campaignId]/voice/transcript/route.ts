@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isDm, isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
 import { storyNameOf } from "@/lib/characters/story-name";
 import { isMemberMuted } from "@/lib/db/moderation";
@@ -30,19 +31,19 @@ const ringSchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   // A transcript line is words in front of the table, like a chat message.
   if (isMemberMuted(campaignId, context.user.id)) {
-    return Response.json({ error: "The party lead has muted you at this table." }, { status: 403 });
+    return Response.json({ error: requestT(request)("The party lead has muted you at this table.") }, { status: 403 });
   }
   if (!context.campaign.gameSettings.voice.transcribe) {
-    return Response.json({ error: "This table is not being transcribed." }, { status: 400 });
+    return Response.json({ error: requestT(request)("This table is not being transcribed.") }, { status: 400 });
   }
   if (!(await sttAvailable())) {
-    return Response.json({ error: "This server has no transcription service configured." }, { status: 503 });
+    return Response.json({ error: requestT(request)("This server has no transcription service configured.") }, { status: 503 });
   }
   const form = await request.formData().catch(() => null);
   const parsed = ringSchema.safeParse({
@@ -51,11 +52,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     startedAt: form?.get("startedAt") ?? undefined,
   });
   if (!parsed.success || parsed.data.audio.size === 0) {
-    return Response.json({ error: "No audio in the ring." }, { status: 400 });
+    return Response.json({ error: requestT(request)("No audio in the ring.") }, { status: 400 });
   }
   const { audio } = parsed.data;
   if (audio.size > MAX_RING_BYTES) {
-    return Response.json({ error: "That ring is too large." }, { status: 413 });
+    return Response.json({ error: requestT(request)("That ring is too large.") }, { status: 413 });
   }
   const seconds = Number(parsed.data.seconds ?? 0);
   if (seconds < MIN_RING_SECONDS) {
@@ -87,7 +88,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

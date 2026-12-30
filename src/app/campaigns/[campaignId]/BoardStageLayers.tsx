@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { memo } from "react";
 import { TILE } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { seededUnit } from "@/lib/battlemap/delivery";
@@ -288,6 +289,7 @@ export function AimScrim({ width, height }: { width: number; height: number }) {
 // the way of a tap. Several on one square sit side by side. One within the
 // viewer's reach wears a ring: it can be picked up from where they stand.
 export const DropLayer = memo(function DropLayer({ drops }: { drops: NonNullable<PlayerMapView["drops"]> }) {
+  const t = useT();
   if (!drops.length) {
     return null;
   }
@@ -296,6 +298,9 @@ export const DropLayer = memo(function DropLayer({ drops }: { drops: NonNullable
   return (
     <g pointerEvents="none" data-board-drops="">
       {drops.map((drop) => {
+        const description = drop.by
+          ? t("{item} on the ground, dropped by {name}", { item: drop.name, name: drop.by })
+          : t("{item} on the ground", { item: drop.name });
         const square = `${drop.x},${drop.y}`;
         const nth = onSquare.get(square) ?? 0;
         onSquare.set(square, nth + 1);
@@ -309,7 +314,7 @@ export const DropLayer = memo(function DropLayer({ drops }: { drops: NonNullable
         const cy = drop.y * TILE + TILE - size / 2 - 3;
         return (
           <g key={drop.id} className="board-drop" data-drop-id={drop.id} data-reach={drop.reach ? "" : undefined}>
-            <title>{`${drop.name} on the ground${drop.by ? `, dropped by ${drop.by}` : ""}${drop.reach ? ": within reach" : ""}`}</title>
+            <title>{drop.reach ? t("{description}: within reach", { description }) : description}</title>
             {drop.reach ? <circle className="board-drop-reach" cx={cx} cy={cy} r={size * 0.68} fill="none" stroke="#f5d97a" strokeWidth={1.5} /> : null}
             <circle cx={cx} cy={cy} r={size * 0.56} fill="#0c0a09" fillOpacity={0.72} stroke="#d4ab3a" strokeWidth={1} />
             {src ? <HostSvgImage href={src} x={cx - size / 2} y={cy - size / 2} width={size} height={size} /> : null}

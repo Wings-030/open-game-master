@@ -25,10 +25,10 @@ async function test(name, fn) {
 }
 
 const route = await world.route("campaigns/[campaignId]/party/formation");
-async function call(user, body) {
+async function call(user, body, locale = "en") {
   world.signIn(user);
   const response = await route.POST(
-    new Request("http://test/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+    new Request("http://test/", { method: "POST", headers: { "content-type": "application/json", "X-Odm-Locale": locale }, body: JSON.stringify(body) }),
     { params: Promise.resolve({ campaignId: world.campaignId }) },
   );
   return { status: response.status, json: await response.json() };
@@ -63,6 +63,9 @@ await test("the party lead of an AI-run table saves an order with no DM seat; a 
   assert.equal(world.campaign().dmUserId ?? null, null, "no human DM seat at this table");
   const refused = await call(asUser(mira), { do: "set", order: [mira.id, thorn.id, pip.id] });
   assert.equal(refused.status, 403);
+  const duplicate = await call(lead, { do: "set", order: [thorn.id, thorn.id] }, "zh");
+  assert.equal(duplicate.status, 400);
+  assert.match(duplicate.json.error, /重复角色/);
   assert.deepEqual(getParty(world.campaignId).marchingOrder, []);
 
   const saved = await call(lead, { do: "set", order: [thorn.id, mira.id, pip.id] });

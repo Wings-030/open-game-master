@@ -36,12 +36,12 @@ export async function POST(
 
   const parsed = leadSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "That user is not in this campaign." }, { status: 400 });
+    return Response.json({ error: t("That user is not in this campaign.") }, { status: 400 });
   }
   const targetUserId = parsed.data.userId ?? "";
   const target = targetUserId ? getUserById(targetUserId) : null;
   if (!target || !setPartyLead(campaignId, target.id)) {
-    return Response.json({ error: "That user is not in this campaign." }, { status: 400 });
+    return Response.json({ error: t("That user is not in this campaign.") }, { status: 400 });
   }
 
   publishPersisted(campaignId, "campaign_updated", { leadUserId: target.id });

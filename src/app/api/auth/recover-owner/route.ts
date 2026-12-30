@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { PasswordBusyError, hashPassword, mintSession, passwordBusyResponse } from "@/lib/auth";
 import { firstAccountId, getUserByUsername, isCompanionUserId, listUsers, setUserPassword } from "@/lib/db/users";
@@ -54,21 +55,21 @@ function worldOwner(username: string | undefined) {
 
 export async function POST(request: Request) {
   if (!isDeviceWorld() || !firstAccountTakesCode() || setupCodeLength() < MIN_CODE_CHARACTERS) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   const raw = await request.json().catch(() => ({}));
   const parsed = recoverSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
 
   if (!setupCodeMatches(parsed.data.setupCode)) {
-    return Response.json({ error: "Only the app that hosts this world can do that." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Only the app that hosts this world can do that.") }, { status: 403 });
   }
 
   const owner = worldOwner(parsed.data.username);
   if (!owner) {
-    return Response.json({ error: "This world has no owner yet." }, { status: 404 });
+    return Response.json({ error: requestT(request)("This world has no owner yet.") }, { status: 404 });
   }
   let hash: string;
   try {

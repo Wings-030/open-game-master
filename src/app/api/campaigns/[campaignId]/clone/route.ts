@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { campaignCreationRefusal, canCreateCampaigns } from "@/lib/shared-host";
 import { currentUser, unauthorized } from "@/lib/auth";
@@ -23,10 +24,10 @@ export async function POST(
 ) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
   if (!canCreateCampaigns(user)) {
     return campaignCreationRefusal();
@@ -34,7 +35,7 @@ export async function POST(
   const { campaignId } = await params;
   const parsed = cloneSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid clone." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid clone.") }, { status: 400 });
   }
 
   const result = cloneCampaign(user.id, campaignId, parsed.data.title);

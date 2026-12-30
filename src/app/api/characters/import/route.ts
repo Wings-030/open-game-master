@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { currentUser, unauthorized } from "@/lib/auth";
 import {
   bundlePortraitSize,
@@ -38,25 +39,22 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   const declared = Number(request.headers.get("content-length") ?? 0);
   if (declared > MAX_BUNDLE_BYTES) {
-    return Response.json({ error: "Character file is larger than 12MB." }, { status: 413 });
+    return Response.json({ error: requestT(request)("Character file is larger than 12MB.") }, { status: 413 });
   }
   const text = await request.text();
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
-    return Response.json({ error: "Character file is not valid JSON." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Character file is not valid JSON.") }, { status: 400 });
   }
-  const parsed = parseCharacterBundle(raw, Buffer.byteLength(text));
+  const parsed = parseCharacterBundle(raw, Buffer.byteLength(text), requestT(request));
   if (!parsed.ok) {
-    return Response.json(
-      { error: parsed.error },
-      { status: parsed.error.includes("larger than") ? 413 : 400 },
-    );
+    return Response.json({ error: parsed.error }, { status: parsed.status });
   }
   const portraitSize = bundlePortraitSize(parsed.bundle);
   const overBudget = admitUpload(user, portraitSize, portraitSize ? 1 : 0);

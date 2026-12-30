@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { findCampaignByInviteCode } from "@/lib/db/campaigns";
 import { variantWidth } from "@/lib/image-format";
@@ -22,24 +23,24 @@ export async function GET(
 ) {
   const parsed = codeSchema.safeParse((await params).code);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid invite code." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid invite code.") }, { status: 400 });
   }
   const throttle = `join-preview:${clientIp(request)}`;
   const gate = checkLogin(throttle);
   if (gate.blocked) {
     return Response.json(
-      { error: `Too many attempts. Try again in ${gate.retryAfterSec}s.` },
+      { error: requestT(request)("Too many attempts. Try again in {seconds}s.", { seconds: gate.retryAfterSec }) },
       { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
     );
   }
   const campaign = findCampaignByInviteCode(parsed.data);
   if (!campaign || campaign.kind !== "campaign") {
     recordLoginFailure(throttle);
-    return Response.json({ error: "No table answers to that code." }, { status: 404 });
+    return Response.json({ error: requestT(request)("No table answers to that code.") }, { status: 404 });
   }
   const match = COVER_PATH.exec(campaign.cover?.url ?? "");
   if (!match) {
-    return Response.json({ error: "Not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Not found.") }, { status: 404 });
   }
   const root = match[1];
   const segments = match[2].split("/");

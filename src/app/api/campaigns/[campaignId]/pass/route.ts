@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireVoice } from "@/lib/campaign-api";
 import { requestDmTurn } from "@/lib/dm/loop";
@@ -22,7 +23,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireVoice(campaignId);
+  const context = await requireVoice(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -31,11 +32,11 @@ export async function POST(
   try {
     raw = text.trim() ? JSON.parse(text) : {};
   } catch {
-    return Response.json({ error: "That pass could not be read." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That pass could not be read.") }, { status: 400 });
   }
   const parsed = passSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "That pass could not be read." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That pass could not be read.") }, { status: 400 });
   }
   const result = passTable(campaignId, context.user.id, parsed.data.characterId);
   if (!result.ok) {

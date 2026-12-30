@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
@@ -46,7 +47,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -62,7 +63,7 @@ export async function POST(
   // A body it cannot read was taken as a bare release, which skips a turn in
   // a fight: it is refused instead.
   if (!parsed.success) {
-    return Response.json({ error: "That floor request could not be read." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That floor request could not be read.") }, { status: 400 });
   }
   if (parsed.data.expect && floorMoved(floor, parsed.data.expect)) {
     return Response.json({ error: floorMovedLine(floor), floor }, { status: 409 });
@@ -74,7 +75,7 @@ export async function POST(
     // into it, which "open floor" used to discard.
     if (fightHoldsFloor(campaignId)) {
       return Response.json(
-        { error: "The initiative order owns the floor while a fight is running." },
+        { error: requestT(request)("The initiative order owns the floor while a fight is running.") },
         { status: 409 },
       );
     }
@@ -91,7 +92,7 @@ export async function POST(
         .filter((sheet) => wantedIds.has(sheet.id) && !sheet.isCompanion && !heroFell(sheet));
       if (!named.length) {
         return Response.json(
-          { error: "Pick at least one living player character to give the floor to." },
+          { error: requestT(request)("Pick at least one living player character to give the floor to.") },
           { status: 400 },
         );
       }

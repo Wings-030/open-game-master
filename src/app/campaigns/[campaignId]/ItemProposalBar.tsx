@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { Check, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -31,6 +32,7 @@ export function ItemProposalBar({
   meUserId: string;
   steersStory: boolean;
 }) {
+  const t = useT();
   const [busyId, setBusyId] = useState("");
   const [error, setError] = useState("");
   const advances = proposals.filter((proposal) => proposal.toolName === "romance_advance");
@@ -51,7 +53,7 @@ export function ItemProposalBar({
       );
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        setError(String(data.error ?? "That did not work."));
+        setError(String(data.error ?? t("That did not work.")));
       }
     } finally {
       setBusyId("");
@@ -90,7 +92,7 @@ export function ItemProposalBar({
             const proposer = proposal.userId === meUserId;
             const mine = trade ? counterparty?.userId === meUserId : proposal.userId === meUserId;
             const characterName =
-              (trade ? counterparty?.name : sheets.find((sheet) => sheet.id === proposal.characterId)?.name) ?? "a character";
+              (trade ? counterparty?.name : sheets.find((sheet) => sheet.id === proposal.characterId)?.name) ?? t("a character");
             const busy = busyId === proposal.id;
             return (
               <div
@@ -113,21 +115,21 @@ export function ItemProposalBar({
                 </span>
                 {trade && proposer && !mine && !steersStory ? (
                   <KitButton onClick={() => resolve(proposal.id, "cancel")} disabled={busy} busy={busy}>
-                    {busy ? null : <X className="size-3.5" />} Withdraw
+                    {busy ? null : <X className="size-3.5" />} {t("Withdraw")}
                   </KitButton>
                 ) : mine || steersStory ? (
                   <span className="flex shrink-0 items-center gap-1.5">
                     <KitButton tone="primary" onClick={() => resolve(proposal.id, "approve")} disabled={busy} busy={busy}>
                       {busy ? null : <Check className="size-3.5" />}
-                      Accept
+                      {t("Accept")}
                     </KitButton>
                     <KitButton onClick={() => resolve(proposal.id, mine ? "decline" : "cancel")} disabled={busy}>
-                      <X className="size-3.5" /> {mine ? "Decline" : "Withdraw"}
+                      <X className="size-3.5" /> {mine ? t("Decline") : t("Withdraw")}
                     </KitButton>
                   </span>
                 ) : (
                   <span className="shrink-0 text-[11px] italic text-stone-500">
-                    waiting on {characterName}
+                    {t("waiting on {name}", { name: characterName })}
                   </span>
                 )}
               </div>

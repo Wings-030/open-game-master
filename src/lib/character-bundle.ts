@@ -8,6 +8,7 @@
 // disk is reached only through the reader and writer the routes pass in,
 // which is what lets scripts/test-character-bundle.mjs drive the whole
 // thing without a filesystem or a database.
+import { interpolate, type TranslateVars } from "@/lib/i18n/translate";
 import { z } from "zod";
 import { storedSheetSchema, type CreateSheetInput, type SheetAttachment } from "@/lib/schemas/sheet";
 import { homebrewSchema } from "@/lib/workshop/bundle-schema";
@@ -150,30 +151,40 @@ export async function buildCharacterBundle(
   return bundle;
 }
 
-export type ParsedBundle = { ok: true; bundle: CharacterBundle } | { ok: false; error: string };
+export type ParsedBundle = { ok: true; bundle: CharacterBundle } | { ok: false; error: string; status: 400 | 413 };
 
 // Import direction, step one: is this a character file we accept? The size
 // is judged first so an oversized document is refused by its length, not
 // by exhausting memory proving it malformed.
-export function parseCharacterBundle(raw: unknown, byteLength?: number): ParsedBundle {
+export function parseCharacterBundle(
+  raw: unknown,
+  byteLength?: number,
+  t: (key: string, vars?: TranslateVars) => string = interpolate,
+): ParsedBundle {
   if (byteLength !== undefined && byteLength > MAX_BUNDLE_BYTES) {
-    return { ok: false, error: "Character file is larger than 12MB." };
+    return { ok: false, status: 413, error: t("Character file is larger than 12MB.") };
   }
   if (!raw || typeof raw !== "object") {
-    return { ok: false, error: "Not a character file." };
+    return { ok: false, status: 400, error: t("Not a character file.") };
   }
   const record = raw as Record<string, unknown>;
   if (record.kind !== CHARACTER_BUNDLE_KIND) {
-    return { ok: false, error: "Not an Open Game Master character file." };
+    return { ok: false, status: 400, error: t("Not an Open Game Master character file.") };
   }
   if (record.version !== CHARACTER_BUNDLE_VERSION) {
-    return { ok: false, error: `Unsupported character file version (${String(record.version)}).` };
+    return { ok: false, status: 400, error: t("Unsupported character file version ({version}).", { version: String(record.version) }) };
   }
   const parsed = characterBundleSchema.safeParse(raw);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
     const where = issue?.path.length ? `${issue.path.join(".")}: ` : "";
-    return { ok: false, error: `${where}${issue?.message || "Invalid character file."}` };
+    // The HTTP status must survive translating the portrait size warning.
+    const oversized = issue?.message === "Portrait is larger than 8MB." || issue?.message === "Portrait is empty or larger than 8MB.";
+    return {
+      ok: false,
+      status: oversized ? 413 : 400,
+      error: where + (issue?.message ? t(issue.message) : t("Invalid character file.")),
+    };
   }
   return { ok: true, bundle: parsed.data };
 }

@@ -637,7 +637,7 @@ export function StoryAiPanel({
                     onBlur={() => commitText("artStyleMap")}
                     onKeyDown={blurOnEnter}
                     maxLength={ART_STYLE_TEXT_MAX}
-                    placeholder="Realistic terrain from above, clear paths"
+                    placeholder={t("Realistic terrain from above, clear paths")}
                     aria-label={t("Map style")}
                     className={inputClass}
                   />
@@ -650,7 +650,7 @@ export function StoryAiPanel({
                     onBlur={() => commitText("artStyleScene")}
                     onKeyDown={blurOnEnter}
                     maxLength={ART_STYLE_TEXT_MAX}
-                    placeholder="Photorealistic, cinematic light"
+                    placeholder={t("Photorealistic, cinematic light")}
                     aria-label={t("Scene style")}
                     className={inputClass}
                   />

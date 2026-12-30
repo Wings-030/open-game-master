@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { Flag, Loader2, ShieldBan } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -42,6 +43,7 @@ export function ReportDialog({
   // The block landed; the caller hides that player's messages at once.
   onBlocked?: (userId: string) => void;
 }) {
+  const t = useT();
   const [reason, setReason] = useState("harassment");
   const [details, setDetails] = useState("");
   const [block, setBlock] = useState(false);
@@ -67,7 +69,7 @@ export function ReportDialog({
     });
     if (!response.ok) {
       const data = await response.json().catch(() => ({}));
-      setError(data.error || "Could not block that player.");
+      setError(data.error || t("Could not block that player."));
       return false;
     }
     onBlocked?.(userId);
@@ -81,7 +83,7 @@ export function ReportDialog({
     try {
       if (blockOnly) {
         if (target.userId && (await blockUser(target.userId))) {
-          setDone(`${target.label} is blocked. Their messages are hidden from you, and neither of you can message or friend the other.`);
+          setDone(t("{name} is blocked. Their messages are hidden from you, and neither of you can message or friend the other.", { name: target.label }));
         }
         return;
       }
@@ -97,7 +99,7 @@ export function ReportDialog({
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        setError(data.error || "Could not send the report.");
+        setError(data.error || t("Could not send the report."));
         return;
       }
       if (block && target.userId && !(await blockUser(target.userId))) {
@@ -105,8 +107,8 @@ export function ReportDialog({
       }
       setDone(
         block && target.userId
-          ? `Reported, and ${target.label} is blocked. The admins of this server will review it.`
-          : "Reported. The admins of this server will review it.",
+          ? t("Reported, and {name} is blocked. The admins of this server will review it.", { name: target.label })
+          : t("Reported. The admins of this server will review it."),
       );
     } finally {
       setBusy(false);
@@ -117,7 +119,7 @@ export function ReportDialog({
     <Dialog
       open={Boolean(target)}
       onOpenChange={(open) => !open && close()}
-      title={blockOnly ? `Block ${target?.label ?? ""}` : `Report ${target?.label ?? ""}`}
+      title={blockOnly ? t("Block {name}", { name: target?.label ?? "" }) : t("Report {name}", { name: target?.label ?? "" })}
       icon={blockOnly ? <ShieldBan className="size-4 text-red-300" /> : <Flag className="size-4 text-amber-300" />}
     >
       {done ? (
@@ -125,21 +127,19 @@ export function ReportDialog({
           <p className="text-sm text-stone-300">{done}</p>
           <div className="flex justify-end">
             <button type="button" onClick={close} className={ui.btnPrimary}>
-              Done
+              {t("Done")}
             </button>
           </div>
         </div>
       ) : blockOnly ? (
         <div className="reveal space-y-4">
           <p className="text-sm leading-6 text-stone-400">
-            Blocking hides {target?.label}&apos;s table messages from you on this server, and
-            stops either of you from opening a private chat or sending a friend request.
-            You can undo it any time from Account settings.
+            {t("Blocking hides {name}'s table messages from you on this server, and stops either of you from opening a private chat or sending a friend request. You can undo it any time from Account settings.", { name: target?.label ?? "" })}
           </p>
           {error ? <p className="motion-shake text-sm text-red-400">{error}</p> : null}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={close} className={ui.btnSmall} disabled={busy} aria-busy={busy}>
-              Cancel
+              {t("Cancel")}
             </button>
             <button
               type="button"
@@ -148,7 +148,7 @@ export function ReportDialog({
               className={cn(ui.btnPrimary, "theme-key-danger from-red-200 via-red-300 to-red-500 text-red-950")}
             >
               {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldBan className="size-4" />}
-              Block
+              {t("Block")}
             </button>
           </div>
         </div>
@@ -156,11 +156,11 @@ export function ReportDialog({
         <div className="space-y-4">
           <p className="text-sm leading-6 text-stone-400">
             {target?.authorType === "dm"
-              ? "This flags the passage to the admins of this server. Generated narration is only as good as the model behind it, and this is how the operator finds out when it crosses a line."
-              : "This flags the message to the admins of this server, who can act on it. The player is not told who reported them."}
+              ? t("This flags the passage to the admins of this server. Generated narration is only as good as the model behind it, and this is how the operator finds out when it crosses a line.")
+              : t("This flags the message to the admins of this server, who can act on it. The player is not told who reported them.")}
           </p>
           <fieldset className="space-y-1.5">
-            <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">Reason</legend>
+            <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">{t("Reason")}</legend>
             {REASONS.map((entry) => (
               <label
                 key={entry.value}
@@ -174,12 +174,12 @@ export function ReportDialog({
                   onChange={() => setReason(entry.value)}
                   className="accent-amber-400"
                 />
-                {entry.label}
+                {t(entry.label)}
               </label>
             ))}
           </fieldset>
           <label className="block text-xs text-stone-400">
-            Anything the admins should know (optional)
+            {t("Anything the admins should know (optional)")}
             <textarea
               value={details}
               onChange={(event) => setDetails(event.target.value)}
@@ -196,17 +196,17 @@ export function ReportDialog({
                 onChange={(event) => setBlock(event.target.checked)}
                 className="accent-amber-400"
               />
-              Also block {target.label}
+              {t("Also block {name}", { name: target.label })}
             </label>
           ) : null}
           {error ? <p className="motion-shake text-sm text-red-400">{error}</p> : null}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={close} className={ui.btnSmall} disabled={busy} aria-busy={busy}>
-              Cancel
+              {t("Cancel")}
             </button>
             <button type="button" onClick={submit} disabled={busy} aria-busy={busy} className={ui.btnPrimary}>
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Flag className="size-4" />}
-              Send report
+              {t("Send report")}
             </button>
           </div>
         </div>

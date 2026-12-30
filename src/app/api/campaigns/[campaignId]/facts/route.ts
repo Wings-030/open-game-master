@@ -128,12 +128,12 @@ export async function PATCH(
   }
   const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid patch." }, { status: 400 });
+    return Response.json({ error: t("Invalid patch.") }, { status: 400 });
   }
   const { factId, pinned, status, ...text } = parsed.data;
   const existing = getFactById(factId);
   if (!existing || existing.campaignId !== campaignId) {
-    return Response.json({ error: "Fact not found." }, { status: 404 });
+    return Response.json({ error: t("Fact not found.") }, { status: 404 });
   }
   const editing = status !== undefined || Object.keys(text).length > 0;
   if (editing && !steersStory(context)) {
@@ -150,7 +150,7 @@ export async function PATCH(
     seesStorytellerSecrets(context),
   ).some((fact) => fact.id === factId);
   if (!visible) {
-    return Response.json({ error: "Fact not found." }, { status: 404 });
+    return Response.json({ error: t("Fact not found.") }, { status: 404 });
   }
 
   let updated = existing;

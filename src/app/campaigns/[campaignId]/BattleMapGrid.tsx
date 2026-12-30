@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/locale";
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
@@ -161,6 +162,7 @@ export const BattleMapGrid = memo(
     // A label with a reference was tapped (a lore entry, an NPC).
     onLabelClick?: (label: MapLabel) => void;
   }) {
+    const t = useT();
     const clickRef = useRef(onTileClick);
     const hoverRef = useRef(onTileHover);
     const tokenRef = useRef(onTokenClick);
@@ -460,7 +462,7 @@ export const BattleMapGrid = memo(
           !isPainted && "bg-stone-950",
         )}
         role="img"
-        aria-label="Battle map"
+        aria-label={t("Battle map")}
         onClick={handleSvgClick}
         onPointerDown={(event) => {
           pointerTypeRef.current = event.pointerType;

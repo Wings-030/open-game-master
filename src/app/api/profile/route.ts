@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { cancelAccountDeletion, requestAccountDeletion } from "@/lib/account-deletion";
 import { PasswordBusyError, currentUser, endSession, passwordBusyResponse, unauthorized, verifyPassword } from "@/lib/auth";
@@ -72,13 +73,13 @@ export async function GET() {
 export async function PATCH(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = patchSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid profile update." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid profile update.") }, { status: 400 });
   }
 
   let avatar = user.avatar;
@@ -106,18 +107,18 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
 
   const raw = await request.json().catch(() => ({}));
   const parsed = deleteSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid request.") }, { status: 400 });
   }
 
   const account = getUserByUsername(user.username);
   if (!account) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
 
   // In a world one of the apps hosts, nobody was ever shown their password
@@ -125,7 +126,7 @@ export async function DELETE(request: Request) {
   // for an account with no password; the typed DELETE confirms it.
   if (account.passwordHash !== NO_PASSWORD_SENTINEL && !isDeviceWorld()) {
     if (!parsed.data.password) {
-      return Response.json({ error: "Password is required." }, { status: 400 });
+      return Response.json({ error: requestT(request)("Password is required.") }, { status: 400 });
     }
     let valid: boolean;
     try {
@@ -137,7 +138,7 @@ export async function DELETE(request: Request) {
       throw error;
     }
     if (!valid) {
-      return Response.json({ error: "Password is wrong." }, { status: 403 });
+      return Response.json({ error: requestT(request)("Password is wrong.") }, { status: 403 });
     }
   }
 

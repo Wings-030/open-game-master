@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import {
@@ -69,7 +70,7 @@ function linksFor(grants: ConnectionGrant[], userId: string) {
 export async function GET(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   const grants = listConnectionGrants(user.id);
   return Response.json({
@@ -96,19 +97,19 @@ const createSchema = z.object({
 export async function POST(request: Request) {
   const user = await currentUser();
   if (!user) {
-    return unauthorized();
+    return unauthorized(requestT(request));
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
   const parsed = createSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: parsed.error.issues[0]?.message || "Invalid request." }, { status: 400 });
+    return Response.json({ error: parsed.error.issues[0]?.message || requestT(request)("Invalid request.") }, { status: 400 });
   }
   const campaignId = parsed.data.campaignId || null;
   // A connection can only be pinned to a campaign its owner belongs to.
   if (campaignId && !getCampaignForUser(campaignId, user.id)) {
-    return Response.json({ error: "Campaign not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Campaign not found.") }, { status: 404 });
   }
   const created = createConnectionGrant({
     userId: user.id,

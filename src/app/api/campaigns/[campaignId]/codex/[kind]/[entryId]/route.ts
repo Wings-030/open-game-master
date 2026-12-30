@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember, requireStoryAuthority, seesStorytellerSecrets, steersStory } from "@/lib/campaign-api";
 import { readCodexEntry } from "@/lib/codex/codex";
@@ -22,7 +23,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   }
   const parsedKind = kindSchema.safeParse(kind);
   if (!parsedKind.success) {
-    return Response.json({ error: "There is no such entry." }, { status: 404 });
+    return Response.json({ error: requestT(request)("There is no such entry.") }, { status: 404 });
   }
   const entry = readCodexEntry(
     context.campaign,
@@ -30,7 +31,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     parsedKind.data,
     entryId,
   );
-  return entry ? Response.json({ entry }) : Response.json({ error: "There is no such entry." }, { status: 404 });
+  return entry ? Response.json({ entry }) : Response.json({ error: requestT(request)("There is no such entry.") }, { status: 404 });
 }
 
 const markSchema = z
@@ -52,12 +53,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   const parsedKind = kindSchema.safeParse(kind);
   const body = markSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsedKind.success || !body.success) {
-    return Response.json({ error: "Say whether to pin or hide the entry." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Say whether to pin or hide the entry.") }, { status: 400 });
   }
   const exists =
     parsedKind.data === "person" ? getNpcById(entryId)?.campaignId === campaignId : getLocation(entryId)?.campaignId === campaignId;
   if (!exists) {
-    return Response.json({ error: "There is no such entry." }, { status: 404 });
+    return Response.json({ error: requestT(request)("There is no such entry.") }, { status: 404 });
   }
   const { shown, ...patch } = body.data;
   if (shown && parsedKind.data === "person") {

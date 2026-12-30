@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { noteEdit } from "@/lib/db/workshop-coauthors";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { insertStoryClock } from "@/lib/db/story-clocks";
@@ -30,7 +31,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const parsed = clockBodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return Response.json({ error: "That clock could not be read." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That clock could not be read.") }, { status: 400 });
   }
   const checked = checkClock(parsed.data);
   if ("error" in checked) {
@@ -38,7 +39,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const { clock } = checked;
   if (clock.attachKind !== "threat" && !clockAttachOptions(context.campaign)[clock.attachKind].some((entry) => entry.id === clock.attachId)) {
-    return Response.json({ error: "What that clock belongs to is not in this campaign. Pick again." }, { status: 400 });
+    return Response.json({ error: requestT(request)("What that clock belongs to is not in this campaign. Pick again.") }, { status: 400 });
   }
   const created = insertStoryClock(campaignId, clock);
   if ("error" in created) {

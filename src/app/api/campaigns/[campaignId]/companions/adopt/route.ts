@@ -44,7 +44,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -60,13 +60,13 @@ export async function POST(
     return Response.json({ error: t("That character is not at this table.") }, { status: 404 });
   }
   if (sheet.isCompanion) {
-    return Response.json({ error: `${sheet.name} is already an ally the GM plays.` }, { status: 409 });
+    return Response.json({ error: t("{name} is already an ally the GM plays.", { name: sheet.name }) }, { status: 409 });
   }
   const library = sheet.libraryCharacterId ? getCharacter(sheet.libraryCharacterId) : null;
   if (!library || library.role !== "companion") {
     return Response.json(
       {
-        error: `${sheet.name} is a player's character. Only a character whose library entry is an ally the GM plays can be handed to the GM.`,
+        error: t("{name} is a player's character. Only a character whose library entry is an ally the GM plays can be handed to the GM.", { name: sheet.name }),
       },
       { status: 403 },
     );
@@ -79,7 +79,7 @@ export async function POST(
   if (blocked) {
     return Response.json(
       {
-        error: `${sheet.name} cannot be handed to the GM yet. ${blocked.reason} ${blocked.remedy}`,
+        error: t("{name} cannot be handed to the GM yet. {reason} {remedy}", { name: sheet.name, reason: t(blocked.reason), remedy: t(blocked.remedy) }),
         code: blocked.code,
         reason: blocked.reason,
         remedy: blocked.remedy,

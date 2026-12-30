@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority, requireMember } from "@/lib/campaign-api";
 import {
@@ -60,7 +61,7 @@ export async function PUT(
   }
   const parsed = putSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid house rules." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid house rules.") }, { status: 400 });
   }
   const chunks = setHouseRules(campaignId, parsed.data.text);
   return Response.json({ text: getHouseRulesText(campaignId), chunks });
@@ -84,11 +85,11 @@ export async function PATCH(
   }
   const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid chunk update." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid chunk update.") }, { status: 400 });
   }
   const chunk = setRuleChunkFlags(campaignId, parsed.data.chunkId, parsed.data);
   if (!chunk) {
-    return Response.json({ error: "Rule chunk not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Rule chunk not found.") }, { status: 404 });
   }
   return Response.json({ chunk });
 }

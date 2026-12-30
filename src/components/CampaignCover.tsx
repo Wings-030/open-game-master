@@ -62,7 +62,7 @@ export function CampaignCover({
       />
       {pending ? (
         <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-          <Loader2 className="size-6 animate-spin text-amber-200" aria-label="Painting the cover" />
+          <Loader2 className="size-6 animate-spin text-amber-200" aria-label={t("Painting the cover")} />
         </div>
       ) : null}
     </div>

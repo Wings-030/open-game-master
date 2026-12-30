@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { notifyUsers } from "@/lib/db/notifications";
@@ -16,17 +17,17 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string; sessionId: string }> },
 ) {
   const { campaignId, sessionId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = rsvpSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid input." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid input.") }, { status: 400 });
   }
   const session = getScheduledSession(campaignId, sessionId);
   if (!session || session.cancelledAt) {
-    return Response.json({ error: "No such session (or it was cancelled)." }, { status: 404 });
+    return Response.json({ error: requestT(request)("No such session (or it was cancelled).") }, { status: 404 });
   }
   setRsvp(sessionId, context.user.id, parsed.data.response);
   // Only a "no" interrupts the scheduler; yes and maybe just show on the

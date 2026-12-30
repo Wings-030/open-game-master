@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireLead } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
@@ -33,14 +34,14 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string; sessionId: string }> },
 ) {
   const { campaignId, sessionId } = await params;
-  const context = await requireLead(campaignId);
+  const context = await requireLead(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || "Invalid input." },
+      { error: parsed.error.issues[0]?.message || requestT(request)("Invalid input.") },
       { status: 400 },
     );
   }
@@ -50,7 +51,7 @@ export async function PATCH(
   };
   const session = updateScheduledSession(campaignId, sessionId, patch);
   if (!session) {
-    return Response.json({ error: "No such session (or it was cancelled)." }, { status: 404 });
+    return Response.json({ error: requestT(request)("No such session (or it was cancelled).") }, { status: 404 });
   }
   notifyUsers(othersOf(campaignId, context.user.id), {
     campaignId,
@@ -68,13 +69,13 @@ export async function DELETE(
   { params }: { params: Promise<{ campaignId: string; sessionId: string }> },
 ) {
   const { campaignId, sessionId } = await params;
-  const context = await requireLead(campaignId);
+  const context = await requireLead(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
   const session = cancelScheduledSession(campaignId, sessionId);
   if (!session) {
-    return Response.json({ error: "No such session." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("No such session.") }, { status: 404 });
   }
   notifyUsers(othersOf(campaignId, context.user.id), {
     campaignId,

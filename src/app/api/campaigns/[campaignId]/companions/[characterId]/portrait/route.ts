@@ -20,7 +20,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string; characterId: string }> },
 ) {
   const { campaignId, characterId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -66,13 +66,13 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string; characterId: string }> },
 ) {
   const { campaignId, characterId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
   const sheet = getSheetById(characterId);
   if (!sheet || sheet.campaignId !== campaignId || !sheet.isCompanion) {
-    return Response.json({ error: "That is not a companion at this table." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("That is not a companion at this table.") }, { status: 404 });
   }
   return Response.json({ status: portraitStatus(sheet.id) });
 }

@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { imagesAvailable } from "@/lib/capabilities";
@@ -25,13 +26,13 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string; locationId: string }> },
 ) {
   const { campaignId, locationId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const location = getLocation(locationId);
   if (!location || location.campaignId !== campaignId) {
-    return Response.json({ error: "Location not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Location not found.") }, { status: 404 });
   }
   // The redraw path has always taken an empty POST; an unreadable body still
   // means "redraw", so only a body that is present and wrong is refused.
@@ -39,7 +40,7 @@ export async function POST(
   const parsed = bodySchema.safeParse(raw ?? {});
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || "That is not an uploaded image." },
+      { error: parsed.error.issues[0]?.message || requestT(request)("That is not an uploaded image.") },
       { status: 400 },
     );
   }
@@ -47,7 +48,7 @@ export async function POST(
   if (parsed.data.imageUrl) {
     const image = uploadedImageRecord(parsed.data.imageUrl, "landscape");
     if (!setLocationMap(locationId, image)) {
-      return Response.json({ error: "Location not found." }, { status: 404 });
+      return Response.json({ error: requestT(request)("Location not found.") }, { status: 404 });
     }
     publishPersisted(campaignId, "location_map_ready", { locationId, image });
     return Response.json({ ok: true, image });
@@ -57,7 +58,7 @@ export async function POST(
   // so up front, and the panel offers the upload instead.
   if (!(await imagesAvailable(context.campaign.settings))) {
     return Response.json(
-      { error: "This server has no image model to draw with. Upload a map instead." },
+      { error: requestT(request)("This server has no image model to draw with. Upload a map instead.") },
       { status: 409 },
     );
   }
@@ -73,13 +74,13 @@ export async function DELETE(
   { params }: { params: Promise<{ campaignId: string; locationId: string }> },
 ) {
   const { campaignId, locationId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, _request);
   if (isErrorResponse(context)) {
     return context;
   }
   const location = getLocation(locationId);
   if (!location || location.campaignId !== campaignId) {
-    return Response.json({ error: "Location not found." }, { status: 404 });
+    return Response.json({ error: requestT(_request)("Location not found.") }, { status: 404 });
   }
   setLocationMap(locationId, null);
   publishPersisted(campaignId, "location_map_ready", { locationId, image: null });

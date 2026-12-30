@@ -76,7 +76,7 @@ export function MapInspector({
   const hover = useHover(store);
   const t = useT();
   const tp = useTp();
-  const rows = useMemo(() => listObjects(objects), [objects]);
+  const rows = useMemo(() => listObjects(objects, t), [objects, t]);
   const first = refs[0] ?? null;
   const selected = first ? rows.find((row) => sameRef(row.ref, first)) : undefined;
 

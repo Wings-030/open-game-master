@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { allocateSeq, getFloor } from "@/lib/db/campaigns";
@@ -20,24 +21,24 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   if (context.campaign.status !== "active") {
-    return Response.json({ error: "The campaign is not active." }, { status: 409 });
+    return Response.json({ error: requestT(request)("The campaign is not active.") }, { status: 409 });
   }
 
   const parsed = leadNoteSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "That direction could not be read." }, { status: 400 });
+    return Response.json({ error: requestT(request)("That direction could not be read.") }, { status: 400 });
   }
   const raw = parsed.data;
   // Refused over the limit rather than cut: a direction that lost its end
   // could steer the DM somewhere its writer never meant (issue 207).
   const content = raw.content?.trim() ?? "";
   if (!content) {
-    return Response.json({ error: "Write the direction first." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Write the direction first.") }, { status: 400 });
   }
   if (textLength(content) > LEAD_NOTE_MAX_CHARS) {
     return Response.json(
