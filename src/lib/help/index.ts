@@ -28,7 +28,8 @@ import { translate, type Locale } from "@/lib/messages-logic";
 import { translateContext } from "@/lib/i18n/translate";
 import { guidanceFor } from "@/lib/srd/feature-effects";
 import { subclassFeatureDescription } from "@/lib/srd/features";
-import { findOptionByFeatureName, optionReqWords } from "@/lib/srd/options";
+import { optionWords } from "@/lib/srd/option-display";
+import { findOptionByFeatureName } from "@/lib/srd/options";
 import { subclassChoicePickDescription } from "@/lib/srd/subclass-choice-picks";
 import { choiceDamageTypeOf } from "@/lib/srd/chosen-element";
 
@@ -108,8 +109,8 @@ export function describeFeature(classId: string, subclass: string, name: string,
   // option list, before any of the feature tables are consulted.
   const option = findOptionByFeatureName(name);
   if (option) {
-    const req = optionReqWords(option);
-    return req ? `${option.d} (Requires ${req}.)` : option.d;
+    const { description, requirement } = optionWords(option, locale);
+    return requirement ? description + translate(locale, " (Requires {req}.)", { req: requirement }) : description;
   }
   // A workshop subclass's pick ("Bloodline (Storm)") from the subclasses the
   // page registered (issue #833).

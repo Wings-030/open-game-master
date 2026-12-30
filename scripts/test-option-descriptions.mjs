@@ -161,6 +161,7 @@ test("bold-italic lead-ins and escaped newlines normalize, a captioned table sta
 
 test("a hover preview is the first sentence with the markdown removed", () => {
   assert.equal(firstSentence("**Level 3.** *Form of the Beast.* You can transform. More text."), "Level 3.");
+  assert.equal(firstSentence("**咒剑**与暗影订立契约。你获得武器训练。"), "咒剑与暗影订立契约。");
   assert.equal(firstSentence("**Cat's Claws.** You have claws. They hurt."), "Cat's Claws.");
   assert.equal(firstSentence("### Fighting Style \n \nYou adopt a style. Then more."), "Fighting Style You adopt a style.");
   assert.equal(firstSentence(""), null);

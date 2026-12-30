@@ -17,7 +17,7 @@ import { racialFeatCount } from "@/lib/srd/race-id";
 import { withSpeciesVariant } from "@/lib/content/species-variants";
 import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
-import { contentName } from "@/lib/content/names";
+import { contentName, subclassName } from "@/lib/content/names";
 import { applyClassReskins, applyIdReskins } from "@/lib/worlds/reskin-logic";
 import { ExtraFeatsStay, useBareInitial } from "./bareInitial";
 import AsiFeatEditor from "./AsiFeatEditor";
@@ -376,7 +376,7 @@ function LevelUpSheetForm({
       : null;
   const hpGain = preview && !preview.hpKept && preview.hpMethod !== "rolled" ? preview.maxHp - initial.maxHp : null;
   const who = initial.name.trim() || t("Your hero");
-  const shown = state.subclass ? pickers.chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", state.subclass) : "";
+  const shown = state.subclass ? pickers.chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", state.subclass, locale) : "";
   const saveBlocked = Boolean(firstOwed) || busy || fill.running;
 
   return (
@@ -403,7 +403,7 @@ function LevelUpSheetForm({
                     {hpGain !== null ? (
                       <>
                         <span className="font-mono text-amber-100">
-                          {initial.maxHp} to {preview?.maxHp}
+                          {t("{before} to {after}", { before: initial.maxHp, after: preview?.maxHp ?? "" })}
                         </span>{" "}
                         ({hpGain >= 0 ? "+" : ""}
                         {hpGain})
@@ -466,7 +466,7 @@ function LevelUpSheetForm({
                   <>
                     <span className="grow">{firstSentence(shown) ?? t("A specialization within your class.")}</span>
                     <InfoButton
-                      label={state.subclass}
+                      label={pickers.chosenArchetype?.workshop ? state.subclass : subclassName(klass?.id ?? "", state.subclass, locale)}
                       text={shown || undefined}
                       reference={pickers.chosenArchetype ? { kind: "archetypes", slug: pickers.chosenArchetype.id } : undefined}
                     />

@@ -119,7 +119,7 @@ export function firstSentence(text: string | null | undefined, max = 160): strin
   if (!plain) {
     return null;
   }
-  const stop = plain.search(/[.!?](\s|$)/);
+  const stop = plain.search(/[。！？]|[.!?](\s|$)/);
   const line = stop > 0 ? plain.slice(0, stop + 1) : plain;
   return line.length > max ? `${line.slice(0, max - 3)}...` : line;
 }

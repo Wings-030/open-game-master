@@ -11,6 +11,7 @@ import { grantsForHeldTraining, subclassGrants } from "@/lib/srd/subclass-traini
 import { textKey } from "@/lib/language/text-logic";
 import { featChoice, withFeatChoice, type AsiChoice } from "@/lib/schemas/sheet";
 import type { OwedPicks, SeatPicks } from "@/lib/characters/seat-picks";
+import { subclassName } from "@/lib/content/names";
 import { useLocale, useT } from "@/lib/locale";
 import { skillLabel } from "@/lib/srd";
 import { expertiseOptionsAfter } from "@/lib/srd/owed-picks-logic";
@@ -149,6 +150,7 @@ export function OwedPicksFields({
           </legend>
           <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
             {entry.options.map((option) => {
+              const shown = subclassName(entry.classId, option, locale);
               const picked = textKey(draft.subclasses[entry.classId] ?? "") === textKey(option);
               return (
                 <div key={option} className={cn("flex items-center gap-2 rounded-md border px-2 text-sm", picked ? "border-amber-600 bg-stone-900 text-amber-100" : "border-stone-700 hover:border-amber-800 hover:bg-stone-900")}>
@@ -158,9 +160,9 @@ export function OwedPicksFields({
                     onClick={() => onChange({ ...draft, subclasses: { ...draft.subclasses, [entry.classId]: picked ? "" : option } })}
                     className="min-h-11 grow rounded py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70"
                   >
-                    {option}
+                    {shown}
                   </button>
-                  <InfoButton label={option} text={subclassBlurb(entry.classId, option) || undefined} />
+                  <InfoButton label={shown} text={subclassBlurb(entry.classId, option, locale) || undefined} />
                 </div>
               );
             })}

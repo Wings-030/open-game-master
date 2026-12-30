@@ -18,8 +18,7 @@ import { heroFell } from "@/lib/characters/fallen-logic";
 import { heroDoorFor } from "@/lib/characters/hero-door";
 import { listMembers, setMemberReady } from "@/lib/db/campaigns";
 import { pregenSeatRefusal, recordPregenSeat } from "@/lib/db/pregen-offers";
-import { localeFromAcceptLanguage } from "@/lib/rulebook/book";
-import { translate } from "@/lib/messages-logic";
+import { requestT } from "@/lib/request-locale";
 import {
   admitLibraryCharacter,
   companionRoleRefusal,
@@ -103,13 +102,6 @@ function lobbyGuard(context: MemberContext, t: (key: string, vars?: Record<strin
     );
   }
   return null;
-}
-
-// The refusals read the asker's language (Accept-Language, as the rulebook
-// and the pregens do).
-function requestT(request: Request): (key: string, vars?: Record<string, string | number>) => string {
-  const locale = localeFromAcceptLanguage(request.headers.get("accept-language"));
-  return (key, vars) => translate(locale, key, vars);
 }
 
 // Changing your character invalidates your ready vote and swaps the sheet
@@ -648,7 +640,11 @@ export async function PATCH(
   if (typeof parsed.data.level === "number" && !levelingUp && !companionPortrait) {
     return Response.json(
       {
-        error: `${sheet.name} is already level ${sheet.level}. ${sheet.level >= 20 ? "No character passes level 20." : `A level-up names the next level, ${sheet.level + 1}.`}`,
+        error: t("{name} is already level {level}. {next}", {
+          name: sheet.name,
+          level: sheet.level,
+          next: sheet.level >= 20 ? t("No character passes level 20.") : t("A level-up names the next level, {level}.", { level: sheet.level + 1 }),
+        }),
         level: sheet.level,
       },
       { status: 403 },
@@ -682,7 +678,7 @@ export async function PATCH(
   if (levelingUp) {
     if (companionPortrait) {
       return Response.json(
-        { error: "Only a companion's portrait can be changed from here." },
+        { error: t("Only a companion's portrait can be changed from here.") },
         { status: 403 },
       );
     }

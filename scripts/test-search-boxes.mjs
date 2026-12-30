@@ -79,9 +79,25 @@ test("the sheet's spell search reads the name the tile shows as well as the one 
   assert.equal(nameSearch("marque chasseur")("Marque du chasseur", "Hunter's Mark") !== null, true);
 });
 
+const { loadCatalog } = await import("../src/lib/i18n/catalog-loader.ts");
+const locales = ["en", "fr", "de", "es", "ru", "tr", "zh"];
+for (const locale of locales) await loadCatalog(locale);
+const { contentName } = await import("../src/lib/content/names.ts");
+test("the level-up class picker matches both names without translating the id", () => {
+  const classes = [{ id: "warlock", name: "Warlock" }, { id: "fighter", name: "Fighter" }];
+  const search = (query, locale) => classes
+    .filter(({ name }) => nameSearch(query)(name, contentName("classes", name, locale)) !== null)
+    .map(({ id }) => id);
+  assert.deepEqual(search("邪术师", "zh"), ["warlock"]);
+  for (const locale of locales) {
+    assert.deepEqual(search("warlock", locale), ["warlock"]);
+    if (locale !== "zh") assert.deepEqual(search("邪术师", locale), []);
+  }
+});
+
 // Each box, by the line that reads its typed text.
 const BOXES = [
-  ["src/app/campaigns/[campaignId]/LevelUpDialog.tsx", /const found = nameSearch\(classQuery\);\s+const matching = newClassOptions\.filter\(\(\{ option \}\) => found\(option\.name\) !== null\);/, "the level-up's class search"],
+  ["src/app/campaigns/[campaignId]/LevelUpDialog.tsx", /const found = nameSearch\(classQuery\);\s+const matching = newClassOptions\.filter\(\(\{ option \}\) => found\(option\.name, contentName\("classes", option\.name, locale\)\) !== null\);/, "the level-up's class search"],
   ["src/app/campaigns/[campaignId]/MonsterRosterPicker.tsx", /const found = nameSearch\(term\);\s+const mine = payload\.monsters\s+\.filter\(\(monster\) => found\(monster\.draft\.name\) !== null\)/, "the roster's own monsters"],
   ["src/components/ui/ListControls.tsx", /const found = nameSearch\(query\);\s+const filtered = items\.filter\(\(item\) => found\(item\.name\) !== null &&/, "the workshop lists"],
   ["src/app/workshop/tables/TableRows.tsx", /tables\.filter\(\(table\) => found\(table\.name\) !== null\)/, "the tables list"],

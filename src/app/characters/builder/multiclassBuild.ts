@@ -427,7 +427,7 @@ export function multiclassChoices(input: {
         const check = canMulticlassInto({ class: first?.id ?? "", classes: [...input.classList], abilities: input.abilities }, row.id);
         if (!check.ok) {
           reason =
-            refusalWords(row, input.classList, input.abilities, input.rowOf, input.t) ??
+            multiclassRefusalWords(row, input.classList, input.abilities, input.rowOf, input.t) ??
             check.error ??
             (input.t ? input.t("Not available.") : "Not available.");
         }
@@ -441,11 +441,11 @@ export function multiclassChoices(input: {
 // have no row for, a score the new class needs, or one a class already held
 // needs (the rules check both directions). Null for any other refusal,
 // which is then said in the rules' own words.
-function refusalWords(
-  row: ClassRow,
+export function multiclassRefusalWords(
+  row: Pick<ClassRow, "id" | "name">,
   classList: ReadonlyArray<ClassEntry>,
   abilities: AbilityScores,
-  rowOf: (id: string) => ClassRow | undefined,
+  rowOf: (id: string) => Pick<ClassRow, "name"> | undefined,
   t?: (key: string, vars?: Record<string, string | number>) => string,
 ): string | null {
   const say = (key: string, vars: Record<string, string | number>, english: string) =>

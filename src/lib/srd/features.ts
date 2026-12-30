@@ -1,3 +1,4 @@
+import { translateContext, type Locale } from "@/lib/i18n/translate";
 import { ancestryOf, takesDraconicAncestry } from "@/lib/srd/racial-grants";
 import classFeaturesJson from "@/lib/srd/class-features.json";
 import subclassesJson from "@/lib/srd/subclasses.json";
@@ -109,18 +110,18 @@ const AUTHORED_SUBCLASSES: Record<string, SubclassTable[]> = Object.fromEntries(
 // The one-line pitch for a subclass, for the pickers and the level-up
 // dialog: the SRD table's own line or the authored entry's. Null for a
 // subclass only the content pack knows, whose row carries its own text.
-export function subclassBlurb(classId: string, subclass: string): string | null {
+export function subclassBlurb(classId: string, subclass: string, locale: Locale = "en"): string | null {
   const wanted = textKey(subclass);
   const srd = SRD_CLASS_FEATURES[classId]?.subclasses.find(
     (entry) => textKey(entry.name) === wanted && entry.desc,
   );
   if (srd?.desc) {
-    return srd.desc;
+    return translateContext(locale, srd.desc, "builder.subclass");
   }
   const authored = AUTHORED_SUBCLASS_ENTRIES[classId]?.find(
     (entry) => textKey(entry.name) === wanted || (entry.aliases ?? []).some((alias) => textKey(alias) === wanted),
   );
-  return authored?.desc ?? null;
+  return authored?.desc ? translateContext(locale, authored.desc, "builder.subclass") : null;
 }
 
 // One line of rules text for a subclass feature, or null when the name is a

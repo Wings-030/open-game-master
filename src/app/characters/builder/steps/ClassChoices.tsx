@@ -16,7 +16,8 @@ import { splitToolGrants, toolLabel } from "@/lib/srd/tool-choices";
 import { contentName } from "@/lib/content/names";
 import { isPoolKind } from "@/lib/srd/workshop-pools";
 import { builderSpeaks, translateContext } from "@/lib/i18n/translate";
-import { optionFeatureName, optionKindRule, optionPicksSpells, optionReqWords } from "@/lib/srd/options";
+import { optionWords } from "@/lib/srd/option-display";
+import { optionFeatureName, optionKindRule, optionPicksSpells } from "@/lib/srd/options";
 import { contentSlug } from "@/lib/help";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { subclassChoiceSummary } from "@/lib/content/subclass-choices";
@@ -204,10 +205,7 @@ export function ClassChoices({
               // Not open yet (a level the class has not reached): shown, and
               // closed, as the level-up shows it. One already chosen can
               // still be let go.
-              const label = spells && localize ? contentName("spells", option.n, locale) : optionWord(option.n);
-              const description = localize ? t(option.d) : option.d;
-              const needs = optionReqWords(option);
-              const requirement = needs ? optionWord(needs) : "";
+              const { label, description, requirement } = optionWords(option, locale);
               const notYet = selected ? undefined : derived.optionUnmet?.[optionFeatureName(slot.kind, option.n)];
               return (
                 <div key={option.n} className={cn(optionCard(selected), "flex items-start gap-1", splitCard, notYet && "opacity-60")}>
@@ -223,7 +221,7 @@ export function ClassChoices({
                     <span className="block text-xs">{label}</span>
                     {notYet || requirement || !spells ? (
                       <span className="block text-sm text-stone-500">
-                        {notYet ? t("Not yet: {reason}", { reason: notYet }) + " " : requirement ? t("Requires {req}. ", { req: requirement }) : ""}
+                        {notYet ? t("Not yet: {reason}", { reason: localize && requirement ? requirement : notYet }) + " " : requirement ? t("Requires {req}. ", { req: requirement }) : ""}
                         {spells ? "" : description}
                       </span>
                     ) : null}

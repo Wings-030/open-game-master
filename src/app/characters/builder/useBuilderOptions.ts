@@ -5,6 +5,7 @@ import { registerBrowserSubclassExtras, subclassLevelFor } from "@/lib/srd/featu
 import { extraSubclassOf } from "@/lib/srd/subclass-tables";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { scopeQuery, useContentScope } from "@/lib/content-scope";
+import { translateContext } from "@/lib/i18n/translate";
 import { useLocale, odmLocaleHeaders } from "@/lib/locale";
 import { packRaceOptions, speciesRulesOf } from "@/lib/content/race-options";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
@@ -255,13 +256,14 @@ export function useArchetypeOptions(classId: string): {
         setArchetypes(
           rows.map((row) => {
             const workshop = String((row as { source?: string }).source ?? "") === "homebrew";
+            const desc = String(contentReadingData(row)?.desc ?? "");
             const table = workshop
               ? extraSubclassOf({ name: row.name, source: "homebrew", data: (row.data ?? {}) as Record<string, unknown> })
               : null;
             return {
               id: row.slug,
               name: row.name,
-              desc: String(contentReadingData(row)?.desc ?? ""),
+              desc: workshop ? desc : translateContext(locale, desc, "builder.subclass"),
               ...(workshop ? { workshop: true } : {}),
               ...(table
                 ? {

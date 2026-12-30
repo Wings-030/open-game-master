@@ -322,12 +322,12 @@ export function CallingStep({
               {subclass ? (
                 <>
                   <span className="grow">
-                    {firstSentence(chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass)) ??
+                    {firstSentence(chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass, locale)) ??
                       t("A specialization within your class.")}
                   </span>
                   <InfoButton
                     label={locale === "zh" ? subclassName(klass?.id ?? "", subclass, locale) : subclass}
-                    text={chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass) || undefined}
+                    text={chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass, locale) || undefined}
                     reference={
                       chosenArchetype ? { kind: "archetypes", slug: chosenArchetype.id } : undefined
                     }

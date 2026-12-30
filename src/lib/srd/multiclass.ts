@@ -231,7 +231,7 @@ export function describePrereqT(t: T, classId: string): string {
 
 // The proficiencies a second class grants, in the reader's words.
 export function describeGrantT(t: T, grant: MulticlassGrant): string {
-  const parts = [...grant.armor, ...grant.weapons, ...grant.tools];
+  const parts = [...grant.armor, ...grant.weapons, ...grant.tools].map((name) => t(name, { context: "multiclass.training" }));
   if (grant.skillChoice) {
     parts.push(t(grant.skillChoice.from.length ? "one skill from its class list" : "one skill of your choice"));
   }

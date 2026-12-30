@@ -91,7 +91,7 @@ export function IdentityStep({
             onChange={(event) => state.setName(event.target.value)}
             required
             maxLength={60}
-            placeholder={pack?.nameHints || "Thornwick Ashvale"}
+            placeholder={pack?.nameHints || t("Thornwick Ashvale")}
             className={inputClass}
             aria-label={t("Name")}
           />
