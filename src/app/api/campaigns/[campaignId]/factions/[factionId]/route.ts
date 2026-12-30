@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { deleteFaction, getFaction, updateFaction } from "@/lib/db/factions";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
@@ -17,8 +17,8 @@ import type { PlaceCause } from "@/lib/world/place-state-logic";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function requireFaction(campaignId: string, factionId: string) {
-  const context = await requireStoryAuthority(campaignId);
+async function requireFaction(request: Request, campaignId: string, factionId: string) {
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -34,7 +34,7 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string; factionId: string }> },
 ) {
   const { campaignId, factionId } = await params;
-  const found = await requireFaction(campaignId, factionId);
+  const found = await requireFaction(request, campaignId, factionId);
   if (found instanceof Response) {
     return found;
   }
@@ -115,11 +115,11 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string; factionId: string }> },
 ) {
   const { campaignId, factionId } = await params;
-  const faction = await requireFaction(campaignId, factionId);
+  const faction = await requireFaction(request, campaignId, factionId);
   if (faction instanceof Response) {
     return faction;
   }

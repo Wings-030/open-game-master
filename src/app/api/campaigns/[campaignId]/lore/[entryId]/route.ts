@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { deleteLoreEntry, getLoreEntry, updateLoreEntry } from "@/lib/db/lore";
 import { dropLoreAttachment, ingestLoreAttachment } from "@/lib/dm/lore-attachments";
 import {
@@ -28,14 +28,14 @@ import { requestT } from "@/lib/request-locale";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function requireEntry(campaignId: string, entryId: string, t: ReturnType<typeof requestT>) {
-  const context = await requireStoryAuthority(campaignId);
+async function requireEntry(request: Request, campaignId: string, entryId: string) {
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const entry = getLoreEntry(entryId);
   if (!entry || entry.campaignId !== campaignId) {
-    return Response.json({ error: t("Lore entry not found.") }, { status: 404 });
+    return Response.json({ error: requestT(request)("Lore entry not found.") }, { status: 404 });
   }
   return { entry, user: context.user };
 }
@@ -46,7 +46,7 @@ export async function PATCH(
 ) {
   const { campaignId, entryId } = await params;
   const t = requestT(request);
-  const found = await requireEntry(campaignId, entryId, t);
+  const found = await requireEntry(request, campaignId, entryId);
   if (found instanceof Response) {
     return found;
   }
@@ -130,8 +130,7 @@ export async function DELETE(
   { params }: { params: Promise<{ campaignId: string; entryId: string }> },
 ) {
   const { campaignId, entryId } = await params;
-  const t = requestT(request);
-  const entry = await requireEntry(campaignId, entryId, t);
+  const entry = await requireEntry(request, campaignId, entryId);
   if (entry instanceof Response) {
     return entry;
   }

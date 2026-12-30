@@ -116,6 +116,7 @@ function ComposerInner({
   edges,
   feet,
   unseen,
+  reactors,
   drops,
   mounts,
   board,
@@ -210,6 +211,8 @@ function ComposerInner({
   feet?: Record<string, number>;
   // Who on the board this character has no line of sight to (PlayerMapView.unseen).
   unseen?: string[];
+  // The same for the other characters whose reactions this person plays.
+  reactors?: PlayerMapView["reactors"];
   // What lies on the board and who rides what, for the Hand's gear cards.
   drops?: PlayerMapView["drops"];
   mounts?: PlayerMapView["mounts"];
@@ -535,6 +538,7 @@ function ComposerInner({
             edges={edges}
             feet={feet}
             unseen={unseen}
+            reactors={reactors}
             drops={drops}
             mounts={mounts}
             board={board}

@@ -1,5 +1,5 @@
 import { requestT } from "@/lib/request-locale";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { deleteStoryClock, getStoryClock, updateStoryClockDraft } from "@/lib/db/story-clocks";
 import { clockAttachOptions } from "@/lib/db/story-views";
 import { moveStoryClock } from "@/lib/dm/story-progress";
@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; clockId: string }> }) {
   const { campaignId, clockId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -34,7 +34,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string; clockId: string }> }) {
   const { campaignId, clockId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -69,7 +69,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ campaignId: string; clockId: string }> }) {
   const { campaignId, clockId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

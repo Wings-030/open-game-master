@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { capsFor, isErrorResponse, requireMember, requireStoryAuthority } from "@/lib/campaign-api";
+import { capsFor, isErrorResponse, requireMember, requireGmSide } from "@/lib/campaign-api";
 import { publishEphemeral } from "@/lib/events";
 import { createRealm, listCrossings, listRealms, partyRealm } from "@/lib/db/realms";
 import { REALM_KINDS } from "@/lib/realms/realm-logic";
@@ -11,13 +11,13 @@ export const dynamic = "force-dynamic";
 // with a region map of its own. A player sees the realms the table has
 // discovered and the crossings they know or that lead somewhere they know;
 // whoever steers the story sees all of them.
-export async function GET(_request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   const context = await requireMember(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
-  const secrets = capsFor(context).steersStory;
+  const secrets = capsFor(context).secretStory;
   const realms = listRealms(campaignId).filter((realm) => secrets || realm.discovered);
   const shown = new Set(realms.map((realm) => realm.id));
   const crossings = listCrossings(campaignId).filter(
@@ -55,7 +55,7 @@ const createSchema = z.object({
 // shows it.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

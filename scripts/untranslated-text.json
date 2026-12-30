@@ -1047,10 +1047,6 @@
       "Pinned",
       "Unpin: retrieved only when relevant"
     ],
-    "app/workshop/lore/LoreEntryRow.tsx": [
-      "Mentioned in",
-      "Show this now"
-    ],
     "app/workshop/maps/AddonMapGenerator.tsx": [
       "A flooded crypt with two ways in"
     ],
@@ -1194,38 +1190,9 @@
       "loses"
     ],
     "app/workshop/world/TimelineView.tsx": [
-      "Abbreviation",
-      "Add",
-      "Calendar",
-      "Calendar name",
-      "Cancel",
-      "Cancel",
-      "Canon",
-      "Delete {…}",
-      "Edit {…}",
-      "Era",
-      "Era (Second Tide)",
-      "No calendar: the year stands alone.",
-      "RT",
-      "Reckoning of Tides",
-      "Save",
-      "Save event",
-      "Take {…} off",
-      "The Wall Breaks",
-      "The last box places this calendar's year 0 on the shared line: give the first calendar 0, and a later reckoning that began 1240 years after it 1240.",
-      "Undated",
-      "What happened",
-      "What happened, in a few lines",
-      "What happened, in full",
-      "Where its year 0 falls",
-      "Who and where",
-      "Year",
-      "Year",
-      "who or where"
+      "RT"
     ],
     "app/workshop/world/WebView.tsx": [
-      "(false belief)",
-      "(hidden truth)",
       ", within",
       "Around",
       "Arranging",

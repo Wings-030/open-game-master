@@ -46,6 +46,11 @@ for (const [key, values] of Object.entries(labels("zh"))) {
 }
 assert.deepEqual(others.map(labels), before);
 assert.match(describeFeature("warlock", "The Hexblade", "Invocation: Agonizing Blast", "zh"), /魔能爆.*魅力.*魔能爆/);
+// The SRD spell rename also changed the English keys of these descriptions.
+assert.match(describeFeature("warlock", "The Fathomless", "Grasping Tentacles", "zh"), /黑触手.*法术位.*专注/);
+const lunar = describeFeature("sorcerer", "Lunar Sorcery", "Lunar Embodiment", "zh");
+assert.match(lunar, /满月.*心灵联结.*新月.*弦月/);
+assert.doesNotMatch(lunar, /拉瑞/);
 const custom = { ...options[0], k: poolKind("author") };
 assert.deepEqual(optionWords(custom, "zh"), { label: custom.n, description: custom.d, requirement: custom.req });
 assert.equal(subclassBlurb("warlock", "Original patron", "zh"), subclassBlurb("warlock", "Original patron"));

@@ -12,6 +12,8 @@ const { emptyObjects, listObjects, objectKindLabel } = await import("../src/lib/
 const { parseCharacterBundle, MAX_BUNDLE_BYTES } = await import("../src/lib/character-bundle.ts");
 const { DICE_HAND_HINTS, ROLL_GROUP_HINTS } = await import("../src/lib/dice/dice-choice-words.ts");
 const { beatCadence } = await import("../src/lib/dm/beat-cadence.ts");
+const { COMPANY_LABEL, JOB_LABELS, SIZE_LABELS } = await import("../src/lib/worldforge/company.ts");
+const { readReward } = await import("../src/lib/dm/quest-reward-logic.ts");
 const reader = (locale) => Object.assign((key, vars) => translate(locale, key, vars), { locale });
 const t = reader("zh");
 const tp = (one, many, vars) => translatePlural("zh", one, many, vars);
@@ -19,6 +21,17 @@ const manifest = (dir) => JSON.parse(readFileSync(new URL(`../public/assets/${di
 const { objects } = manifest("props");
 const tiles = Object.values(manifest("tiles").tiles);
 const han = /\p{Script=Han}/u;
+
+assert.equal(t(COMPANY_LABEL), "常规编队");
+for (const label of Object.values(JOB_LABELS)) assert.match(t(label, { context: "workshop.company.job" }), han);
+for (const label of Object.values(SIZE_LABELS)) assert.match(t(label, { context: "workshop.company.size" }), han);
+assert.equal(t("Line", { context: "workshop.company.job" }), "前排");
+assert.equal(t("Line", { context: "map.tool" }), "直线");
+assert.equal(t("Line"), "线形");
+assert.equal(t("Paid", { context: "quest pay" }), "已支付");
+// The example is also valid input: dropping "each" would split one
+// purse across the party, instead of promising the full sum to each hero.
+assert.deepEqual(readReward(t("50 gp each from Mira")), { copper: 5000, each: true, from: "米拉" });
 
 // "Log" is timber here, not the journal. "Light" is a lamp, not an armour
 // weight. A missing map translation must never borrow either generic sense.

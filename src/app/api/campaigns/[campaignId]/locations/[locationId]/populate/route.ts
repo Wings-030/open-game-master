@@ -1,6 +1,6 @@
 import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { getLocation } from "@/lib/db/locations";
 import { populateSettlement } from "@/lib/dm/settlement";
 
@@ -18,7 +18,7 @@ const bodySchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; locationId: string }> }) {
   const { campaignId, locationId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

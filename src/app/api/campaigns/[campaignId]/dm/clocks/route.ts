@@ -1,6 +1,6 @@
 import { requestT } from "@/lib/request-locale";
 import { noteEdit } from "@/lib/db/workshop-coauthors";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { insertStoryClock } from "@/lib/db/story-clocks";
 import { clockAttachOptions, clockPayload } from "@/lib/db/story-views";
 import { publishEphemeral } from "@/lib/events";
@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -25,7 +25,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

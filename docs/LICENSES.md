@@ -157,7 +157,8 @@ carries Wizards' attribution statement in English after the Chinese:
 The interface's own Chinese (`src/lib/i18n/zh.json`) began as the same
 contributor's translation and was corrected by a machine pass. The additional
 tour, waiting, interface, map catalogue, route error, starter adventure,
-character builder, class feature, subclass, option and combat translations,
+character builder, class feature, subclass, option, combat, unspoiled play,
+quest reward, company and calendar translations,
 including the resource guidance in `src/lib/content/names-zh.json`, were
 generated from the project's English text with AI assistance and have not
 been fully reviewed by a human translator. The project's original text is

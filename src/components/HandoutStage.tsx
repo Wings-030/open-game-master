@@ -1,9 +1,9 @@
 "use client";
 
-import { useT } from "@/lib/locale";
 import { Download, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import { Markdown } from "@/components/ui/Markdown";
 import { Scroll } from "@/components/ui/Scroll";
 import type { HandoutShown } from "@/lib/scene/state";

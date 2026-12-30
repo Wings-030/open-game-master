@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { getLocation } from "@/lib/db/locations";
 import { movePlaceToRealm } from "@/lib/db/place-realm";
@@ -44,7 +44,7 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string; realmId: string }> },
 ) {
   const { campaignId, realmId: segment } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -93,11 +93,11 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string; realmId: string }> },
 ) {
   const { campaignId, realmId: segment } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

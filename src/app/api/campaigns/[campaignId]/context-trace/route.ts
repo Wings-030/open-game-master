@@ -1,4 +1,4 @@
-import { capsFor, isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { capsFor, isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { getLatestTracedDmTurnId, getDmTurn } from "@/lib/db/dm-turns";
 import { traceForViewer } from "@/lib/dm/context-budget";
 
@@ -17,11 +17,11 @@ export const dynamic = "force-dynamic";
 // table: they play a character it is kept from (src/lib/dm/viewer.ts).
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
