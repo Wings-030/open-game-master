@@ -73,6 +73,7 @@ import { SheetPersonality } from "@/app/campaigns/[campaignId]/SheetPersonality"
 import { SheetTallies } from "@/app/campaigns/[campaignId]/Tallies";
 import { classAndSubclassWords, isSplit, speciesNameFor } from "@/lib/characters/class-words";
 import { alignmentLabel } from "@/lib/characters/alignment-labels";
+import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName, subclassName } from "@/lib/content/names";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { useLocale } from "@/lib/locale";
@@ -463,7 +464,7 @@ export function CharacterSheetDialog({
               <span className="font-mono text-xs">
                 {t("{hp}/{max} beast HP", { hp: sheet.wildShape.beastHp, max: sheet.wildShape.beastMaxHp })}
               </span>
-              <span className="font-mono text-xs">AC {sheet.wildShape.beastAc}</span>
+              <span className="font-mono text-xs">{t("AC {ac}", { ac: sheet.wildShape.beastAc })}</span>
               <span className="w-full text-xs text-lime-400/80">
                 {t("Damage hits the beast's hit points first. The {current}/{max} HP above is what {name} returns to when the form breaks.", { current: sheet.currentHp, max: hp.max, name: sheet.name })}
               </span>
@@ -528,8 +529,8 @@ export function CharacterSheetDialog({
               aside={
                 <>
                   {sheet.spellcasting.ability.toUpperCase()}
-                  {derived.spellSaveDc ? ` · DC ${derived.spellSaveDc}` : ""}
-                  {derived.spellAttack !== null ? ` · ${formatModifier(derived.spellAttack)} to hit` : ""}
+                  {derived.spellSaveDc ? t(" · DC {dc}", { dc: derived.spellSaveDc }) : ""}
+                  {derived.spellAttack !== null ? t(" · {bonus} to hit", { bonus: formatModifier(derived.spellAttack) }) : ""}
                 </>
               }
             >
@@ -648,7 +649,7 @@ export function CharacterSheetDialog({
                   />
                 ))}
                 {foretoldLeft(sheet).length ? (
-                  <p className="text-xs">Foretold rolls: {foretoldLeft(sheet).join(", ")}</p>
+                  <p className="text-xs">{t("Foretold rolls: {rolls}", { rolls: foretoldLeft(sheet).join(", ") })}</p>
                 ) : null}
               </div>
               {spends ? (
@@ -712,15 +713,15 @@ export function CharacterSheetDialog({
                     <p className="reveal text-[11px] text-sky-400/80">
                       {t("Active magic:")}{" "}
                       {[
-                        magic.acBonus ? `+${magic.acBonus} AC` : null,
-                        magic.saveBonus ? `+${magic.saveBonus} saves` : null,
+                        magic.acBonus ? t("+{bonus} AC", { bonus: magic.acBonus }) : null,
+                        magic.saveBonus ? t("+{bonus} saves", { bonus: magic.saveBonus }) : null,
                         ...Object.entries(magic.abilitySet).map(
-                          ([ability, score]) => `${ability.toUpperCase()} ${score}`,
+                          ([ability, score]) => `${t(ability.toUpperCase())} ${score}`,
                         ),
-                        magic.resistances.length ? `resist ${magic.resistances.join(", ")}` : null,
+                        magic.resistances.length ? t("resist {types}", { types: magic.resistances.map((type) => damageTypeWord(type, locale)).join(", ") }) : null,
                       ]
                         .filter(Boolean)
-                        .join(" \u00b7 ") || "worn"}
+                        .join(" \u00b7 ") || t("worn")}
                     </p>
                   ) : null}
                   <SheetPaperdoll

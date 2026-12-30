@@ -269,7 +269,7 @@ export function itemStatus(t: Translator, sheet: CharacterSheet, item: Equipment
   const stuckOn = cannotDoff(item, sheet.equipment);
   const cursed = stuckOn || Boolean(item.attuned && gearDefOfRow(item)?.cursed);
   const attunesLater = Boolean(item.attuning) && sheet.equipment.find((entry) => entry.attuning)?.name !== item.name;
-  const refusal = attunementRefusal(sheet, { [item.name]: { attuned: !(item.attuned || item.attuning) } });
+  const refusal = attunementRefusal(sheet, { [item.name]: { attuned: !(item.attuned || item.attuning) } }, t);
   const stored = isSpellStorer(item) ? storedSpellsSummary(item) : item.copiedSpells?.length ? t("Copies of {spells}", { spells: item.copiedSpells.join(", ") }) : null;
   return { charges, stored, attuning: Boolean(item.attuning), attunesLater, stuckOn, cursed, attuneRefusal: refusal };
 }

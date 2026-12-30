@@ -427,7 +427,7 @@ export function SpellBook({
             const facts = tile.data ? spellSummary(tile.data, t) : undefined;
             const summary = tile.source ? [facts, tile.source].filter(Boolean).join(" · ") : facts;
             // What the server leaves to the DM, said before the spell is picked.
-            const support = spellSupportFor(tile.name);
+            const support = tile.homebrew ? null : spellSupportFor(tile.name);
             const described = tile.data ? describeContentEntry(tile.data) : null;
             return (
               <li
@@ -470,7 +470,7 @@ export function SpellBook({
                     </span>
                     <span className="spell-tile-state block truncate text-[10px]">
                       {tile.homebrew ? t("homebrew · ") : tile.source ? `${tile.source} · ` : ""}
-                      {support ? `${spellSupportWord(support)} · ` : ""}
+                      {support ? `${t(spellSupportWord(support))} · ` : ""}
                       {tile.blocked ?? tile.note ?? t(STATE_KEYS[tile.state])}
                     </span>
                   </span>
@@ -479,7 +479,7 @@ export function SpellBook({
                   label={shownName(tile)}
                   meta={summary}
                   text={described ?? undefined}
-                  note={support ? `**${support.kind === "partial" ? "Partly by hand" : "Narrated"}.** ${support.manual}` : undefined}
+                  note={support ? `**${t(support.kind === "partial" ? "Partly by hand" : "Narrated")}.** ${t(support.manual)}` : undefined}
                   reference={
                     tile.homebrew
                       ? undefined

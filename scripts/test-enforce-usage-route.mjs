@@ -490,5 +490,32 @@ await test("in a fight the question is asked only while the hands are the engine
   assert.equal(table.encounter().turnBudget.actionUsed, true, "and the Use an Object action on the second");
 });
 
+await test("switching a reader's language changes gear and preparation refusals without changing the sheet", async () => {
+  const table = await openTable();
+  const fighter = fighterOf(table);
+  const before = stored(table, fighter.id);
+  table.signIn(table.owner);
+  for (const [path, body, status, chinese] of [
+    ["usage", { gear: { "Absent Blade": { equipped: true } } }, 400, /没有携带/],
+    ["spells", { action: "prepare", spell: "Shield" }, 403, /不会施法/],
+  ]) {
+    const route = await table.route("campaigns/[campaignId]/sheet/" + path);
+    for (const locale of ["en", "zh", "fr", "tr", "ru", "es", "de", "en"]) {
+      const response = await route.POST(
+        new Request("http://test/", {
+          method: "POST", headers: { "X-Odm-Locale": locale }, body: JSON.stringify(body),
+        }),
+        { params: Promise.resolve({ campaignId: table.campaignId }) },
+      );
+      const { error } = await response.json();
+      assert.equal(response.status, status, error);
+      if (locale === "zh") assert.match(error, chinese);
+      else assert.doesNotMatch(error, /\p{Script=Han}/u, locale);
+      assert.deepEqual(stored(table, fighter.id), before);
+    }
+  }
+  table.close();
+});
+
 world.close();
 finish();

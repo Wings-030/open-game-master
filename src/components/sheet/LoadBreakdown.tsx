@@ -37,10 +37,6 @@ const SOURCE_NOTE: Record<WeightSource, string | null> = {
   weapon: "from the SRD weapon table",
 };
 
-function pounds(value: number, places: number): string {
-  return `${Number(value.toFixed(places))} lb`;
-}
-
 export function LoadBreakdown({
   open,
   onOpenChange,
@@ -66,7 +62,8 @@ export function LoadBreakdown({
   const lines = sortLoadLines(loadLines(equipment), key, order);
   const coins = purseCoins(purse);
   const floor = load.unweighed > 0;
-  const total = `${load.carriedLb}${floor ? "+" : ""} lb`;
+  const pounds = (value: number, places: number) => t("{weight} lb", { weight: Number(value.toFixed(places)) });
+  const total = t("{weight} lb", { weight: `${load.carriedLb}${floor ? "+" : ""}` });
   return (
     <Dialog
       open={open}

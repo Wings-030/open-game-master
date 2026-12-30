@@ -1,3 +1,4 @@
+import { interpolate } from "@/lib/i18n/translate";
 import { cantripRulesClassFor, findCustomClass, spellPoolKeyFor, spellRulesClassFor } from "@/lib/classes";
 import { classLabelOf, spellOnListKey, type ListedSpell } from "@/lib/classes/class-spell-list";
 import { suggestedCantripCount, suggestedSpellCount } from "@/lib/content/mechanics";
@@ -335,25 +336,27 @@ export function changePreparation(
   view: CasterView,
   action: PrepAction,
   spell: string,
-  context: { abilities: CharacterSheet["abilities"]; inClassList: boolean; onList?: (name: string) => boolean },
+  context: { abilities: CharacterSheet["abilities"]; inClassList: boolean; onList?: (name: string) => boolean; t?: typeof interpolate; spellLabel?: string },
 ): PrepResult {
+  const t = context.t ?? interpolate;
   const name = spell.trim();
+  const label = context.spellLabel ?? name;
   if (!name) {
-    return { error: "Name a spell." };
+    return { error: t("Name a spell.") };
   }
   if (view.style === "known") {
     return {
       error:
-        "A caster who knows their spells always has them ready. They swap one for another when they gain a level, not at a rest.",
+        t("A caster who knows their spells always has them ready. They swap one for another when they gain a level, not at a rest."),
     };
   }
   if (isCantripName(name) || has(view.cantrips, name)) {
-    return { error: `${name} is a cantrip: always ready, never prepared.` };
+    return { error: t("{name} is a cantrip: always ready, never prepared.", { name: label }) };
   }
   const granted = grantedSpellsOf(view);
   if (action === "cancel") {
     if (!has(view.pending, name)) {
-      return { error: `${name} is not waiting to be prepared.` };
+      return { error: t("{name} is not waiting to be prepared.", { name: label }) };
     }
     return { view: { ...view, pending: without(view.pending, name) }, note: `${name} will not be prepared.` };
   }
@@ -361,16 +364,16 @@ export function changePreparation(
   const grants = classSpellGrants(view);
   if (action === "unprepare") {
     if (has(granted, name)) {
-      return { error: `${name} comes with the subclass and is always prepared.` };
+      return { error: t("{name} comes with the subclass and is always prepared.", { name: label }) };
     }
     if (view.style === "prepared" && grants.anyListSpells && has(view.prepared, name) && context.onList && !context.onList(name)) {
-      return { error: `${name} was learned through ${grants.feature} and is always ready; it is not prepared or unprepared at a rest.` };
+      return { error: t("{name} was learned through {feature} and is always ready; it is not prepared or unprepared at a rest.", { name: label, feature: grants.feature }) };
     }
     if (has(view.pending, name)) {
       return { view: { ...view, pending: without(view.pending, name) }, note: `${name} will not be prepared.` };
     }
     if (!has(view.prepared, name)) {
-      return { error: `${name} is not prepared.` };
+      return { error: t("{name} is not prepared.", { name: label }) };
     }
     return {
       view: {
@@ -384,13 +387,13 @@ export function changePreparation(
   }
   // prepare
   if (has(view.prepared, name) || has(granted, name)) {
-    return { error: `${name} is already prepared.` };
+    return { error: t("{name} is already prepared.", { name: label }) };
   }
   if (has(view.pending, name)) {
-    return { error: `${name} is already waiting for the next long rest.` };
+    return { error: t("{name} is already waiting for the next long rest.", { name: label }) };
   }
   if (view.style === "spellbook" && !has(spellbookOf(view), name)) {
-    return { error: `${name} is not in the spellbook. A wizard prepares only spells written in it.` };
+    return { error: t("{name} is not in the spellbook. A wizard prepares only spells written in it.", { name: label }) };
   }
   if (view.style === "spellbook") {
     // A book can hold a spell the wizard cannot yet cast (a scroll copied
@@ -399,17 +402,17 @@ export function changePreparation(
     const top = maxSpellLevelOf(view);
     if (spellLevel !== null && spellLevel > top) {
       return {
-        error: `${name} is a level ${spellLevel} spell; a level ${view.level} wizard prepares spells up to level ${top}.`,
+        error: t("{name} is a level {spellLevel} spell; a level {level} wizard prepares spells up to level {top}.", { name: label, spellLevel, level: view.level, top }),
       };
     }
   }
   if (view.style === "prepared" && !context.inClassList) {
-    return { error: `${name} is not on the list this class can prepare at its level.` };
+    return { error: t("{name} is not on the list this class can prepare at its level.", { name: label }) };
   }
   const cap = spellCapWithGrantsOf(view, context.abilities);
   if (cap && preparedCount(view) >= cap.count) {
     return {
-      error: `Already ${cap.count} ${cap.label}, counting the ones waiting for the long rest. Unprepare one first.`,
+      error: t("Already {count} {label}, counting the ones waiting for the long rest. Unprepare one first.", { count: cap.count, label: t(cap.label) }),
     };
   }
   return {

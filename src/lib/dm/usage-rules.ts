@@ -1,3 +1,5 @@
+import { interpolate, type Locale } from "@/lib/i18n/translate";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 // What the player's own counter route (POST /sheet/usage) may and may not
 // write, as pure decisions over the stored sheet and the request.
 //
@@ -108,6 +110,7 @@ export function gearChanges(
 export function attunementRefusal(
   sheet: Pick<CharacterSheet, "name" | "equipment" | "class" | "classes" | "race" | "alignment" | "spellcasting">,
   gear: NonNullable<UsageAsk["gear"]>,
+  t: typeof interpolate & { locale?: Locale } = interpolate,
 ): string | null {
   // A cursed item's attunement holds until remove curse (SRD 5.1: Berserker
   // Axe, Armor of Vulnerability, Demon Armor, Shield of Missile Attraction).
@@ -115,7 +118,7 @@ export function attunementRefusal(
     (item) => item.attuned && gear[item.name]?.attuned === false && gearDefOfRow(item)?.cursed,
   );
   if (cursed) {
-    return `${cursed.name} is cursed: ${sheet.name} cannot end the attunement until remove curse or similar magic breaks it.`;
+    return t("{item} is cursed: {name} cannot end the attunement until remove curse or similar magic breaks it.", { item: carriedItemLabel(cursed, t.locale ?? "en"), name: sheet.name });
   }
   let pack = sheet.equipment.map((item) =>
     gear[item.name]?.attuned === false ? { ...item, attuned: false, attuning: false } : item,
@@ -125,7 +128,7 @@ export function attunementRefusal(
     if (gear[item.name]?.attuned !== true || item.attuned || item.attuning) {
       continue;
     }
-    const problem = attunementProblem(item, pack, sheet);
+    const problem = attunementProblem(item, pack, sheet, t);
     if (problem) {
       return problem;
     }

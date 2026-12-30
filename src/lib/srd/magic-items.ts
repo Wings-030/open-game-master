@@ -1,3 +1,5 @@
+import { interpolate, type Locale } from "@/lib/i18n/translate";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 // What a magic item on a character's sheet actually does.
 //
 // Batch 1 tracked attunement (a 3-slot cap) but nothing read it, because no
@@ -564,8 +566,10 @@ export function attunementProblem(
   item: WornMagicItem,
   equipment: WornMagicItem[],
   wearer: (Wearer & { name?: string }) | null,
+  t: typeof interpolate & { locale?: Locale } = interpolate,
 ): string | null {
-  const who = wearer?.name ?? "This character";
+  const who = wearer?.name ?? t("This character");
+  const locale = t.locale ?? "en";
   const def = defOf(item);
   const cap = attunementSlotsFor(wearer);
   // An item whose magic rides checks alone (Gloves of Thievery, Boots of
@@ -574,18 +578,20 @@ export function attunementProblem(
   // places though SRD 5.1 asks no attunement of it.
   const checks = def ? null : checkRidersOf(item);
   if ((def && !def.requiresAttunement) || (checks && !checks.requiresAttunement)) {
-    return `${item.name} needs no attunement: it works for whoever wears it, and takes none of the ${cap} attunements.`;
+    return t("{item} needs no attunement: it works for whoever wears it, and takes none of the {cap} attunements.", { item: carriedItemLabel(item, locale), cap });
   }
   if (def && wearer && !mayAttune(def, wearer)) {
-    return `${item.name} can be attuned only by ${def.attunedBy?.text ?? "someone else"}, and ${who} is not one.`;
+    return t("{item} can be attuned only by {requirement}, and {who} is not one.", { item: carriedItemLabel(item, locale), requirement: t(def.attunedBy?.text ?? "someone else", { context: "gear.attunement" }), who });
   }
   // An attunement still waiting on its short rest holds its place too.
   const others = equipment.filter((entry) => entry !== item && (entry.attuned || entry.attuning));
   if (def && others.some((entry) => defOf(entry)?.match === def.match)) {
-    return `${who} is already attuned to a ${def.name}, and a creature attunes to one copy of an item at most.`;
+    return t("{who} is already attuned to a {item}, and a creature attunes to one copy of an item at most.", { who, item: carriedItemLabel({ name: def.name }, locale) });
   }
   if (others.length >= cap) {
-    return `${who} is attuned to ${cap} items already, which is the most ${cap > ATTUNEMENT_SLOTS ? "they" : "a creature"} can hold; end one attunement first.`;
+    return t(cap > ATTUNEMENT_SLOTS
+      ? "{who} is attuned to {cap} items already, which is the most they can hold; end one attunement first."
+      : "{who} is attuned to {cap} items already, which is the most a creature can hold; end one attunement first.", { who, cap });
   }
   return null;
 }

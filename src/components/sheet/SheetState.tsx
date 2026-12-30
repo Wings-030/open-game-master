@@ -125,13 +125,13 @@ function HitDieFaces({
   const flat = flatTotalOf(ask.expression);
   const one = faces.length === 1;
   return (
-    <div role="group" aria-label="Your hit die roll" className="hit-dice-entry animate-fade-up rounded-lg border border-stone-800 bg-stone-950/40 px-2.5 py-2">
+    <div role="group" aria-label={t("Your hit die roll")} className="hit-dice-entry animate-fade-up rounded-lg border border-stone-800 bg-stone-950/40 px-2.5 py-2">
       <p className="text-xs text-stone-300">
         {fullyAutomatic
-          ? `Roll ${entry.diceSummary}. Your assigned dice fill in on their own.`
-          : `Roll ${entry.diceSummary} at your table and enter ${one ? "it" : "each die"} below.`}
-        {flat ? ` Enter the bare die number${one ? "" : "s"}; your Constitution's ${flat > 0 ? `+${flat}` : flat} is added for you.` : ""}
-        {ask.extras.map((extra) => ` The ${extra.die} is from ${extra.from}.`).join("")}
+          ? t("Roll {dice}. Your assigned dice fill in on their own.", { dice: entry.diceSummary })
+          : t(one ? "Roll {dice} at your table and enter it below." : "Roll {dice} at your table and enter each die below.", { dice: entry.diceSummary })}
+        {flat ? t(one ? " Enter the bare die number; your Constitution's {bonus} is added for you." : " Enter the bare die numbers; your Constitution's {bonus} is added for you.", { bonus: flat > 0 ? "+" + flat : flat }) : ""}
+        {ask.extras.map((extra) => t(" The {die} is from {from}.", { die: extra.die, from: extra.from })).join("")}
       </p>
       <div className="mt-1.5 flex flex-wrap items-end gap-2">
         <FaceInputs entry={entry} dimClass="text-stone-400" />
