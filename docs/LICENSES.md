@@ -165,6 +165,15 @@ been fully reviewed by a human translator. The project's original text is
 under its own license. The attribution and license above apply to translated
 SRD 5.1 material.
 
+The Simplified Chinese content readings in `src/lib/content/reading-zh/`
+include AI-assisted translations and abridgments of the bundled SRD 5.1,
+the existing Chinese rulebook and interface text, and English entries in
+the content pack. The SRD attribution and CC-BY-4.0 terms above apply to
+the translated SRD material. Expanded spell descriptions retain the
+source document identifiers of the project's own spells and the third-party
+books credited below. They remain subject to their respective source terms.
+These translations have not had a complete human review.
+
 The Turkish edition (`src/lib/rulebook/srd-5.1-tr.json`) translates the
 bundled English SRD 5.1 (Wizards of the Coast publishes no Turkish SRD 5.1).
 A Turkish-speaking contributor translated the core rules, the conditions and

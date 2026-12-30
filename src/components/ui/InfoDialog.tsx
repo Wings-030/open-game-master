@@ -634,11 +634,11 @@ export function InfoBody({
       <div className={cn("space-y-2 leading-relaxed text-stone-400", large ? "text-base" : "text-sm")}>
         {note ? <div className="rounded border border-amber-300/20 bg-amber-300/5 px-2.5 py-1.5 text-stone-300">{renderRules(note)}</div> : null}
         {reference && reference.kind !== "items" && hasPublicationCatalog(t.locale) ? (
-          <ContentBody reference={reference} fallbackText={text} />
+          <ContentBody key={t.locale} reference={reference} fallbackText={text} />
         ) : text?.trim() ? (
           renderRules(text)
         ) : reference?.kind === "items" ? (
-          <ItemBody reference={reference} />
+          <ItemBody key={t.locale} reference={reference} />
         ) : reference ? (
           <ContentBody reference={reference} />
         ) : null}

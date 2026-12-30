@@ -287,6 +287,34 @@ export function describeContentEntry(data: Record<string, unknown> | undefined, 
       break;
     }
   }
+  // Class and background equipment is separate from their narrative text.
+  if (data.hp_at_1st_level || data.feature_desc) {
+    const equipment = textOf(data.equipment).trim();
+    if (equipment && !parts.includes(equipment)) parts.push(equipment);
+  }
+  // The 2014 species row puts only its introduction in desc.
+  if (textOf(data.desc).trim() && typeof data.asi_desc === "string") {
+    for (const key of ["asi_desc", "age", "alignment", "size", "speed_desc", "vision", "languages", "traits"]) {
+      const text = textOf(data[key]).trim();
+      if (text && !parts.includes(text)) parts.push(text);
+    }
+  }
+  // The pack splits scaling and components off from the effect. Keep the
+  // summary and the parsers on the original row, even for a translated read.
+  if (parts.length && t && data.casting_time) {
+    const duration = textOf(data.duration);
+    const components = textOf(data.components) || [
+      data.verbal && "V", data.somatic && "S", data.material === true && "M",
+    ].filter(Boolean).join(", ");
+    const material = textOf(data.material) || textOf(data.material_specified);
+    const details = [
+      components && `**${t("Components")}** ${components}${material && !components.includes("(") ? ` (${material})` : ""}`,
+      duration && `**${t("Duration")}** ${t.locale ? translateContext(t.locale, duration, "spell.metadata.duration") : duration}`,
+    ].filter(Boolean);
+    if (details.length) parts.unshift(details.join(" · "));
+    const higher = textOf(data.higher_level).trim();
+    if (higher) parts.push(`**${t("At higher levels")}** ${higher}`);
+  }
   // A Level Up feat keeps its flavor line in desc and its rules in
   // effects_desc, one benefit per entry.
   const effects = textOf(data.effects_desc);
@@ -364,7 +392,8 @@ export function spellSummary(data: Record<string, unknown> | undefined, t?: ((ke
   if (t?.locale && hasContext(t.locale, "spell.metadata.range")) {
     const schoolName = t(school.charAt(0).toUpperCase() + school.slice(1));
     return [level === 0 ? t("{school} cantrip", { school: schoolName }) : t("level {level} {school}", { level, school: schoolName }),
-      ...["casting_time", "range"].map(field => translateContext(t.locale!, String(data[field] ?? ""), field === "range" ? "spell.metadata.range" : "spell.metadata.casting_time")),
+      translateContext(t.locale, String(data.casting_time ?? ""), "spell.metadata.casting_time"),
+      translateContext(t.locale, String(data.range_text || (data.range ?? "")), "spell.metadata.range"),
       flagged(data.concentration) ? t("Concentration") : "", flagged(data.ritual) ? t("Ritual") : ""].filter(Boolean).join(" · ");
   }
   const parts = [

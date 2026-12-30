@@ -21882,6 +21882,48 @@
     "unlimited": {
       "spell.metadata.range": "无限"
     },
+    "1 reaction, which you take in response to being damaged by a creature within 60 feet of you that you can see": {
+      "spell.metadata.casting_time": "1 个反应，你受到 60 尺内可见生物的伤害时"
+    },
+    "1 reaction, which you take when you see a creature within 60 feet of you casting a spell": {
+      "spell.metadata.casting_time": "1 个反应，你看见 60 尺内的生物施法时"
+    },
+    "1 reaction, which you take when you are struck by a critical hit": {
+      "spell.metadata.casting_time": "1 个反应，你被重击命中时"
+    },
+    "1 reaction, which you take when an enemy approaches to within 5 feet of you": {
+      "spell.metadata.casting_time": "1 个反应，敌人接近到距你 5 尺内时"
+    },
+    "1 reaction, which you take when you are targeted by a ranged attack from a magic weapon but before the attack roll is made": {
+      "spell.metadata.casting_time": "1 个反应，你成为魔法武器远程攻击的目标后，掷攻击骰前"
+    },
+    "1 reaction, which you take when you see a creature within range about to consume a liquid": {
+      "spell.metadata.casting_time": "1 个反应，你看见施法距离内的生物即将喝下液体时"
+    },
+    "1 reaction, which you take when a creature within 30 feet of you provokes an opportunity attack": {
+      "spell.metadata.casting_time": "1 个反应，30 尺内的生物引发借机攻击时"
+    },
+    "1 reaction, which you take when nonmagical debris fall within 120 feet of you": {
+      "spell.metadata.casting_time": "1 个反应，120 尺内有非魔法碎片落下时"
+    },
+    "1 reaction, which you take when you are targeted by an attack but before the roll is made": {
+      "spell.metadata.casting_time": "1 个反应，你成为攻击目标后，掷攻击骰前"
+    },
+    "1 reaction, which you take when you are hit by an attack": {
+      "spell.metadata.casting_time": "1 个反应，你被攻击命中时"
+    },
+    "1 reaction, which you take when a creature makes an attack roll, saving throw, or skill check": {
+      "spell.metadata.casting_time": "1 个反应，生物进行攻击检定、豁免检定或技能检定时"
+    },
+    "1 reaction, which you take when a creature within range makes an attack roll, saving throw, or ability check": {
+      "spell.metadata.casting_time": "1 个反应，施法距离内的生物进行攻击检定、豁免检定或属性检定时"
+    },
+    "1 reaction, which you take when you or a creature within 60 feet of you falls": {
+      "spell.metadata.casting_time": "1 个反应，你或 60 尺内的生物坠落时"
+    },
+    "1 reaction, which you take when you are hit by an attack or targeted by the *magic missile* spell": {
+      "spell.metadata.casting_time": "1 个反应，你被攻击命中或成为魔法飞弹的目标时"
+    },
     "1 Action": {
       "spell.metadata.casting_time": "1 个动作"
     },

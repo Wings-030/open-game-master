@@ -1,0 +1,17 @@
+{
+"wotc-srd:blinded":{"name":"Blinded","fields":[{"path":["desc"],"source":"y554i4fwa8","translated":"你看不见，所有依赖视觉的属性检定自动失败。你进行攻击检定时具有劣势，针对你的攻击检定具有优势。"}]},
+"wotc-srd:charmed":{"name":"Charmed","fields":[{"path":["desc"],"source":"ga4ffr4r8f","translated":"你不能攻击魅惑你的生物，也不能用有害能力或魔法效果以它为目标。它与你社交时进行的属性检定具有优势。"}]},
+"wotc-srd:deafened":{"name":"Deafened","fields":[{"path":["desc"],"source":"27r7txul2eh","translated":"你听不见，所有依赖听觉的属性检定自动失败。"}]},
+"wotc-srd:exhaustion":{"name":"Exhaustion","fields":[{"path":["desc"],"source":"scq7d8voty","translated":"饥饿、严寒等环境危害或某些特殊能力可能令人力竭。力竭共六级。再次力竭时，按效果指定的等级累加。你同时受到当前等级和所有较低等级的影响。\n\n| 等级 | 新增影响 |\n|---|---|\n| 1 | 属性检定具有劣势 |\n| 2 | 速度减半 |\n| 3 | 攻击检定和豁免具有劣势 |\n| 4 | 生命值上限减半 |\n| 5 | 速度降至 0 |\n| 6 | 死亡 |\n\n解除力竭的效果按其说明降低等级。低于 1 级时所有力竭效果结束。摄入食物和饮水后完成一次长休，可降低 1 级力竭。"}]},
+"wotc-srd:frightened":{"name":"Frightened","fields":[{"path":["desc"],"source":"iubmvv2gut","translated":"恐惧来源在你的视线范围内时，你的属性检定和攻击检定具有劣势。你不能主动靠近恐惧来源。"}]},
+"wotc-srd:grappled":{"name":"Grappled","fields":[{"path":["desc"],"source":"67t4cpyj82","translated":"速度变为 0，无法从任何速度加值中获益。擒抱者失能，或有其他效果使你离开擒抱者或擒抱效果的触及范围（例如被雷鸣波推开）时，受擒结束。"}]},
+"wotc-srd:incapacitated":{"name":"Incapacitated","fields":[{"path":["desc"],"source":"4q9lw32h58","translated":"你不能执行动作或反应。"}]},
+"wotc-srd:invisible":{"name":"Invisible","fields":[{"path":["desc"],"source":"1ktjmy9jcn2","translated":"没有魔法或特殊感官就看不见你。躲藏时视为处于重度遮蔽，但声音和足迹仍可能暴露位置。你的攻击检定具有优势，针对你的攻击检定具有劣势。"}]},
+"wotc-srd:paralyzed":{"name":"Paralyzed","fields":[{"path":["desc"],"source":"23yfwmxf7ud","translated":"你失能，无法移动或说话，力量和敏捷豁免自动失败。针对你的攻击检定具有优势。距你 5 尺内的攻击者只要命中就造成重击。"}]},
+"wotc-srd:petrified":{"name":"Petrified","fields":[{"path":["desc"],"source":"ov93xzaim0","translated":"你连同穿戴、携带的非魔法物件变成坚实的无生命物质（通常是石头）。体重变为十倍，停止衰老。你失能，不能移动或说话，也无法察觉周围环境。针对你的攻击检定具有优势，力量和敏捷豁免自动失败。你对所有伤害具有抗性，免疫毒素和疾病。已在体内的毒素和疾病仅被压制，未被清除。"}]},
+"wotc-srd:poisoned":{"name":"Poisoned","fields":[{"path":["desc"],"source":"i4agzqhfj5","translated":"你的攻击检定和属性检定具有劣势。"}]},
+"wotc-srd:prone":{"name":"Prone","fields":[{"path":["desc"],"source":"240ahg21tda","translated":"除非起身结束倒地，否则你只能爬行。你的攻击检定具有劣势。攻击者距你 5 尺内时，对你的攻击检定具有优势，否则具有劣势。"}]},
+"wotc-srd:restrained":{"name":"Restrained","fields":[{"path":["desc"],"source":"1no5ih0pu7e","translated":"速度变为 0，无法从任何速度加值中获益。针对你的攻击检定具有优势。你的攻击检定和敏捷豁免具有劣势。"}]},
+"wotc-srd:stunned":{"name":"Stunned","fields":[{"path":["desc"],"source":"1wpn5jrkdui","translated":"你失能，不能移动，说话断断续续。力量和敏捷豁免自动失败，针对你的攻击检定具有优势。"}]},
+"wotc-srd:unconscious":{"name":"Unconscious","fields":[{"path":["desc"],"source":"jy0skzhqnl","translated":"你失能，无法移动或说话，也无法察觉周围环境。你丢下手中所有物品并倒地。力量和敏捷豁免自动失败。针对你的攻击检定具有优势。距你 5 尺内的攻击者只要命中就造成重击。"}]}
+}
