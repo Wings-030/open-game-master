@@ -4,7 +4,7 @@
 // returns the new lists for the caller to save whole, so the selection
 // model, the objects panel and the undo ring all speak the same shape.
 
-import { interpolate, type TranslateVars } from "../i18n/translate.ts";
+import { interpolate, translateContext, type Locale, type TranslateVars } from "../i18n/translate.ts";
 import type { MapLight, XY } from "@/lib/battlemap/types";
 import type {
   DoorStates,
@@ -44,6 +44,10 @@ export const OBJECT_LABELS: Record<ObjectKind, string> = {
   zones: "Light zone",
   drawings: "Drawing",
 };
+
+export function objectKindLabel(kind: ObjectKind, locale: Locale): string {
+  return translateContext(locale, OBJECT_LABELS[kind], "map.object");
+}
 
 export function emptyObjects(): MapObjects {
   return { labels: [], props: [], lights: [], doors: {}, zones: [], drawings: [] };
@@ -91,15 +95,16 @@ export function objectAt(objects: MapObjects, x: number, y: number): ObjectRef |
 // Every object, in a stable reading order for the objects panel.
 export function listObjects(
   objects: MapObjects,
-  t: (key: string, vars?: TranslateVars) => string = interpolate,
+  t: ((key: string, vars?: TranslateVars) => string) & { locale?: Locale } = interpolate,
 ): Array<{ ref: ObjectRef; name: string; detail: string; dmOnly: boolean }> {
+  const word = (key: string) => translateContext(t.locale ?? "en", key, "map.object");
   const out: Array<{ ref: ObjectRef; name: string; detail: string; dmOnly: boolean }> = [];
   for (const label of objects.labels) {
     out.push({
       ref: { kind: "labels", x: label.x, y: label.y },
       name: label.text,
       detail: label.ref
-        ? t("Label at {x},{y} (opens {kind})", { x: label.x, y: label.y, kind: t(label.ref.kind, { context: "map.object" }) })
+        ? t("Label at {x},{y} (opens {kind})", { x: label.x, y: label.y, kind: word(label.ref.kind) })
         : t("Label at {x},{y}", { x: label.x, y: label.y }),
       dmOnly: label.dmOnly,
     });
@@ -138,7 +143,7 @@ export function listObjects(
       ref: { kind: "zones", index },
       name: zone.kind === "light"
         ? t({ bright: "bright zone", dim: "dim zone", dark: "dark zone" }[zone.ambient])
-        : t(zone.kind === "darkness" ? "darkness" : "magical darkness", { context: "map.object" }),
+        : word(zone.kind === "darkness" ? "darkness" : "magical darkness"),
       detail: t("{x0},{y0} to {x1},{y1}", { x0: zone.x0, y0: zone.y0, x1: zone.x1, y1: zone.y1 }),
       dmOnly: false,
     });
@@ -147,8 +152,8 @@ export function listObjects(
     out.push({
       ref: { kind: "drawings", id: drawing.id },
       name: t("{kind} in {tone}", {
-        kind: t(drawing.kind, { context: "map.object" }),
-        tone: t(drawing.tone, { context: "map.object" }),
+        kind: word(drawing.kind),
+        tone: word(drawing.tone),
       }),
       detail: t("{count} points", { count: drawing.points.length, context: "map.object" }),
       dmOnly: drawing.dmOnly,

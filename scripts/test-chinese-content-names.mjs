@@ -5,24 +5,32 @@ import fs from "node:fs";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
-const { backgroundFeatureLabel, backgroundFeatureName, classFeatureName, contentName, subclassName, trainingLanguageLabel } =
+const { backgroundFeatureLabel, backgroundFeatureName, classFeatureName, contentName, previousSpellTitle, subclassName, trainingLanguageLabel } =
   await import("../src/lib/content/names.ts");
 const { skillLabel } = await import("../src/lib/srd/skill-labels.ts");
 const read = (file) => JSON.parse(fs.readFileSync(new URL("../src/lib/" + file + ".json", import.meta.url), "utf8"));
 
 const samples = [
-  () => contentName("monsters", "Goblin", "en"),
-  () => contentName("monsters", "Goblin", "fr"),
   () => classFeatureName("fighter", "Second Wind", "de"),
   () => backgroundFeatureName("Shelter of the Faithful (Acolyte)", "es"),
   () => subclassName("cleric", "Life Domain", "fr"),
   () => skillLabel("arcana", "es"),
 ];
-for (const locale of ["fr", "de", "es"]) await import("../src/lib/i18n/" + locale + "-catalog.ts");
+const otherLocales = ["en", "fr", "de", "es", "tr", "ru"];
+for (const locale of otherLocales) {
+  samples.push(() => contentName("spells", "Animal Friendship", locale));
+  samples.push(() => contentName("monsters", "Goblin", locale));
+}
+for (const locale of otherLocales) if (locale !== "en") await import("../src/lib/i18n/" + locale + "-catalog.ts");
 const before = samples.map((sample) => sample());
 assert.equal(contentName("monsters", "Goblin", "zh"), "Goblin");
 await import("../src/lib/i18n/zh-catalog.ts");
 assert.deepEqual(samples.map((sample) => sample()), before);
+const oldTitle = previousSpellTitle("Animal Friendship", "zh");
+assert.equal(oldTitle, "动物交友术");
+for (const locale of otherLocales) {
+  assert.notEqual(previousSpellTitle("Animal Friendship", locale), oldTitle, locale);
+}
 
 assert.equal(contentName("species", "Goblin", "zh"), "地精");
 assert.equal(trainingLanguageLabel("Goblin", "zh"), "地精语");

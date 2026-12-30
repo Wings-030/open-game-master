@@ -40,6 +40,7 @@ import {
 import { usePainter } from "@/app/campaigns/[campaignId]/usePainter";
 import { useMovingParts } from "@/app/campaigns/[campaignId]/useMovingParts";
 import { THEME_LABELS, type LibraryState, type PreparedMap } from "@/app/workshop/maps/types";
+import { translateContext } from "@/lib/i18n/translate";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
@@ -252,7 +253,7 @@ export function MapEditor({
 
   const held = MODES.find((entry) => entry.mode === tools.mode);
   const t = useT();
-  const toolLabel = held ? t(held.label, { context: "map.tool" }) : t("Nothing");
+  const toolLabel = held ? translateContext(t.locale, held.label, "map.tool") : t("Nothing");
   const holding = held && isPaintMode(tools.mode) ? `${toolLabel} · ${brushLabel(t, tools.brush)}` : toolLabel;
   const backdropPanel = (
     <BackdropControls

@@ -1,5 +1,6 @@
 import type { ObjectEntry, TileEntry } from "@/lib/battlemap/render/painted";
 import { GENRES, SKIN_ROLES, type SkinChar } from "@/lib/battlemap/skins";
+import { translateContext, type Locale } from "@/lib/i18n/translate";
 import { compareNames, nameSearch } from "@/lib/language/text-logic";
 
 // How the two pickers order the painted catalogue: the stamp picker's sets and
@@ -48,15 +49,16 @@ export function setLabel(set: string): string {
 
 export type StampGroup = { set: string; label: string; objects: ObjectEntry[]; own: boolean };
 
+type Translator = ((key: string) => string) & { locale: Locale };
+
+export function catalogueLabel(t: Translator | undefined, label: string): string {
+  // "Log" here is timber. The generic translation opens the journal.
+  return translateContext(t?.locale ?? "en", label, "map.catalogue");
+}
+
 // Pure, so scripts/test-map-editor.mjs can hold it to its promises: every
 // object appears under each of its sets, the map's own sets lead, and a search
 // matches the label, the id or the set's name.
-type Translator = (key: string, vars?: Record<string, string | number>) => string;
-
-export function catalogueLabel(t: Translator | undefined, label: string): string {
-  return t ? t(label, { context: "map.catalogue" }) : label;
-}
-
 export function groupStamps(objects: readonly ObjectEntry[], ownSets: readonly string[], query: string, t?: Translator): StampGroup[] {
   const found = nameSearch(query);
   const bySet = new Map<string, ObjectEntry[]>();

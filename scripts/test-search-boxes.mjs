@@ -73,7 +73,7 @@ test("the sheet's spell search reads the name the tile shows as well as the one 
   // A French or Spanish reader sees the official name in their language and
   // searched the English one the tile is stored under.
   const book = read("src/components/sheet/SpellBook.tsx");
-  assert.match(book, /const found = nameSearch\(filter\);\s+const passes = \(tile: SpellTile\) =>\s+found\(shownName\(tile\), tile\.name\) !== null &&/);
+  assert.match(book, /const found = nameSearch\(filter\);\s+const passes = \(tile: SpellTile\) =>\s+found\(shownName\(tile\), tile\.name, tile\.homebrew \? "" : previousSpellTitle\(tile\.name, locale\)\) !== null &&/);
   const found = nameSearch("hunters mark");
   assert.equal(found("Hunter’s Mark"), 0);
   assert.equal(nameSearch("marque chasseur")("Marque du chasseur", "Hunter's Mark") !== null, true);

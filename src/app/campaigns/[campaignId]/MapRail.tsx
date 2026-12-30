@@ -1,5 +1,6 @@
 "use client";
 
+import { translateContext } from "@/lib/i18n/translate";
 import { useT } from "@/lib/locale";
 import { Keyboard } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -31,7 +32,7 @@ function RailCell({
   onPress: () => void;
 }) {
   const t = useT();
-  const label = t(entry.label, { context: "map.tool" });
+  const label = translateContext(t.locale, entry.label, "map.tool");
   const Icon = entry.icon;
   const button = (
     <button

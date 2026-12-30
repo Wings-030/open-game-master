@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/lib/locale";
+import { translateContext } from "@/lib/i18n/translate";
 import { Dialog } from "@/components/ui/Dialog";
 
 // Every key an editor answers to, on one sheet (docs/vtt-parity-
@@ -18,7 +19,7 @@ export function HotkeyOverlay({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title?: string;
-  groups: Array<{ title: string; rows: HotkeyRow[] }>;
+  groups: Array<{ title: string; context?: string; rows: HotkeyRow[] }>;
 }) {
   const t = useT();
   return (
@@ -30,7 +31,9 @@ export function HotkeyOverlay({
             <ul className="space-y-1">
               {group.rows.map((row) => (
                 <li key={row.does} className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-stone-300">{t(row.does, { context: "map.tool" })}</span>
+                  <span className="text-stone-300">
+                    {group.context ? translateContext(t.locale, row.does, group.context) : t(row.does)}
+                  </span>
                   <span className="flex shrink-0 gap-1">
                     {row.keys.map((key) => (
                       <kbd

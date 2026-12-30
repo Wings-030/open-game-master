@@ -115,6 +115,9 @@ test("every mode means something to the canvas, except Roll, which holds nothing
 test("the keys sheet lists every tool, every brush, and the editing keys", () => {
   const groups = state.mapHotkeyGroups(state.LIBRARY_CAPS);
   assert.deepEqual(groups.map((group) => group.title), ["Tools", "Brushes", "Editing"]);
+  assert.equal(groups[0].context, "map.tool");
+  assert.equal(groups[1].context, undefined);
+  assert.equal(groups[2].context, undefined);
   assert.equal(groups[0].rows.length, 17);
   assert.equal(groups[1].rows.length, BRUSHES.length);
   const editing = groups[2].rows.map((row) => row.does).join("|");

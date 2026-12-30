@@ -6,19 +6,37 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 await import("../src/lib/i18n/zh-catalog.ts");
-const { translate, translatePlural } = await import("../src/lib/i18n/translate.ts");
+const { translate, translateContext, translatePlural } = await import("../src/lib/i18n/translate.ts");
 const { groupStamps, catalogueLabel, materialChoices, setLabel } = await import("../src/app/campaigns/[campaignId]/mapCatalogue.ts");
-const { emptyObjects, listObjects } = await import("../src/lib/battlemap/objects.ts");
+const { emptyObjects, listObjects, objectKindLabel } = await import("../src/lib/battlemap/objects.ts");
 const { parseCharacterBundle, MAX_BUNDLE_BYTES } = await import("../src/lib/character-bundle.ts");
 const { DICE_HAND_HINTS, ROLL_GROUP_HINTS } = await import("../src/lib/dice/dice-choice-words.ts");
 const { beatCadence } = await import("../src/lib/dm/beat-cadence.ts");
-const t = (key, vars) => translate("zh", key, vars);
+const reader = (locale) => Object.assign((key, vars) => translate(locale, key, vars), { locale });
+const t = reader("zh");
 const tp = (one, many, vars) => translatePlural("zh", one, many, vars);
 const manifest = (dir) => JSON.parse(readFileSync(new URL(`../public/assets/${dir}/manifest.json`, import.meta.url), "utf8"));
 const { objects } = manifest("props");
 const tiles = Object.values(manifest("tiles").tiles);
 const han = /\p{Script=Han}/u;
 
+// "Log" is timber here, not the journal. "Light" is a lamp, not an armour
+// weight. A missing map translation must never borrow either generic sense.
+for (const locale of ["en", "fr", "es", "de", "tr", "ru"]) {
+  if (locale !== "en") await import(`../src/lib/i18n/${locale}-catalog.ts`);
+  const other = reader(locale);
+  assert.equal(objectKindLabel("lights", locale), translateContext(locale, "Light", "map.object"), locale);
+  assert.equal(catalogueLabel(other, "Log"), translateContext(locale, "Log", "map.catalogue"), locale);
+  for (const entry of [...objects, ...tiles]) {
+    assert.equal(catalogueLabel(other, entry.label), translateContext(locale, entry.label, "map.catalogue"), entry.id);
+  }
+  const logs = groupStamps(objects, [], "Log", other).flatMap((group) => group.objects);
+  assert.ok(logs.some((item) => item.label === "Log"), locale);
+  assert.deepEqual(groupStamps(objects, [], "木桶", other), [], locale);
+  assert.deepEqual(materialChoices(tiles, ".", null, "cave", "花岗岩", other), [], locale);
+}
+assert.equal(catalogueLabel(t, "Log"), "原木");
+assert.equal(objectKindLabel("lights", "zh"), "光源");
 for (const entry of [...objects, ...tiles]) {
   assert.match(catalogueLabel(t, entry.label), han, entry.id);
 }

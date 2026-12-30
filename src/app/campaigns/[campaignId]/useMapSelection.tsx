@@ -9,7 +9,7 @@ import {
   listObjects,
   moveObject,
   objectAt,
-  OBJECT_LABELS,
+  objectKindLabel,
   refBounds,
   removeObjects,
   sameRef,
@@ -212,7 +212,7 @@ export function useMapSelection({
       return "";
     }
     const row = listObjects(objects, t).find((entry) => sameRef(entry.ref, first));
-    const kind = t(OBJECT_LABELS[first.kind], { context: "map.object" });
+    const kind = objectKindLabel(first.kind, t.locale);
     return row ? t("{kind}: {name}", { kind, name: row.name }) : kind;
   }, [live, objects, t]);
 

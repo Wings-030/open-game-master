@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/lib/locale";
+import { translateContext } from "@/lib/i18n/translate";
 import { ArrowDown, ArrowUp, GripVertical, Link2, Unlink } from "lucide-react";
 import { useState, type DragEvent } from "react";
 import { cn } from "@/lib/cn";
@@ -166,7 +167,7 @@ export function SequenceEditor({
                       disabled={disabled || (alone && index === sequence.length - 1)}
                       onClick={() => change(id, moveLater(sequence, id))}
                       aria-label={t("Move {name} later", { name })}
-                      title={t("Later", { context: "coordination" })}
+                      title={translateContext(t.locale, "Later", "coordination")}
                       className={iconButton}
                       data-sequence-later
                     >

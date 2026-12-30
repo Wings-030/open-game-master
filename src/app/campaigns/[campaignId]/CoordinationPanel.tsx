@@ -18,6 +18,7 @@ import {
   type PlanSequence,
 } from "@/lib/dm/coordination-logic";
 import { useT } from "@/lib/locale";
+import { translateContext } from "@/lib/i18n/translate";
 
 // The plan the party is coordinating (issue 254), above the composer for
 // every seat. Each player drafts a line per character they control, changes
@@ -187,7 +188,7 @@ export function CoordinationPanel({
                 {t("Share draft")}
               </button>
               <button type="button" disabled={busy} onClick={() => void settle(entry, "pass")} className={kitButtonClass("small")} data-coordination-pass>
-                {t("Pass", { context: "coordination" })}
+                {translateContext(t.locale, "Pass", "coordination")}
               </button>
             </div>
           </div>
@@ -234,7 +235,7 @@ export function CoordinationPanel({
               className={kitButtonClass("small", "shrink-0")}
               data-coordination-request
             >
-              {draftOf(entry).trim() ? t("Ask", { context: "coordination" }) : t("Withdraw")}
+              {draftOf(entry).trim() ? translateContext(t.locale, "Ask", "coordination") : t("Withdraw")}
             </button>
           </div>
         ) : null}

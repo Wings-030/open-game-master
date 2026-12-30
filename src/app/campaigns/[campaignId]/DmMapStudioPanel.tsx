@@ -8,6 +8,7 @@ import { removeObjects, setDmOnly, type MapObjects } from "@/lib/battlemap/objec
 import type { MapTheme } from "@/lib/battlemap/generate";
 import type { MovingPart } from "@/lib/battlemap/moving-parts";
 import { BRUSH_LABEL_KEYS, type Brush as BrushName } from "@/lib/battlemap/paint";
+import { translateContext } from "@/lib/i18n/translate";
 import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { resolveSkin, type MapSkin } from "@/lib/battlemap/skins";
@@ -353,7 +354,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
   }
 
   const held = MODES.find((entry) => entry.mode === tools.mode);
-  const toolLabel = held ? t(held.label, { context: "map.tool" }) : t("Nothing");
+  const toolLabel = held ? translateContext(t.locale, held.label, "map.tool") : t("Nothing");
   const holding = held && isPaintMode(tools.mode) ? `${toolLabel} · ${t(BRUSH_LABEL_KEYS[tools.brush])}` : toolLabel;
   const backdropPanel = <BackdropControls backdrop={board?.backdrop ?? null} onChange={(next) => void setBackdrop(next)} busy={busy} />;
 

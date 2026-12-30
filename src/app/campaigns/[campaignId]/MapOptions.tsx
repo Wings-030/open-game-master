@@ -1,5 +1,6 @@
 "use client";
 
+import { translateContext } from "@/lib/i18n/translate";
 import { useT } from "@/lib/locale";
 import type { ReactNode } from "react";
 import type { ObjectEntry } from "@/lib/battlemap/render/painted";
@@ -71,7 +72,7 @@ export function MapOptions({
   return (
     // Keyed by mode so the column slides in afresh for each tool.
     <div key={entry.mode} className="map-panel-in space-y-2.5">
-      <PanelHead aside={entry.key}>{t(entry.label, { context: "map.tool" })}</PanelHead>
+      <PanelHead aside={entry.key}>{translateContext(t.locale, entry.label, "map.tool")}</PanelHead>
       <Blurb>{t(entry.hint)}</Blurb>
 
       {isPaintMode(tools.mode) ? (

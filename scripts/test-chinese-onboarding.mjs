@@ -6,7 +6,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 const world = await openWorld({ gameSettings: { voice: { enabled: false } } });
 const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { breakDown } = await import("../src/lib/dm/calendar.ts");
-const { PREGENS, pregenById } = await import("../src/lib/starter/pregens.ts");
+const { PREGENS, pregenById, pregenSummaries } = await import("../src/lib/starter/pregens.ts");
 const { starterSeedFor, STARTER_ONE_SHOT } = await import("../src/lib/starter/one-shot.ts");
 const { DM_STATUS_PHRASES, dmStatusPhrase } = await import("../src/app/campaigns/[campaignId]/dmStatusPhrases.ts");
 const { isCompositionKey } = await import("../src/lib/composition-key.ts");
@@ -59,8 +59,21 @@ try {
     assert.match(backstory, han);
     assert.deepEqual({ ...stats, backstory: hero.sheet.backstory }, hero.sheet);
   }
-  const english = await (await starter.GET(request("starter", undefined, "en"))).json();
-  assert.equal(english.oneShot.title, STARTER_ONE_SHOT.title);
+  // Switching away from Chinese must restore both the public cards and
+  // the stored premise. Only French and Turkish have their own starter saves.
+  for (const locale of ["en", "fr", "es", "de", "tr", "ru"]) {
+    const language = locale === "fr" || locale === "tr" ? locale : "en";
+    const seed = starterSeedFor(language);
+    const other = await (await starter.GET(request("starter", undefined, locale))).json();
+    assert.equal(other.oneShot.title, seed.title, locale);
+    assert.deepEqual(other.pregens, pregenSummaries(language), locale);
+    assert.doesNotMatch(JSON.stringify(other), han, locale);
+    const started = await starter.POST(request("starter", { solo: false }, locale));
+    assert.equal(started.status, 201, locale);
+    const saved = getCampaignById((await started.json()).campaign.id);
+    for (const key of ["title", "description", "theme"]) assert.equal(saved[key], seed[key], locale);
+    assert.equal(saved.dmOutline, seed.outline, locale);
+  }
   const created = await starter.POST(request("starter", { solo: false }));
   const { campaign } = await created.json();
   assert.equal(created.status, 201);

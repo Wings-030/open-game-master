@@ -180,7 +180,7 @@ export const MODES: ReadonlyArray<{
 export function mapHotkeyGroups(caps: SurfaceCaps) {
   const chips = MODES.filter((entry) => !entry.needs || caps[entry.needs]);
   return [
-    { title: "Tools", rows: chips.map((entry) => ({ keys: [entry.key], does: entry.label })) },
+    { title: "Tools", context: "map.tool", rows: chips.map((entry) => ({ keys: [entry.key], does: entry.label })) },
     {
       title: "Brushes",
       rows: Object.entries(BRUSH_KEYS).map(([key, brush]) => ({ keys: [key], does: BRUSH_LABEL_KEYS[brush] })),
