@@ -73,8 +73,14 @@ assert.equal(contentReadingData({ ...old, data: changed.data }).desc, "New effec
 assert.equal(await zh.entry("unregistered", fireball), fireball);
 
 const items = bundledItemRows();
+assert.equal(items.length, 239);
+const diceOf = str => (str.match(/\d+d\d+/gi) ?? []).map(d => d.toLowerCase());
+const itemsCatalog = json("content/reading-zh/items");
+for (const row of items) {
+  assert.ok(itemsCatalog[key(row)], "missing bundled item reading: " + key(row));
+}
 for (const [kind, total] of Object.entries({
-  items: 392, conditions: 15, races: 13, classes: 12, archetypes: 12, backgrounds: 1, feats: 1, monsters: 309,
+  items: 681, conditions: 15, races: 13, classes: 12, archetypes: 12, backgrounds: 1, feats: 1, monsters: 322,
 })) {
   const catalog = json("content/reading-zh/" + kind);
   assert.equal(Object.keys(catalog).length, total, kind);
@@ -94,10 +100,19 @@ for (const [kind, total] of Object.entries({
     if (record.fields.length) {
       const text = describeContentEntry(data, undefined, t);
       assert.match(text, han, id);
+      if (kind === "items" && typeof original.desc === "string") {
+        const zhDice = new Set(diceOf(text));
+        for (const die of diceOf(original.desc)) assert.ok(zhDice.has(die), id + " lost " + die);
+      }
       if (kind === "classes" || kind === "backgrounds") assert.match(text, /起始装备/);
       if (slug === "dragonborn") assert.match(text, /吐息武器/);
       if (slug === "the-fiend") assert.match(text, /火球术/);
+      if (slug === "life-domain") assert.match(text, /2d6/);
       if (slug.endsWith("potion-of-healing")) assert.match(text, /10d4 \+ 20/);
+      if (slug === "srd:deck-of-many-things") assert.match(text, /死亡化身/);
+      if (slug === "deck-of-many-things") assert.doesNotMatch(text, /#### 死亡化身/);
+      if (slug.endsWith("wand-of-wonder")) assert.match(text, /98-100/);
+      if (slug.endsWith("bag-of-beans")) assert.match(text, /木乃伊领主/);
     }
     if (!record.printed) continue;
     const block = parseMonster(original, original.cr).printed;
@@ -111,12 +126,21 @@ for (const [kind, total] of Object.entries({
         if (ability.desc === before[i].desc) return false;
         assert.match(ability.name, han, id);
         assert.match(ability.desc, han, id);
-        const numbers = a => (a.name + " " + a.desc).match(/\d+/g);
+        // Open5e's copper-dragon-wyrmling spells "15-foot" as "1 5-foot".
+        const numbers = a => (a.name + " " + a.desc).replace(/\b1 5-foot\b/g, "15-foot").match(/\d+/g);
         assert.deepEqual(numbers(ability), numbers(before[i]), id);
         return true;
       });
+      assert.equal(changed.length, before.length, id + " " + section);
       assert.equal(changed.length, record.printed.translated[section]?.length ?? 0, id);
       translatedAbilities += changed.length;
+    }
+    if (slug === "copper-dragon-wyrmling") {
+      assert.match(printed.actions.find(a => a.name.includes("吐息")).desc, /15 尺锥形/);
+    }
+    if (slug === "lich") {
+      assert.ok(printed.traits.some(a => a.name === "施法" && a.desc.includes("律令死亡")));
+      assert.ok(printed.legendary.some(a => a.name.includes("扰乱生命")));
     }
     if (slug === "goblin" || /^swarm-of-(beetles|centipedes|spiders|wasps)$/.test(slug)) {
       assert.ok(printed.actions.length);
@@ -131,7 +155,7 @@ for (const [kind, total] of Object.entries({
       assert.equal(readingPrinted(edited, read.reading).actions[0].desc, "Custom attack");
     }
   }
-  if (hasPack && kind === "monsters") assert.equal(translatedAbilities, 912);
+  if (hasPack && kind === "monsters") assert.equal(translatedAbilities, 1472);
 }
 
 if (hasPack) {
