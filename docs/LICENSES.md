@@ -156,10 +156,13 @@ carries Wizards' attribution statement in English after the Chinese:
 
 The interface's own Chinese (`src/lib/i18n/zh.json`) began as the same
 contributor's translation and was corrected by a machine pass. The additional
-tour, waiting, interface, map catalogue, route error and starter adventure
-translations were generated from the project's English text with AI assistance
-and have not been fully reviewed by a human translator. These texts are under
-the project's own license.
+tour, waiting, interface, map catalogue, route error, starter adventure,
+character builder, class feature, subclass, option and combat translations,
+including the resource guidance in `src/lib/content/names-zh.json`, were
+generated from the project's English text with AI assistance and have not
+been fully reviewed by a human translator. The project's original text is
+under its own license. The attribution and license above apply to translated
+SRD 5.1 material.
 
 The Turkish edition (`src/lib/rulebook/srd-5.1-tr.json`) translates the
 bundled English SRD 5.1 (Wizards of the Coast publishes no Turkish SRD 5.1).
