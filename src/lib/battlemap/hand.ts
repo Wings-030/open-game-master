@@ -9,6 +9,7 @@
 import { actionCards } from "@/lib/battlemap/hand-actions";
 import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
+import { contentName } from "@/lib/content/names";
 import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -122,7 +123,7 @@ function weaponRange(profile: AttackProfile, t: T = enT): string {
   return profile.ranged ? span : t("{reach} ft / {span}", { reach: reachFt, span });
 }
 
-function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions, t: T = enT): HandCard[] {
+function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions, t: T, locale: Locale): HandCard[] {
   const tp = pluralOf(t);
   const derived = computeSheetDerived(sheet);
   const profs = sheet.proficiencies.weapons;
@@ -215,7 +216,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     if (offHand) {
       notes.push(
         t("Off-hand attack, your bonus action: the {name} in your other hand, after you take the Attack action with a {kind} weapon.", {
-          name,
+          name: contentName("items", name, locale),
           kind: dualWielder ? t("one-handed melee") : t("light melee"),
         }),
       );
@@ -223,7 +224,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     // Which weapon is out, on the card itself (held-default.ts): a player
     // could not tell, and asked for one they thought was drawn.
     const wield = natural ? undefined : wieldOf(sheet, name);
-    if (wield === "stowed") notes.push(guessDrawNote(sheet, name) ?? t("Packed away: the attack draws it with your free object interaction."));
+    if (wield === "stowed") notes.push(guessDrawNote(sheet, name, t, locale) ?? t("Packed away: the attack draws it with your free object interaction."));
     // Thirsting Blade's second swing is the pact weapon's alone, and the
     // engine counts it only once the turn has a budget.
     const pact = srd !== null && !natural && isPactWeapon(sheet, name, !profile.ranged);
@@ -242,7 +243,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       ? attackDamageLine({ sheet, turn, profile, riders, kind: "weapon", atRange: true }, t).damage
       : null;
     const thrownDamage = thrown && thrown !== damage ? thrown : null;
-    if (thrownDamage) notes.push(`Thrown at range: ${thrownDamage}, without the melee bonuses.`);
+    if (thrownDamage) notes.push(t("Thrown at range: {damage}, without the melee bonuses.", { damage: thrownDamage }));
     if (shillelagh) notes.push(`${shillelagh.note}.`);
     if (hexed) notes.push(`${hexed.note}.`);
     notes.push(...profile.riderNotes.map((note) => `${note}.`));
@@ -260,7 +261,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     const card: HandCard = {
       ...base,
       id: `${offHand ? "offhand" : "attack"}:${textKey(name)}`,
-      name: offHand ? t("Off-hand {name}", { name }) : name,
+      name: offHand ? t("Off-hand {name}", { name: contentName("items", name, locale) }) : name,
       cost: offHand ? "bonus" : "action",
       ...attackReach(profile, t),
       range: weaponRange(profile, t),
@@ -294,7 +295,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     const hands = held
       ? handsRuling({ who: sheet.name, weapon: name, properties: held.properties ?? [], lance: false, mounted: false, twoHandedAsked: false, shieldName })
       : null;
-    const handsGate: Gate = hands && "error" in hands ? { reason: handsRulingReason(hands.error, name, sheet.name, shieldName, t), spent: false } : null;
+    const handsGate: Gate = hands && "error" in hands ? { reason: handsRulingReason(hands.error, name, sheet.name, shieldName, t, locale), spent: false } : null;
     if (offHand) {
       // The engine's own rule (attack-rules.ts offHandProblem): the swing is
       // earned by the Attack action's weapon, not by any attack, so a rapier
@@ -315,7 +316,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
         shieldName,
       });
       const opened: Gate = rule
-        ? { reason: offHandProblemReason(rule.error, name, sheet.name, shieldName, dualWielder, t), spent: false }
+        ? { reason: offHandProblemReason(rule.error, name, sheet.name, shieldName, dualWielder, t, locale), spent: false }
         : null;
       return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t), opened, undrawnGate(sheet, turn, name, t));
     }
@@ -742,7 +743,7 @@ function darkBound(card: HandCard, board: HandOptions["board"]): HandCard {
 // feature resources' names and guidance, class-resources-fr.ts).
 export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, options: HandOptions = {}, t: T = enT, locale: Locale = "en"): HandCard[] {
   const riders = combatRiders(sheet);
-  const attacks = attackCards(sheet, turn, riders, options, t);
+  const attacks = attackCards(sheet, turn, riders, options, t, locale);
   // A spell cast through a weapon shows that weapon's swing (hand-weapon-spell.ts).
   const swung = (card: HandCard) => throughWeapon(card, sheet, attacks, t);
   const spells = spellCards(sheet, turn, riders, options, t, locale).map(swung);

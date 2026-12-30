@@ -30,6 +30,7 @@ import { nameChoice } from "@/lib/srd/feature-names";
 import { affinityCastType } from "@/lib/srd/dragon-ancestor";
 import { heldAtWill, rechargeOf, resourceLevel, type ResourceDef, resourceName, sheetResourceDef } from "@/lib/srd/class-resources";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
+import { contentName } from "@/lib/content/names";
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { psionicOptions } from "@/lib/dm/option-costs";
@@ -412,12 +413,10 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     notes.push(t("Beam connected: free at its target. Others: new casting, beam ends."));
   }
   if (fact.concentration && sheet.concentratingOn && textKey(sheet.concentratingOn) !== textKey(name)) {
-    notes.push(t("Ends your concentration on {spell}.", { spell: sheet.concentratingOn }));
+    notes.push(t("Ends your concentration on {spell}.", { spell: contentName("spells", sheet.concentratingOn, locale) }));
   }
   // A note the model reads too: its tool directions are not the player's
-  // (src/lib/language/player-text.ts). The player's part goes through t() so
-  // a catalog can carry it; none does yet, so it reads in English until a
-  // translation pass covers the spell notes (issue #1499).
+  // (src/lib/language/player-text.ts). Only the player-facing note is translated.
   // A die that follows the target (Toll the Dead, issue 1539): the card is
   // drawn before a target is picked, so it shows the plain dice and says
   // what a hurt creature takes; the engine rolls the right one. So with the
@@ -469,7 +468,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
         : slotPlan(sheet, name, facts, fact.level)
       : null;
   const asAttack = !stored && !beam && holdsCantripAttack(sheet);
-  if (asAttack && fact.level === 0 && cost === "action") notes.push("Extra Attack: this cantrip can take the place of one attack of your Attack action.");
+  if (asAttack && fact.level === 0 && cost === "action") notes.push(t("Extra Attack: this cantrip can take the place of one attack of your Attack action."));
   const charge = turnCharge({
     who: sheet.name,
     // Not a casting: charged as cast-repeat.ts charges it.
@@ -877,7 +876,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
       range: (effect.kind === "aoe" || effect.kind === "enemy_save") && effect.rangeFt ? t("{feet} ft", { feet: effect.rangeFt }) : target === "self" || target === "none" ? t("Self", { context: "table.hand.range.self" }) : "",
       dice,
       roll: save ? t("no attack") : t("no roll", { context: "table.hand.roll.none" }),
-      rules: guidance.split(". ")[0].replace(/\.?$/, "."),
+      rules: guidance.match(/^[^。]*。/)?.[0] ?? guidance.split(". ")[0].replace(/\.?$/, "."),
       description: guidance,
       resource: def.atWill ? "" : t("Uses {left}/{max}", { left, max: state.max }),
       condition,

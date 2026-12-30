@@ -11,6 +11,7 @@
 // Each pattern below is the engine's sentence with its names as captures;
 // the spell, the armor and the condition named in it read through the name
 // tables too. Pure and database-free.
+import { hasMessage } from "@/lib/i18n/translate";
 import { contentName } from "@/lib/content/names";
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import type { Locale } from "@/lib/messages-logic";
@@ -98,6 +99,24 @@ const REFUSALS: Refusal[] = [
 // A cast guard refusal as the reader reads it; any other text unchanged.
 export function castRefusalLine(error: string, t: T, locale: Locale): string {
   if (!error || locale === "en") return error;
+  // Preserve the guard's exact wording in catalogs without this template.
+  // A component description can be a custom phrase, so only translate known ones.
+  const missing = "{spell} has a material component{detail}: {name} needs a component pouch or {focus} to cast it, and carries neither. Add one to the sheet. Nothing was spent.";
+  if (hasMessage(locale, missing)) {
+    const match = /^(.+) has a material component(?: \((.+)\))?: (.+) needs a component pouch or (.+) to cast it, and carries neither\. Add one to the sheet\. Nothing was spent\.$/.exec(error);
+    if (match) {
+      const [, spell, material, name, focus] = match;
+      const choices = focus.split(" or ");
+      if (choices.every((item) => hasMessage(locale, item))) {
+        return t(missing, {
+          spell: contentName("spells", spell, locale),
+          detail: material ? t(" ({component})", { component: t(material) }) : "",
+          name,
+          focus: choices.map((item) => t(item)).reduce((first, second) => t("{first} or {second}", { first, second })),
+        });
+      }
+    }
+  }
   const words: Words = {
     t,
     spell: (name) => contentName("spells", name, locale),

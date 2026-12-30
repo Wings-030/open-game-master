@@ -174,20 +174,6 @@
       "That change predates undo support.",
       "That change was already undone."
     ],
-    "app/api/campaigns/[campaignId]/battle-map/move/route.ts": [
-      "Dragging a grappled creature halves {…}'s speed: that move costs {…} feet and {…} are left this turn.",
-      "It is {…}'s turn to move.",
-      "Moving carefully at half speed doubles every square: that move costs {…} feet and {…} are left this turn.",
-      "The door there is locked.",
-      "There is no room beside ({…},{…}) to set down the creature {…} drags. Choose another square.",
-      "You are prone: standing costs half your speed and every foot crawled costs one extra. You cannot reach that tile this turn.",
-      "You cannot move while {…} holds you (speed 0).",
-      "You cannot reach that tile this turn.",
-      "another combatant",
-      "exhaustion level {…}",
-      "{…} is not grappling anyone on the board, so there is nothing to drag. Move without dragging.",
-      "{…} is prone; they stand up before dragging anyone."
-    ],
     "app/api/campaigns/[campaignId]/discord/route.ts": [
       "Only a campaign posts to Discord, not a workshop or a test fight.",
       "Only a person at the table can change the campaign's Discord channel.",
@@ -545,18 +531,6 @@
       "There is nothing to add in that text.",
       "This server cannot turn speech into text yet. An admin can install the built-in engine under Admin > Speech. You can still paste a transcript or write notes."
     ],
-    "app/api/campaigns/[campaignId]/sheet/hand/route.ts": [
-      "Could not save the hand.",
-      "Say which cards stay in the hand.",
-      "That is not one of your characters."
-    ],
-    "app/api/campaigns/[campaignId]/sheet/level-up/route.ts": [
-      "That character id is not valid.",
-      "That class id is too long.",
-      "That is not one of your characters at this table.",
-      "That subclass name is too long.",
-      "You have no character in this campaign."
-    ],
     "app/api/campaigns/[campaignId]/sheet/pacts/route.ts": [
       "Could not save that.",
       "Pacts never approach a player at this table.",
@@ -571,20 +545,6 @@
       "That is not one of your characters.",
       "{…} has fallen."
     ],
-    "app/api/campaigns/[campaignId]/sheet/route.ts": [
-      "A level-up names the next level, {…}.",
-      "No character passes level 20.",
-      "Only a companion's portrait can be changed from here.",
-      "{…} is already level {…}. {…}"
-    ],
-    "app/api/campaigns/[campaignId]/sheet/spells/route.ts": [
-      "Character not found.",
-      "Invalid spell change.",
-      "The server failed to change that spell: {…}",
-      "You have no character in this campaign.",
-      "{…} does not cast spells.",
-      "{…} has no such caster class."
-    ],
     "app/api/campaigns/[campaignId]/sheet/switch/route.ts": [
       "Say which character.",
       "That is not one of your characters.",
@@ -598,24 +558,6 @@
       "That is not one of your characters.",
       "This character is not linked to your library.",
       "You have no character in this campaign."
-    ],
-    "app/api/campaigns/[campaignId]/sheet/usage/route.ts": [
-      "Armor takes minutes to put on or take off, so {…} cannot change during a fight. A shield takes one action, and a weapon the free object interaction.",
-      "Ask the GM or the party lead if the count needs correcting.",
-      "Attuning to an item, or ending it, takes a short rest, so {…} cannot change during a fight.",
-      "Character not found.",
-      "Character not found.",
-      "Drawing, stowing or putting something on happens on {…}'s own turn.",
-      "Hit dice are spent at the end of a short rest, which the GM runs; ask the GM for a short rest and {…} spends them there.",
-      "Invalid adjustment.",
-      "None of those counters exist on this character.",
-      "Putting on or taking off a shield takes an action, so {…} can do it on their own turn.",
-      "Spell slots, hit dice and class features come back at rests, so a player can only mark them spent. {…}",
-      "You have no character in this campaign.",
-      "{…} does not carry one of those items.",
-      "{…} has no spell slots.",
-      "{…} is dead and cannot change what they wear or are attuned to.",
-      "{…} is dead and spends nothing. {…}"
     ],
     "app/api/campaigns/[campaignId]/shops/[shopId]/route.ts": [
       "No such shop.",
@@ -904,13 +846,6 @@
       "slain",
       "{…} ends"
     ],
-    "app/campaigns/[campaignId]/CharacterSheetDialog.tsx": [
-      "AC",
-      "Foretold rolls:",
-      "worn",
-      "· DC {…}",
-      "· {…} to hit"
-    ],
     "app/campaigns/[campaignId]/DeployOpeningDialog.tsx": [
       "Cancel",
       "Deploy",
@@ -960,32 +895,6 @@
     "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx": [
       "goblin x4 hobgoblin"
     ],
-    "app/campaigns/[campaignId]/LevelUpChangePick.tsx": [
-      "Change {…}",
-      "Give up {…}",
-      "Keep all",
-      "Keep {…}",
-      "Keep {…}",
-      "{…}: keep them all, or give one up for another",
-      "{…}: keep {…}, or change it with this level",
-      "{…}: keep {…}, or give it up for another"
-    ],
-    "app/campaigns/[campaignId]/LevelUpDialog.tsx": [
-      ": choose one level",
-      "Close",
-      "HP",
-      "HP",
-      "You cast it once without a spell slot, then again after a long rest. It does not count against your spells known.",
-      "a tool",
-      "grants",
-      "it",
-      "of your choice. Pick",
-      "them",
-      "warlock spell.",
-      "{…} is already chosen from the {…} list above. Untick it there to choose it here.",
-      "{…} tool proficiency",
-      "{…} tools"
-    ],
     "app/campaigns/[campaignId]/MapLayersPanel.tsx": [
       "GM"
     ],
@@ -1027,9 +936,6 @@
     "app/campaigns/[campaignId]/SubclassChoicePick.tsx": [
       "/1 chosen"
     ],
-    "app/characters/builder/LevelUpSheet.tsx": [
-      "to"
-    ],
     "app/characters/builder/RacialCantripPicker.tsx": [
       "cantrip",
       "cantrips"
@@ -1045,9 +951,6 @@
     ],
     "app/characters/builder/steps/BackgroundPanel.tsx": [
       "Skill"
-    ],
-    "app/characters/builder/steps/IdentityStep.tsx": [
-      "Thornwick Ashvale"
     ],
     "app/privacy/page.tsx": [
       "Cloudflare"
@@ -1357,30 +1260,8 @@
     "components/rulebook/RulebookContents.tsx": [
       "CC-BY-4.0"
     ],
-    "components/sheet/LoadBreakdown.tsx": [
-      "{…}{…} lb"
-    ],
-    "components/sheet/SheetGearRow.tsx": [
-      "Drawing or stowing a weapon happens on your own turn; it is not your turn.",
-      "Drawing or stowing a weapon takes your free object interaction, on your own turn.",
-      "Nobody has said which weapon is out yet, so the first change is free.",
-      "Putting something on or taking it off happens on your own turn; it is not your turn.",
-      "Putting something on or taking it off takes your free object interaction, on your own turn."
-    ],
     "components/sheet/SheetParts.tsx": [
       "Hit points"
-    ],
-    "components/sheet/SheetState.tsx": [
-      "Enter the bare die number{…}; your Constitution's {…} is added for you.",
-      "Roll {…} at your table and enter {…} below.",
-      "Roll {…}. Your assigned dice fill in on their own.",
-      "Your hit die roll",
-      "each die",
-      "it"
-    ],
-    "components/sheet/SpellBook.tsx": [
-      "Narrated",
-      "Partly by hand"
     ]
   }
 }

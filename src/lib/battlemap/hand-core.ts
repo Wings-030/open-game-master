@@ -11,7 +11,8 @@ import {
   type TurnBudget,
 } from "@/lib/dm/action-budget";
 import { canAct, type ActKind, type ActingEncounter, type CannotActReason } from "@/lib/dm/can-act";
-import { translate } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
+import { contentName } from "@/lib/content/names";
 import type { OrderEntry } from "@/lib/db/encounters";
 import type { IconRef } from "@/lib/icons";
 import type { SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
@@ -716,13 +717,13 @@ export function waitingHand(sheet: CharacterSheet, turn: HandTurn, t: T = enT): 
 // exactly and carried into the reader's words. Mapping: the needs-both-hands
 // refusal → table.hand.gate.needsBothHands. Any other wording keeps the
 // engine's English.
-export function handsRulingReason(error: string, weapon: string, who: string, shieldName: string | null, t: T): string {
+export function handsRulingReason(error: string, weapon: string, who: string, shieldName: string | null, t: T, locale: Locale = "en"): string {
   if (
     shieldName &&
     error ===
       `${weapon} needs both hands, and ${who} has ${shieldName} on one arm. They put the shield away first (unequip it on the sheet) or attack with a one-handed weapon.`
   ) {
-    return t("{weapon} needs both hands, and {name} has {shield} on one arm. They put the shield away first (unequip it on the sheet) or attack with a one-handed weapon.", { weapon, name: who, shield: shieldName });
+    return t("{weapon} needs both hands, and {name} has {shield} on one arm. They put the shield away first (unequip it on the sheet) or attack with a one-handed weapon.", { weapon: contentName("items", weapon, locale), name: who, shield: contentName("items", shieldName, locale) });
   }
   return error;
 }
@@ -739,7 +740,7 @@ export function handsRulingReason(error: string, weapon: string, who: string, sh
 //   earned by a light swing            → table.hand.attack.offhandEarned
 // The noun phrases live under table.hand.attack.offhand.word.*; the rest of
 // the sentence keys around them.
-export function offHandProblemReason(error: string, weapon: string, who: string, shieldName: string | null, dualWielder: boolean, t: T): string {
+export function offHandProblemReason(error: string, weapon: string, who: string, shieldName: string | null, dualWielder: boolean, t: T, locale: Locale = "en"): string {
   const word = {
     weapon: t("weapon", { context: "table.hand.attack.offhand.word.weapon" }),
     light: t("light weapon"),
@@ -749,13 +750,13 @@ export function offHandProblemReason(error: string, weapon: string, who: string,
     earnedLight: t("a light melee weapon"),
   };
   if (dualWielder && error === `The off-hand attack of two-weapon fighting is made with a melee weapon held in one hand, and ${weapon} is not one. Dual Wielder lifts the need for a light weapon, not for a one-handed one.`) {
-    return t("The off-hand attack of two-weapon fighting is made with a melee weapon held in one hand, and {weapon} is not one. Dual Wielder lifts the need for a light weapon, not for a one-handed one.", { weapon });
+    return t("The off-hand attack of two-weapon fighting is made with a melee weapon held in one hand, and {weapon} is not one. Dual Wielder lifts the need for a light weapon, not for a one-handed one.", { weapon: contentName("items", weapon, locale) });
   }
   if (error === `The off-hand attack of two-weapon fighting is made with a light melee weapon, and ${weapon} is not one. ${who} can make it with a dagger, shortsword, handaxe or another light weapon.`) {
-    return t("The off-hand attack of two-weapon fighting is made with a light melee weapon, and {weapon} is not one. {name} can make it with a dagger, shortsword, handaxe or another light weapon.", { weapon, name: who });
+    return t("The off-hand attack of two-weapon fighting is made with a light melee weapon, and {weapon} is not one. {name} can make it with a dagger, shortsword, handaxe or another light weapon.", { weapon: contentName("items", weapon, locale), name: who });
   }
   if (shieldName && error === `${who} has ${shieldName} in their other hand, so there is no second weapon to strike with. Two-weapon fighting needs a ${dualWielder ? "weapon" : "light weapon"} in each hand.`) {
-    return t("{name} has {shield} in their other hand, so there is no second weapon to strike with. Two-weapon fighting needs a {word} in each hand.", { name: who, shield: shieldName, word: dualWielder ? word.weapon : word.light });
+    return t("{name} has {shield} in their other hand, so there is no second weapon to strike with. Two-weapon fighting needs a {word} in each hand.", { name: who, shield: contentName("items", shieldName, locale), word: dualWielder ? word.weapon : word.light });
   }
   if (error === (dualWielder
     ? `Two-weapon fighting needs a one-handed melee weapon in each hand, and ${who} carries only one.`

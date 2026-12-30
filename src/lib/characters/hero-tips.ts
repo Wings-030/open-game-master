@@ -9,6 +9,8 @@
 // Hand's own cards), the skill's and the ability's names following the
 // locale through skillLabel and the sheet's own keys. Pure and
 // database-free; scripts/test-hero-tips.mjs drives it.
+import { hasMessage } from "@/lib/i18n/translate";
+import { cardDisplayName } from "@/lib/battlemap/hand-display";
 import { carriedWeapons, deriveHand, FRESH_TURN, SAVE_LABEL, type HandCard, type SpellFact } from "@/lib/battlemap/hand";
 import type { CharacterSheet, CreateSheetInput } from "@/lib/schemas/sheet";
 import { computeSheetDerived, skillLabel, SRD_SKILLS, formatModifier } from "@/lib/srd";
@@ -202,7 +204,7 @@ function averageOf(expression: string | null): number {
   return total;
 }
 
-function attackTip(card: HandCard, sheet: CharacterSheet, t: T = enT): HeroTip {
+function attackTip(card: HandCard, sheet: CharacterSheet, t: T, locale: Locale): HeroTip {
   // Sneak Attack is the limit worth knowing beside a swing, when the attack
   // engine says this weapon can carry it (a finesse or ranged weapon).
   const riders = combatRiders(sheet);
@@ -212,12 +214,19 @@ function attackTip(card: HandCard, sheet: CharacterSheet, t: T = enT): HeroTip {
     weapon &&
     weaponAttackProfile(computeSheetDerived(sheet), sheet.proficiencies.weapons, { displayName: weapon.name, srd: weapon.srd, unarmed: false }, { riders })
       .sneakEligible;
+  const name = cardDisplayName(card, locale);
+  const hit = card.roll || t("{bonus} to hit", { bonus: formatModifier(card.toHit ?? 0) });
+  const damage = damageOf(card);
+  const sentence = card.melee ? "Swing your {name}: {hit}, {damage}" : "Shoot your {name}: {hit}, {damage}";
   return {
     kind: "attack",
-    text: t("{lead}: {detail}", {
-      lead: t(card.melee ? "Swing your {name}" : "Shoot your {name}", { name: card.name }),
-      detail: `${card.roll || t("{bonus} to hit", { bonus: formatModifier(card.toHit ?? 0) })}, ${damageOf(card)}`,
-    }),
+    // Keep the existing translations until a reader has the whole sentence.
+    text: hasMessage(locale, sentence)
+      ? t(sentence, { name, hit, damage })
+      : t("{lead}: {detail}", {
+          lead: t(card.melee ? "Swing your {name}" : "Shoot your {name}", { name }),
+          detail: hit + ", " + damage,
+        }),
     note: sneak ? t("Sneak Attack: +{dice}d6 once a turn, when you have advantage or an ally is beside the target", { dice: riders.sneakAttackDice }) : "",
     icon: card.icon,
   };
@@ -246,7 +255,10 @@ function spellEffect(card: HandCard, t: T = enT): string {
     const save = SAVE_ABBR_KEY[code] ? t(SAVE_ABBR_KEY[code]) : code;
     return card.damage ? t("{save} save DC {dc}, {damage}", { save, dc: card.save.dc, damage: card.damage }) : card.dice;
   }
-  if (card.toHit !== null) return [t("{bonus} to hit", { bonus: formatModifier(card.toHit) }), card.damage].filter(Boolean).join(", ");
+  if (card.toHit !== null) {
+    const hit = t("{bonus} to hit", { bonus: formatModifier(card.toHit) });
+    return card.damage ? t("{hit}, {damage}", { hit, damage: card.damage }) : hit;
+  }
   return card.damage ? t("{damage}, it always hits", { damage: card.damage }) : "";
 }
 
@@ -271,7 +283,7 @@ function spellTip(card: HandCard, sheet: CharacterSheet, t: T = enT, locale: Loc
   } else if (slotLevel === null) {
     note = t("A cantrip: no slot, cast it as often as you like");
   }
-  const cast = `${t("Cast {name}", { name: card.name, context: "tips.spell.cast" })}${how}`;
+  const cast = `${t("Cast {name}", { name: cardDisplayName(card, locale), context: "tips.spell.cast" })}${how}`;
   return { kind: "spell", text: what ? t("{cast}: {detail}", { cast, detail: what }) : cast, note, icon: cardIcon(card) };
 }
 
@@ -358,7 +370,7 @@ function skillTip(skill: { id: string; name: string; bonus: number }, t: T = enT
 // reader's language, English by default) and the skill's names follow
 // `locale`.
 export function threeThingsToTry(sheet: CharacterSheet, spells: Record<string, SpellFact> = {}, t: T = enT, locale: Locale = "en"): HeroTip[] {
-  const cards = deriveHand(sheet, FRESH_TURN, { spells });
+  const cards = deriveHand(sheet, FRESH_TURN, { spells }, t, locale);
   const tips: HeroTip[] = [];
   const attack = bestAttack(cards, sheet);
   const spell = bestSpell(cards);
@@ -366,9 +378,9 @@ export function threeThingsToTry(sheet: CharacterSheet, spells: Record<string, S
   const skills = bestSkills(sheet, locale);
   // A caster whose cantrip out-hits the weapon they carry leads with the spell.
   if (spell && attack && sheet.spellcasting && (computeSheetDerived(sheet).spellAttack ?? -99) > (attack.toHit ?? 0)) {
-    tips.push(spellTip(spell, sheet, t, locale), attackTip(attack, sheet, t));
+    tips.push(spellTip(spell, sheet, t, locale), attackTip(attack, sheet, t, locale));
   } else {
-    if (attack) tips.push(attackTip(attack, sheet, t));
+    if (attack) tips.push(attackTip(attack, sheet, t, locale));
     if (spell) tips.push(spellTip(spell, sheet, t, locale));
   }
   if (feature && tips.length < 3) tips.push(featureTip(feature, t));

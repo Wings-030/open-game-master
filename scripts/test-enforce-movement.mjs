@@ -37,11 +37,12 @@ const runnerUser = { id: runner.userId };
 const friendUser = { id: friend.userId };
 
 const moveRoute = await world.route("campaigns/[campaignId]/battle-map/move");
-async function walk(user, x, y) {
+async function walk(user, x, y, locale = "en") {
   world.signIn(user);
   const response = await moveRoute.POST(
     new Request(`http://odm.test/api/campaigns/${world.campaignId}/battle-map/move`, {
       method: "POST",
+      headers: { "X-Odm-Locale": locale },
       body: JSON.stringify({ x, y }),
     }),
     { params: Promise.resolve({ campaignId: world.campaignId }) },
@@ -76,6 +77,11 @@ await test("speed is spent square by square and the rest is refused", async () =
   // Three squares left: four is one too many.
   const tooFar = await walk(runnerUser, 9, 2);
   assert.ok(tooFar.status >= 400);
+  assert.equal(tooFar.body.error, "You cannot reach that tile this turn.");
+  const zh = await walk(runnerUser, 9, 2, "zh");
+  assert.equal(zh.status, tooFar.status);
+  assert.equal(zh.body.error, "本回合无法到达该格。");
+  assert.equal((await walk(runnerUser, 9, 2)).body.error, tooFar.body.error);
   assert.deepEqual(at(runner.id), [5, 2]);
   assert.equal(kit.token(runner.id).movedThisRound, 3);
   assert.equal((await walk(runnerUser, 8, 2)).status, 200);

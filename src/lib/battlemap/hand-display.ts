@@ -54,6 +54,7 @@ const CONDITION_WORD: Record<string, string> = {
   "fighting spirit": "fighting spirit",
   flying: "flying",
   "form of dread": "form of dread",
+  "hexblade's curse": "hexblade's curse",
   "giant's might": "giant's might",
   "manifest mind": "manifest mind",
   "mantle of majesty": "mantle of majesty",
@@ -240,7 +241,7 @@ export function chipName(name: string, locale: Locale): string {
 // lines' own names (sheet equipment), so they read the item tables — a
 // carried Shield is the armor row, a Longsword the weapon row, a Potion of
 // healing the gear row; a name no table carries (a magic item's engraving,
-// a natural weapon, "Unarmed strike") stays as it was spelled.
+// a natural weapon) stays as it was spelled.
 export function cardDisplayName(card: HandCard, locale: Locale): string {
   if ((locale !== "fr" && !readsHandNames(locale)) || !card.name) {
     return card.name;
@@ -258,6 +259,7 @@ export function cardDisplayName(card: HandCard, locale: Locale): string {
   if (id.startsWith("rider:")) {
     return contentName("feats", card.name, locale);
   }
+  if (id === "attack:unarmed strike" && card.icon.key === "unarmed-strike") return translate(locale, "Unarmed strike");
   if (id.startsWith("attack:") || id.startsWith("offhand:")) {
     return contentName("items", card.name, locale);
   }

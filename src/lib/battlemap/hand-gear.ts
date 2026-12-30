@@ -11,7 +11,8 @@
 // Dismounting costs half the rider's speed.
 //
 // Pure and database-free: scripts/test-hand-gear.mjs drives it.
-import { translate } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
@@ -499,12 +500,14 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
 
 // What playing a packed weapon's card does while the hands are still the
 // engine's guess: the words for the card, or null when the normal draw holds.
-export function guessDrawNote(sheet: CharacterSheet, weapon: string): string | null {
+export function guessDrawNote(sheet: CharacterSheet, weapon: string, t: T = enT, locale: Locale = "en"): string | null {
   const row = sheet.equipment.find((item) => textKey(item.name) === textKey(weapon));
   const guessed = row && row.equipped !== true ? guessedRehand(sheet.equipment, row) : null;
   if (!row || !guessed) return null;
-  const away = guessed.putAway.length ? `puts away ${guessed.putAway.join(" and ")} and ` : "";
-  return `Packed away: playing it ${away}takes it up, free this once, as nobody has said which weapon is out.`;
+  const label = (name: string) => carriedItemLabel(sheet.equipment.find((item) => item.name === name) ?? { name }, locale);
+  return guessed.putAway.length
+    ? t("Packed away: playing it puts away {items} and takes it up, free this once, as nobody has said which weapon is out.", { items: guessed.putAway.map(label).join(t(" and ")) })
+    : t("Packed away: playing it takes it up, free this once, as nobody has said which weapon is out.");
 }
 
 // Where a carried weapon is, for its attack card: in hand, or packed away

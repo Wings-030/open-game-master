@@ -19,7 +19,7 @@ async function test(name, fn) {
 }
 
 const { freshPlaySheet, threeThingsToTry, revealLine, afterFirstSave } = await import("../src/lib/characters/hero-tips.ts");
-const { skillLabel } = await import("../src/lib/srd/index.ts");
+const { ALL_CLASSES, skillLabel } = await import("../src/lib/srd/index.ts");
 
 const base = {
   subclass: "", alignment: "", gender: "", appearance: "", speed: 30, classes: [], hitDicePools: null,
@@ -227,6 +227,98 @@ await test("localized skill names use canonical IDs and keep the fallback", asyn
   assert.equal(skillLabel("animal_handling", "en"), "Animal Handling");
   assert.equal(skillLabel("animal_handling", "fr"), "Dressage");
   assert.equal(skillLabel("custom_skill", "de"), "custom_skill");
+});
+
+const { loadCatalog } = await import("../src/lib/i18n/catalog-loader.ts");
+const { translate } = await import("../src/lib/messages-logic.ts");
+const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+const { cardDisplayName } = await import("../src/lib/battlemap/hand-display.ts");
+const warlock = { ...wizard, sheet: {
+  ...wizard.sheet, race: "half-elf", class: "warlock", subclass: "The Hexblade",
+  abilities: { ...wizard.sheet.abilities, cha: 16 }, equipment: pack("Light Crossbow", "Crossbow Bolts", "Component Pouch"),
+  proficiencies: { ...wizard.sheet.proficiencies, weapons: ["simple"] },
+  features: [{ name: "Hexblade's Curse", source: "subclass" }],
+  spellcasting: { ability: "cha", slots: {}, pact: { level: 1, max: 1, used: 0 }, known: ["Hex"], prepared: [], cantrips: ["Eldritch Blast"] },
+} };
+const reader = (locale) => Object.assign((key, vars) => translate(locale, key, vars), { locale });
+const { castRefusalLine } = await import("../src/lib/battlemap/cast-refusal-words.ts");
+const { slotPlan } = await import("../src/lib/dm/cast-rules.ts");
+const { refillResources } = await import("../src/lib/srd/resource-refills.ts");
+
+await test("localizing a first turn keeps attack, spell, healing and resource actions intact", async () => {
+  const locales = ["en", "fr", "de", "es", "ru", "tr"];
+  for (const locale of locales) await loadCatalog(locale);
+  const sheets = [warlock, fighter, cleric].map(freshPlaySheet);
+  const snapshot = structuredClone(sheets);
+  const deal = (sheet, locale) => deriveHand(sheet, FRESH_TURN, { spells: FACTS }, reader(locale), locale);
+  const tips = (locale) => sheets.map((sheet) => threeThingsToTry(sheet, FACTS, reader(locale), locale));
+  const before = locales.map(tips);
+  await loadCatalog("zh");
+  assert.deepEqual(locales.map(tips), before);
+  const actions = (sheet, locale) => deal(sheet, locale)
+    .filter(({ intent }) => ["attack", "feature", "spell"].includes(intent.card))
+    .map(({ id, intent, target, cost, rangeFt, toHit, damage, save, pool, disabled }) =>
+      ({ id, intent, target, cost, rangeFt, toHit, damage, save, pool, disabled: Boolean(disabled) }));
+  for (const sheet of sheets) {
+    const expected = actions(sheet, "en");
+    for (const locale of [...locales, "zh"]) assert.deepEqual(actions(sheet, locale), expected, locale);
+  }
+
+  const [pact, melee, healing] = tips("zh");
+  assert.equal(pact[1].text, "用轻弩射击，命中加值 +4，伤害 1d8+2");
+  assert.match(pact[0].note, /契约法术位.*短休/);
+  assert.match(melee[0].text, /长剑.*\+5.*1d8\+5/);
+  assert.match(melee[1].text, /回气.*附赠动作.*1d10\+1/);
+  assert.match(healing[0].text, /治愈真言.*附赠动作.*治疗 1d4\+3/);
+  assert.match(healing[0].note, /长休/);
+  const t = reader("zh");
+  const card = (sheet, id) => deal(sheet, "zh").find((entry) => entry.id === id);
+  const blast = card(sheets[0], "spell:eldritch blast");
+  assert.equal(cardDisplayName(blast, "zh"), "魔能爆");
+  assert.equal(blast.target, "enemy");
+  assert.match(blast.rules, /1d10 力场/);
+  assert.equal(slotPlan(sheets[0], blast.intent.spell, null, blast.intent.slotLevel).kind, "none");
+  const curse = card(sheets[0], "feature:sub_hexblades_curse");
+  assert.equal(curse.intent.resourceId, "Hexblade's Curse");
+  assert.equal(curse.target, "enemy");
+  assert.match(curse.dice, /咒剑诅咒/);
+  assert.match(curse.description, /30 尺.*19.*20/);
+  const spell = card(sheets[0], "spell:hex");
+  assert.equal(spell.disabled, null);
+  const slot = slotPlan(sheets[0], spell.intent.spell, null, spell.intent.slotLevel);
+  assert.deepEqual(slot, { kind: "pact", level: 1, state: { max: 1, used: 1 } });
+  const spent = structuredClone(sheets[0]);
+  spent.spellcasting.pact.used = slot.state.used;
+  spent.resources[curse.pool].used += 1;
+  assert.match(castRefusalLine(card(spent, spell.id).disabled, t, "zh"), /脆弱诅咒.*短休/);
+  assert.match(card(spent, curse.id).disabled, /咒剑诅咒.*休息/);
+  assert.deepEqual(refillResources(spent.resources, "short", spent), sheets[0].resources);
+  const barbarian = freshPlaySheet({ ...fighter, sheet: { ...fighter.sheet, class: "barbarian", features: [{ name: "Rage", source: "class" }] } });
+  const rage = card(barbarian, "feature:rage");
+  assert.equal(rage.engineName, "Rage");
+  assert.equal(rage.rules, rage.description.split("。")[0] + "。");
+  assert.ok(rage.description.length > rage.rules.length);
+  const noFocus = { ...sheets[0], equipment: [] };
+  assert.match(castRefusalLine(card(noFocus, spell.id).disabled, t, "zh"), /脆弱诅咒.*材料包.*奥术法器.*没有消耗/);
+  assert.match(card(sheets[1], "attack:light crossbow").disabled, /轻弩.*盾牌/);
+  assert.equal(cardDisplayName(card(noFocus, "attack:unarmed strike"), "zh"), "徒手打击");
+  assert.equal(cardDisplayName({ ...blast, id: "attack:moon needle", name: "Moon Needle" }, "zh"), "Moon Needle");
+  assert.deepEqual(sheets, snapshot);
+});
+
+await test("a standard crossbow loadout has three Chinese suggestions for each built-in class", () => {
+  for (const { id } of ALL_CLASSES) {
+    const sheet = freshPlaySheet({ ...fighter, sheet: {
+      ...fighter.sheet, class: id, features: [], equipment: pack("Light Crossbow", "Crossbow Bolts"),
+    } });
+    const tips = threeThingsToTry(sheet, {}, reader("zh"), "zh");
+    assert.equal(tips.length, 3, id);
+    for (const { text, note } of tips) {
+      assert.match(text, /\p{Script=Han}/u, id);
+      assert.doesNotMatch(text + note, /[A-Za-z]{2,}/, id + " " + text);
+    }
+  }
+  console.log(ALL_CLASSES.length + " built-in classes");
 });
 
 console.log(`${passed} hero page checks passed`);

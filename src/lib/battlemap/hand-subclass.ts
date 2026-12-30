@@ -7,6 +7,7 @@
 // offered for a spend use_resource would refuse for want of the feature.
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
+import { conditionWord } from "@/lib/battlemap/hand-display";
 import { hasMessage, type Locale } from "@/lib/i18n/translate";
 import { attunedItems } from "@/lib/dm/soul-of-artifice";
 import { SNEAK_HIT, WEAPON_HIT } from "@/lib/dm/action-budget";
@@ -171,10 +172,12 @@ function reachOf(does: SpendDoes, t: T = enT): string {
 
 function linesOf(does: SpendDoes, t: T = enT): { dice: string; condition: string } {
   switch (does.kind) {
-    case "buff":
-      // A buff with variants names none on its face: the player picks.
+    case "buff": {
+      // The applied condition stays in the engine's words. Only the card face is read aloud.
       if (does.variants) return { dice: "", condition: "" };
-      return { dice: typeof does.condition === "string" ? does.condition : does.condition[0]?.[1] ?? "", condition: typeof does.condition === "string" ? does.condition : "" };
+      const effect = typeof does.condition === "string" ? does.condition : does.condition[0]?.[1] ?? "";
+      return { dice: conditionWord(effect, t, t.locale), condition: typeof does.condition === "string" ? does.condition : "" };
+    }
     case "save_effect":
     case "save_area":
     case "aoe_report":
@@ -285,7 +288,7 @@ function aimsOf(does: SpendDoes, level: number, mods: Record<string, number>, t:
         if (flame.kind !== "cauterizing") return [];
         const dice = resolveFormula(flame.formula, level, mods);
         return flame.mode === "heal"
-          ? [{ variant, label: "healing", target: "ally" as const, dice: `heals ${dice}`, heals: true }]
+          ? [{ variant, label: t("healing"), target: "ally" as const, dice: t("heals {dice}", { dice }), heals: true }]
           : [{ variant, label: flame.type, target: "enemy" as const, dice: `${dice} ${flame.type}`, heals: false }];
       });
     }
