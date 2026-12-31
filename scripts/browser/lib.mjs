@@ -451,7 +451,13 @@ export function pageHarness({ page, base, ids, app, viewport, outDir, tag, api }
       return touch && app ? locator.tap(at) : locator.click(at);
     },
     shot: (name, { animations = "allow" } = {}) =>
-      page.screenshot({ path: path.join(outDir, `${tag}-${name}.png`), fullPage: false, animations }).catch(() => {}),
+      page.screenshot({
+        path: path.join(outDir, `${tag}-${name}.png`),
+        fullPage: false,
+        animations,
+        // Published language screenshots need no account or connection fields.
+        mask: process.env.PHASE_F_BROWSER === "1" ? [page.locator("input, textarea, [contenteditable=true]")] : [],
+      }).catch(() => {}),
     // Where a shot of that name goes, for a clipped screenshot of one part.
     shotPath: (name) => path.join(outDir, `${tag}-${name}.png`),
     // Where the page is: the address bar on the server; in the app, whose

@@ -1,0 +1,11 @@
+name: Phase F Node environment
+description: Match Linux smoke and keep checkout credentials out of test processes
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: "24"
+        cache: npm
+    - shell: bash
+      run: npm ci

@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
+    inputs:
+      phase_f:
+        description: Run the fork's Chinese table acceptance instead of the dependency audit
+        type: boolean
+        default: false
   pull_request:
     paths:
       - package-lock.json
@@ -22,7 +27,14 @@ permissions:
   contents: read
 
 jobs:
+  # This path is already registered on the fork's default branch. GitHub
+  # loads the reusable workflow from the same commit as the selected ref.
+  acceptance:
+    if: github.event_name == 'workflow_dispatch' && inputs.phase_f && github.repository == 'Wings-030/open-game-master' && github.ref == 'refs/heads/feat/spacing-independent-text'
+    uses: ./.github/workflows/phase-f.yml
+
   audit:
+    if: github.event_name != 'workflow_dispatch' || !inputs.phase_f
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

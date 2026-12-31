@@ -1,0 +1,155 @@
+name: Chinese table acceptance
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  ONNXRUNTIME_NODE_INSTALL: skip
+  NEXT_TELEMETRY_DISABLED: "1"
+  NO_COLOR: "1"
+
+jobs:
+  tests:
+    name: Vitest (${{ matrix.shard }}/12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/phase-f-setup
+      # Keep the repository's reporters (including failAnEmptyRun). Each file
+      # is a plain Node suite, so Vitest counts files, not individual asserts.
+      - name: Run all suites in this shard
+        shell: bash
+        env:
+          NODE_OPTIONS: --import=${{ github.workspace }}/scripts/phase-f-offline.mjs
+        run: npm test -- --shard=${{ matrix.shard }}/12 --maxWorkers=3 2>&1 | tee "$RUNNER_TEMP/tests.log"
+      - name: Report suite counts
+        if: always()
+        run: grep -E 'Test Files|Duration|^ FAIL ' "$RUNNER_TEMP/tests.log" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vitest-${{ matrix.shard }}
+          path: ${{ runner.temp }}/tests.log
+          retention-days: 7
+
+  checks:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [ESLint, TypeScript, dead-code, name-lookups, text-comparisons, Chinese, languages-16]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/phase-f-setup
+      # Only the original sources, from the revision already merged here.
+      - uses: actions/checkout@v6
+        if: matrix.check == 'languages-16'
+        with:
+          ref: 1c0f539dcc4585891688cc0d71290c5bb37d8c45
+          path: .phase-f-base
+          sparse-checkout: |
+            src/lib
+            scripts/lib
+          persist-credentials: false
+      - name: Run ${{ matrix.check }}
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: |
+          exec > >(tee "$RUNNER_TEMP/check.log") 2>&1
+          case "${{ matrix.check }}" in
+            ESLint) npm run lint ;;
+            TypeScript) npx tsc --noEmit --incremental false ;;
+            dead-code)
+              # The package script chains tsc && knip. If tsc stops it, still
+              # show Knip diagnostics and keep the original failure.
+              npm run dead-code || { npx knip; exit 1; }
+              ;;
+            name-lookups|text-comparisons) node scripts/test-${{ matrix.check }}.mjs ;;
+            Chinese)
+              export NODE_OPTIONS="--import=$PWD/scripts/phase-f-offline.mjs"
+              suites=(scripts/test-{campaign-reducer,chinese-play,embedding-language,enforce-treasure,i18n-gettext,language,lore-selection,narration-tidy,server-language,settings-table-language,slotless-cast,spacing-independent-text,speech-delivery,starter,story-language,story-translation,stt-language,system-lines,table-language-calls,table-language-compat,table-language}.mjs)
+              for suite in "${suites[@]}"; do test -f "$suite"; done
+              npm test -- --maxWorkers=3 "${suites[@]}"
+              ;;
+            languages-16)
+              node scripts/phase-f-languages.mjs baseline .phase-f-base "$RUNNER_TEMP/reference.json"
+              node scripts/phase-f-languages.mjs compare . "$RUNNER_TEMP/reference.json"
+              ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.check }}
+          path: ${{ runner.temp }}/check.log
+          retention-days: 7
+
+  web:
+    name: Next.js build and Phase E web
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/phase-f-setup
+      - name: Next.js production build
+        id: build
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: npm run build 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Build summary
+        if: always()
+        run: |
+          echo "### Next.js production build · ${{ steps.build.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          grep -E 'Compiled successfully|Finished TypeScript|Generating static pages.*done|warnings? while building' "$RUNNER_TEMP/build.log" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: next-build
+          path: ${{ runner.temp }}/build.log
+          retention-days: 7
+      # Reuse this exact build on the same runner, without publishing .next.
+      - name: Install Chromium and system libraries
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        id: chromium
+        run: npx playwright-core install --with-deps chromium
+      - name: Run the language scenarios on the isolated server
+        if: "!cancelled() && steps.chromium.outcome == 'success'"
+        id: browser
+        env:
+          NODE_OPTIONS: --import=${{ github.workspace }}/scripts/phase-f-offline.mjs
+          PHASE_F_BROWSER: "1"
+        run: |
+          node scripts/browser/run.mjs --only server-language,embedding-language,story-language,interface-language,rulebook-language --out "$RUNNER_TEMP/world" > "$RUNNER_TEMP/browser.log" 2>&1
+      - name: Check all eleven results and prepare public evidence
+        if: "!cancelled() && steps.browser.outcome != 'skipped'"
+        run: |
+          printf '### Phase E web\n\n| Scenario | Result | ms |\n|---|---|---:|\n' >> "$GITHUB_STEP_SUMMARY"
+          node scripts/phase-f-report.mjs "$RUNNER_TEMP/world" "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@v4
+        if: "!cancelled() && steps.browser.outcome != 'skipped'"
+        with:
+          name: phase-e-web
+          path: |
+            ${{ runner.temp }}/evidence/report.json
+            ${{ runner.temp }}/evidence/*.png
+          if-no-files-found: error
+          retention-days: 14
