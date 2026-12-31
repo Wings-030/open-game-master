@@ -1,4 +1,5 @@
 name: dependency-audit
+run-name: ${{ inputs.phase_f && 'Phase F · Chinese table acceptance' || github.event.pull_request.title || github.event.head_commit.message || 'dependency-audit' }}
 
 # Every high or critical advisory npm reports needs a decision in
 # scripts/audit-exceptions.json (a reason and an expiry) or a fix

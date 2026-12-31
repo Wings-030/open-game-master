@@ -36,7 +36,7 @@ jobs:
       - name: Report suite counts
         if: always()
         run: grep -E 'Test Files|Duration|^ FAIL ' "$RUNNER_TEMP/tests.log" >> "$GITHUB_STEP_SUMMARY" || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: vitest-${{ matrix.shard }}
@@ -78,7 +78,10 @@ jobs:
             dead-code)
               # The package script chains tsc && knip. If tsc stops it, still
               # show Knip diagnostics and keep the original failure.
-              npm run dead-code || { npx knip; exit 1; }
+              if ! npm run dead-code 2>&1 | tee "$RUNNER_TEMP/dead-code.log"; then
+                if grep -q 'error TS[0-9]' "$RUNNER_TEMP/dead-code.log"; then npx knip; fi
+                exit 1
+              fi
               ;;
             name-lookups|text-comparisons) node scripts/test-${{ matrix.check }}.mjs ;;
             Chinese)
@@ -93,7 +96,7 @@ jobs:
               ;;
             *) exit 1 ;;
           esac
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ${{ matrix.check }}
@@ -120,7 +123,7 @@ jobs:
         run: |
           echo "### Next.js production build · ${{ steps.build.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           grep -E 'Compiled successfully|Finished TypeScript|Generating static pages.*done|warnings? while building' "$RUNNER_TEMP/build.log" >> "$GITHUB_STEP_SUMMARY" || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: next-build
@@ -144,7 +147,7 @@ jobs:
         run: |
           printf '### Phase E web\n\n| Scenario | Result | ms |\n|---|---|---:|\n' >> "$GITHUB_STEP_SUMMARY"
           node scripts/phase-f-report.mjs "$RUNNER_TEMP/world" "$RUNNER_TEMP/evidence"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: "!cancelled() && steps.browser.outcome != 'skipped'"
         with:
           name: phase-e-web
