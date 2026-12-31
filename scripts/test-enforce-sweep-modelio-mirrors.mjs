@@ -24,7 +24,7 @@
 //      scripts/test-enforce-sweep-dice-windows.mjs plays the same calls as
 //      whole turns with a Portent holder watching and sees each stop.
 //   E. SERVER_FEATURES (src/lib/capabilities.ts) against the screens: every
-//      flag is read by a hostOffers call somewhere under src/.
+//      flag is read by a hostOffers call or changes the language picker.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -245,10 +245,24 @@ for (const fight of [false, true]) {
   };
   walk(path.join(root, "src"));
   const text = files.filter((file) => !file.endsWith("capabilities.ts")).map((file) => fs.readFileSync(file, "utf8")).join("\n");
+  // LanguageSelect reads capabilities through a pure filter. A typed property
+  // declaration alone proves nothing: toggle the flag and check the actual list.
+  const { visibleTableLanguages } = await import("../src/lib/language/table-language-compat-logic.ts");
+  const picker = read("src/components/LanguageSelect.tsx");
   for (const flag of Object.keys(SERVER_FEATURES)) {
     rows += 1;
     await row(`flag:${flag}`, () => {
-      assert.ok(new RegExp(`["'\`]${flag}["'\`]`).test(text), `SERVER_FEATURES.${flag} is read by no screen under src/: a flag nobody asks about`);
+      const quoted = new RegExp(`["'\`]${flag}["'\`]`).test(text);
+      const pickerFlag = flag.endsWith("TableLanguage") && text.includes(`features?.${flag} === true`);
+      assert.ok(quoted || pickerFlag, `SERVER_FEATURES.${flag} is read by no screen under src/: a flag nobody asks about`);
+      if (pickerFlag) {
+        assert.match(picker, /visibleTableLanguages\(capabilities, value\)/);
+        const language = flag.slice(0, -"TableLanguage".length);
+        const offered = (enabled) => visibleTableLanguages({ features: { ...SERVER_FEATURES, [flag]: enabled } });
+        const enabled = offered(true);
+        assert.ok(enabled.includes(language), `${flag} must offer ${language}`);
+        assert.deepEqual(offered(false), enabled.filter((entry) => entry !== language), `${flag} must gate only ${language}`);
+      }
     });
   }
 }

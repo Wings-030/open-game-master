@@ -117,7 +117,17 @@ await test("F03: the creator keeps the campaign it made and sends only what fail
   const dialog = fs.readFileSync(new URL("../src/app/CreateCampaignDialog.tsx", import.meta.url), "utf8");
   // Made once: a campaign this dialog made is not made again.
   assert.match(dialog, /let campaignId = followUp\?\.campaignId \?\? null;/);
-  assert.match(dialog, /if \(!campaignId\) \{\s+const response = await fetch\("\/api\/campaigns"/);
+  // The capability probe and the safe draft belong inside the same guard
+  // as the POST. A retry must neither probe the host nor create a second table.
+  const creation = dialog.match(/if \(!campaignId\) \{([^]*?)const response = await fetch\("\/api\/campaigns", \{([^]*?)\n\s*\}\);/);
+  assert.ok(creation, "the campaign POST stays inside the first-attempt guard");
+  assert.equal(creation[1].trim().replace(/\s+/g, " "), [
+    'const caps = capabilitiesNow.current ?? (latest.current.tableLanguage === "chinese" ? await loadCapabilities() : null);',
+    "const submitDraft = { ...latest.current, tableLanguage: sanitizeTableLanguageForHost(latest.current.tableLanguage, caps) };",
+  ].join(" "));
+  assert.equal(dialog.match(/fetch\(\s*["']\/api\/campaigns["']/g)?.length, 1);
+  assert.match(creation[2], /method: "POST",/);
+  assert.match(creation[2], /body: JSON\.stringify\(campaignPayload\(submitDraft,/);
   // Not finished while something failed.
   assert.match(dialog, /if \(problems\.length\) \{\s+setFollowUp\(/);
   const review = fs.readFileSync(new URL("../src/app/create-campaign/ReviewStep.tsx", import.meta.url), "utf8");
