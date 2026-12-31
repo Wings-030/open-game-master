@@ -312,15 +312,21 @@ function matchRosterIn(npcs: Npc[], name: string): { npc: Npc; match: EntityMatc
   // Aliases are matched alongside canonical names, then mapped back. Every
   // canonical name is listed first, so it wins a tie with another NPC's
   // alias.
-  const ownerByName = new Map<string, Npc>(npcs.map((npc) => [npc.name, npc]));
+  // Identical names cannot identify a row. Keep the ambiguity instead
+  // of allowing insertion order to choose a person for a tool.
+  const ownerByName = new Map<string, Npc | null>();
+  const canonical = new Set(npcs.map((npc) => npc.name));
+  for (const npc of npcs) {
+    ownerByName.set(npc.name, ownerByName.has(npc.name) ? null : npc);
+  }
   for (const npc of npcs) {
     // A row recorded before the note was taken off at the door answers to
     // its name without it as well.
     const bare = withoutDeadNote(npc.name);
     for (const alias of [...npc.aliases, ...(bare.dead ? [bare.name] : [])]) {
-      if (!ownerByName.has(alias)) {
-        ownerByName.set(alias, npc);
-      }
+      if (canonical.has(alias)) continue;
+      const owner = ownerByName.get(alias);
+      ownerByName.set(alias, owner === undefined || owner === npc ? npc : null);
     }
   }
   const match = matchEntity(name, [...ownerByName.keys()]);

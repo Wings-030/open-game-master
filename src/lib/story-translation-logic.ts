@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import { stopWordsFor } from "./language/language.ts";
 import { languageFromLocale } from "./language/server-language.ts";
-import { containsPhrase, tableLowerCase, words } from "./language/text-logic.ts";
+import { containsPhrase, hanNameKeys, hasHan, tableLowerCase, textKey, words } from "./language/text-logic.ts";
 import type { Locale } from "./i18n/translate.ts";
 import { TABLE_LANGUAGES, TABLE_LANGUAGE_NAMES, type TableLanguage } from "./schemas/game-settings-options.ts";
 import { OOC_PREFIX, ROLL_MARKERS } from "./story-language-logic.ts";
@@ -111,9 +111,10 @@ export function foreignLanguageOf(text: string, tableLanguage: TableLanguage): T
 // The names a passage holds, longest first: what the glossary tells the
 // translator to leave as the table writes them.
 export function namesIn(text: string, names: Iterable<string>): string[] {
-  return [...new Set([...names].map((name) => name.trim()).filter((name) => name.length > 1))]
-    // Chinese sets no space around a name, so there it need not stand alone.
-    .filter((name) => containsPhrase(text, name) || (count(name, HAN) > 0 && text.includes(name)))
+  const candidates = [...new Set([...names].map((name) => name.trim()).filter((name) => name.length > 1))];
+  const hits = hanNameKeys(text, candidates);
+  return candidates
+    .filter((name) => hasHan(name) ? hits.has(textKey(name)) : containsPhrase(text, name))
     .sort((a, b) => b.length - a.length)
     .slice(0, 60);
 }

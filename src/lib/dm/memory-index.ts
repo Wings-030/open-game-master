@@ -4,6 +4,7 @@ import {
   listChapterEmbeddings,
   setChapterEmbedding,
 } from "@/lib/db/chapters";
+import { listLocations } from "@/lib/db/locations";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
 import { sheetNamesById } from "@/lib/db/sheets";
 import {
@@ -154,6 +155,7 @@ export async function indexChapter(campaignId: string, chapterId: string): Promi
           name: npc.name,
           aliases: npc.aliases,
         }));
+        const places = listLocations(campaignId).map((place) => place.name);
         insertSceneChunks(
           scenes.map((scene, index) => ({
             campaignId,
@@ -163,7 +165,7 @@ export async function indexChapter(campaignId: string, chapterId: string): Promi
             text: scene.text,
             embedding: vectorToBuffer(vectors[index]),
             importance: scoreSceneImportance(signals[index]),
-            witnesses: detectWitnesses(scene.text, roster),
+            witnesses: detectWitnesses(scene.text, roster, places),
           })),
         );
       }

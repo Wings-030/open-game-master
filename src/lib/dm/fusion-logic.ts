@@ -14,13 +14,13 @@
 // magnitude, so no two scorers ever have to agree on what 0.3 means.
 
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
-import { stems } from "../language/language.ts";
-import { textKey } from "../language/text-logic.ts";
+import { stems, stopWordsFor } from "../language/language.ts";
+import { hasHan, searchWords, textKey } from "../language/text-logic.ts";
 
 // The terms a text is scored by: Snowball stems in the table's language,
 // its function words dropped (src/lib/language), so "dell'Oracolo" and
 // "oracolo" are one term and "della" is none at an Italian table, as
-// "spiders" and "spider" are one at an English one. Two-letter stems carry
+// "spiders" and "spider" are one at an English one. Two-letter alphabetic stems carry
 // no signal.
 //
 // search_lore scores every lore entry, fact and note against each query and
@@ -39,7 +39,9 @@ export function tokenize(text: string, language: TableLanguage): string[] {
   if (known) {
     return [...known];
   }
-  const terms = stems(text, language).filter((term) => term.length > 2);
+  const terms = hasHan(text)
+    ? searchWords(text, stopWordsFor(language)).flatMap((word) => hasHan(word) ? [word] : stems(word, language).filter((term) => term.length > 2))
+    : stems(text, language).filter((term) => term.length > 2);
   if (tokenMemoChars + key.length > TOKEN_MEMO_CHARS) {
     tokenMemo.clear();
     tokenMemoChars = 0;

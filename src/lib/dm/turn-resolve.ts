@@ -16,6 +16,7 @@ import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { isHeldPark, runHeld, watchStopOf } from "@/lib/dm/held-call";
 import { deedRefusal } from "@/lib/dm/deed-guard";
 import { playsWhole } from "@/lib/dm/legendary-play";
+import { checkSpokenCast } from "@/lib/dm/cast-unasked";
 import { awayCall, gateAiCall } from "@/lib/dm/ai-gate";
 import { prepareWordFor } from "@/lib/dm/player-word";
 import { refusesVoluntaryItemHandoff } from "@/lib/language/text-logic";
@@ -181,6 +182,8 @@ export async function resolveModelCall(
   // At a table in another language, the words of the character this call
   // names are read once before the gates below run (src/lib/dm/player-word.ts).
   if (!toolCall.engine) {
+    const refused = await checkSpokenCast(context, turn, name, rawArguments);
+    if (refused) return refused;
     await prepareWordFor(campaign, turn, rawArguments, name);
   }
   // The model's damage, healing and binding conditions are the server's to

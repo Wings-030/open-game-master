@@ -142,8 +142,8 @@ function glossaryFor(campaign: Campaign, text: string, target: Locale | null): G
   const known = target === null;
   const names = [
     ...listSheets(campaign.id).map((sheet) => sheet.name),
-    ...(known ? knownCast(cast) : cast).flatMap((member) => [member.name, ...(member.aliases ?? [])]),
-    ...(known ? placesShownToPlayers(places) : places).map((place) => place.name),
+    ...knownCast(cast).flatMap((member) => [member.name, ...(member.aliases ?? [])]),
+    ...placesShownToPlayers(places).map((place) => place.name),
   ];
   if (known) {
     // A line in another script holds none of the table's names as written.

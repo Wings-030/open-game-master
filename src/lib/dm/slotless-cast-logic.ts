@@ -11,7 +11,7 @@
 // Pure: the claims, the player's lines and the spell's mechanics in, the
 // call and the prompt out.
 import { stems } from "@/lib/language/language";
-import { containsPhrase, namesPattern, textKey } from "@/lib/language/text-logic";
+import { containsPhrase, hasHan, namesPattern, textKey } from "@/lib/language/text-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import type { DirectCall, MessageIntent } from "@/lib/dm/intent-logic";
@@ -65,6 +65,13 @@ export function castDeclared(names: readonly string[], lines: readonly PlayerLin
   }));
 }
 
+// A bare declaration leaves the destination of an area spell open.
+// Anything more complex belongs to the existing cast reader.
+export function bareCast(names: readonly string[], content: string): boolean {
+  const masked = content.trim().replace(namesPattern(names, "giu"), NAMED);
+  return masked !== content.trim() && /^我?施放\s*xspellx[。.!！]?$/u.test(masked);
+}
+
 // Only a single, addressed imperative gives the guard enough information
 // to recover an AI companion ritual. Questions, conditional requests, a
 // quoted command reported to someone else, and multiple orders stay with
@@ -102,6 +109,9 @@ export function castCarded(spell: string, lines: readonly PlayerLine[]): boolean
 
 // The one creature the player's words name, when they name exactly one.
 export function namedCreature(lines: readonly PlayerLine[], creatures: readonly CastCreature[], language: TableLanguage = "english"): CastCreature | null {
+  // A mention inside unspaced prose may be part of a different name or
+  // word. Let the cast reader supply a target for exact resolution.
+  if (lines.some((line) => hasHan(line.content))) return null;
   const named = creatures.filter((creature) => lines.some((line) => saysName(line.content, creature.name, language)));
   return named.length === 1 ? named[0] : null;
 }

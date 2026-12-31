@@ -1,5 +1,5 @@
 import { getContentDb } from "@/lib/content/db";
-import { spellSlugNamed } from "@/lib/content/spell-table-names";
+import { publishedSpellNamed } from "@/lib/content/spell-table-names";
 import { packWeightLb } from "@/lib/content/weight";
 import { listHomebrew } from "@/lib/db/homebrew";
 import { workshopClassId } from "@/lib/homebrew/class-data";
@@ -432,9 +432,8 @@ export function findSpellByName(name: string, authors?: string | string[]): Spel
   }
   // The name the table's own language prints a published spell under
   // ("Soins" for Cure Wounds, spell-table-names.ts), on a miss alone.
-  const slug = spellSlugNamed(trimmed);
-  const named = slug ? (allPackSpells().find((entry) => entry.slug === slug) ?? null) : null;
-  if (named) {
+  const named = publishedSpellNamed(trimmed, allPackSpells);
+  if (named !== undefined) {
     return named;
   }
   // A workshop feature's action the table's authors wrote: played by its

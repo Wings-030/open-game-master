@@ -14,7 +14,7 @@
 // which the prompt renders as a caution rather than a prohibition. What is
 // forbidden is an NPC citing a specific private moment they were absent for.
 
-import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { containsPhrase, hanNameKeys, hasHan, textKey } from "../language/text-logic.ts";
 
 // Facts everyone in the world may reasonably know regardless of who was
 // present. A public execution is not a secret.
@@ -79,14 +79,18 @@ export function mergeWitnesses(existing: string[], incoming: string[], limit = 1
 export function detectWitnesses(
   text: string,
   roster: Array<{ name: string; aliases?: string[] }>,
+  places: readonly string[] = [],
 ): string[] {
   if (!text.trim()) {
     return [];
   }
+  const hits = hanNameKeys(text, [...places, ...roster.flatMap((npc) => [npc.name, ...(npc.aliases ?? [])])]);
   const found: string[] = [];
   for (const npc of roster) {
     const candidates = [npc.name, ...(npc.aliases ?? [])];
-    const present = candidates.some((candidate) => textKey(candidate).length >= 3 && containsPhrase(text, candidate));
+    const present = candidates.some((candidate) =>
+      hasHan(candidate) ? hits.has(textKey(candidate)) : textKey(candidate).length >= 3 && containsPhrase(text, candidate),
+    );
     if (present) {
       found.push(npc.name);
     }

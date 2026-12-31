@@ -26,7 +26,7 @@
 // end): "keep" entries before "normal", "normal" before "spare". Pinned
 // entries still ride every turn; priority orders them too.
 
-import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { containsPhrase, hanNameKeys, hasHan, textKey } from "../language/text-logic.ts";
 
 export const LORE_PRIORITIES = ["keep", "normal", "spare"] as const;
 export type LorePriority = (typeof LORE_PRIORITIES)[number];
@@ -124,10 +124,10 @@ function phraseIn(text: string, phrase: string, strict: boolean): boolean {
 }
 
 // The first place a key is found, nearest first, with the key as written.
-function findKey(text: KeyText, keys: Array<{ key: string; strict: boolean }>): { key: string; place: KeyPlace } | null {
+function findKey(text: KeyText, hits: Map<KeyPlace, Set<string>>, keys: Array<{ key: string; strict: boolean }>): { key: string; place: KeyPlace } | null {
   for (const place of ["newest", "scene", "recent"] as const) {
     for (const { key, strict } of keys) {
-      if (phraseIn(text[place], key, strict)) {
+      if (hasHan(key) ? hits.get(place)?.has(textKey(key)) : phraseIn(text[place], key, strict)) {
         return { key, place };
       }
     }
@@ -166,18 +166,29 @@ export function activateLore(input: {
   const keyed: LoreActivation["keyed"] = [];
   const named: Array<{ ref: string; name: string; place: KeyPlace }> = [];
 
+  // Han names have no capital letter. Match them together so a shorter
+  // name inside a place cannot activate a different person's links.
+  const names = [
+    ...input.entries.flatMap((entry) => [...keysOfTitle(entry.title), ...entry.aliases]),
+    ...(input.others ?? []).flatMap((other) => [other.name, ...other.aliases]),
+  ];
+  const hits = new Map<KeyPlace, Set<string>>();
+  for (const place of ["newest", "scene", "recent"] as const) {
+    hits.set(place, hanNameKeys(input.text[place], names));
+  }
+
   for (const entry of input.entries) {
     const keys = [
       ...keysOfTitle(entry.title).map((key) => ({ key, strict: !textKey(key).includes(" ") })),
       ...entry.aliases.map((key) => ({ key, strict: false })),
     ];
-    const found = findKey(input.text, keys);
+    const found = findKey(input.text, hits, keys);
     if (!found) continue;
     named.push({ ref: loreRef(entry.id), name: entry.title, place: found.place });
     if (!entry.pinned) keyed.push({ id: entry.id, key: found.key, place: found.place });
   }
   for (const other of input.others ?? []) {
-    const found = findKey(input.text, [other.name, ...other.aliases].map((key) => ({ key, strict: false })));
+    const found = findKey(input.text, hits, [other.name, ...other.aliases].map((key) => ({ key, strict: false })));
     if (found) named.push({ ref: other.ref, name: other.name, place: found.place });
   }
 

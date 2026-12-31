@@ -98,6 +98,8 @@ await test("a Chinese table stores the player and GM in Chinese without a transl
   const hero = world.addHero({ name: "玛拉" });
   const guest = world.addUser();
   world.addHero({ name: "铁匠", user: guest });
+  const second = world.addUser();
+  world.addHero({ name: "守卫", user: second });
   const model = await fakeModel();
   const params = () => ({ params: Promise.resolve({ campaignId: world.campaignId }) });
   const headers = { cookie: "odm_locale=zh", "accept-language": "zh-CN", "Content-Type": "application/json" };
@@ -141,6 +143,15 @@ await test("a Chinese table stores the player and GM in Chinese without a transl
     // Only a reader who explicitly switches to English needs a translation.
     const { translationsUnderWay, lineForTable } = await import("../src/lib/dm/story-translation.ts");
     const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+    const { upsertNpc } = await import("../src/lib/db/npcs.ts");
+    const { insertKnownLocation, setLocationHidden } = await import("../src/lib/db/locations.ts");
+    const { campaignId } = world;
+    upsertNpc({ campaignId, name: "黑曜密使" });
+    // A hidden name that happens to occur in the prose must not be
+    // identified as a proper name in the translator's instructions.
+    upsertNpc({ campaignId, name: "脚步" });
+    const secret = insertKnownLocation({ campaignId, name: "密使地窖" });
+    setLocationHidden(campaignId, secret.id, true);
     const englishAnswer = "Soft footsteps sound behind the door.";
     model.translator((text, language) => language === "Simplified Chinese" ? "我打开门。" :
       text === answer ? englishAnswer : "I listen at the door.");
@@ -150,8 +161,14 @@ await test("a Chinese table stores the player and GM in Chinese without a transl
     }
     const history = await page(guest, "en");
     assert.equal(history.find((m) => m.content === answer)?.translation?.content, englishAnswer);
+    const requests = model.translationRequests.length;
+    assert.ok(requests > 0);
+    assert.equal((await page(second, "en")).find((m) => m.content === answer)?.translation?.content, englishAnswer);
+    assert.equal(model.translationRequests.length, requests, "the second English seat reads the existing translation");
     assert.equal((await page(world.owner)).find((m) => m.content === answer)?.translation, undefined);
     const translated = await lineForTable(getCampaignById(world.campaignId), guest.id, "I open the door.");
+    assert.doesNotMatch(JSON.stringify(model.translationRequests), /黑曜密使|密使地窖/);
+    for (const request of model.translationRequests) assert.doesNotMatch(request.messages[0].content, /脚步/);
     assert.deepEqual(translated, { content: "我打开门。", original: { content: "I open the door.", locale: "en" } });
   } finally {
     for (const unsubscribe of leave) unsubscribe();

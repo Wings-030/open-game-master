@@ -16,10 +16,11 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { castAskedMessages, parseCastAsked, type CastAsked } from "@/lib/dm/cast-asked-logic";
 import { onlyAsksOrListens } from "@/lib/dm/player-word-logic";
 import { askReader } from "@/lib/dm/reader-call";
-import { castCarded, castDeclared, type PlayerLine } from "@/lib/dm/slotless-cast-logic";
+import { bareCast, castCarded, castDeclared, type PlayerLine } from "@/lib/dm/slotless-cast-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+import { namesPattern } from "@/lib/language/text-logic";
 import { foreignLanguageOf } from "@/lib/story-translation-logic";
 
 // What a spell is called at this table: its English name first, the names the
@@ -39,7 +40,15 @@ const READINGS_KEPT = 64;
 // read or the call failed: then nobody asked, as before.
 export async function readCastAsked(campaign: Campaign, cast: { caster: string; spell: string }, lines: readonly PlayerLine[], others: readonly string[]): Promise<CastAsked | null> {
   const { tableLanguage } = campaign.gameSettings;
-  const said = lines.map((line) => line.content.trim()).filter((line) => line && !onlyAsksOrListens(line, (foreignLanguageOf(line, tableLanguage) ?? tableLanguage) === "english"));
+  const said = lines.filter((line) => {
+    const language = foreignLanguageOf(line.content, tableLanguage) ?? tableLanguage;
+    if (!line.content.trim() || onlyAsksOrListens(line.content, language === "english")) return false;
+    // Never ask a second reader to overturn a named refusal. Mask the
+    // spell itself first, as castDeclared does for names containing "not".
+    if (language !== "chinese") return true;
+    const names = spellNamesAt(campaign, cast.spell, "chinese");
+    return !namesPattern(names, "iu").test(line.content) || castDeclared(names, [line], "chinese");
+  }).map((line) => line.content.trim());
   if (!said.length) {
     return null;
   }
@@ -72,7 +81,12 @@ export async function castAsked(campaign: Campaign, cast: { caster: string; spel
   const { tableLanguage } = campaign.gameSettings;
   const spoken = lines.map((line) => ({ line, language: foreignLanguageOf(line.content, tableLanguage) ?? tableLanguage }));
   // Words in a script no list here knows are the reader's alone, but for a card.
-  if (spoken.some(({ line, language }) => (language === "other" ? castCarded(cast.spell, [line]) : castDeclared(spellNamesAt(campaign, cast.spell, language), [line], language)))) {
+  if (spoken.some(({ line, language }) => {
+    if (language === "other") return castCarded(cast.spell, [line]);
+    const names = spellNamesAt(campaign, cast.spell, language);
+    if (language === "chinese") return names.some((name) => castCarded(name, [line])) || bareCast(names, line.content);
+    return castDeclared(names, [line], language);
+  })) {
     return true;
   }
   return spoken.some(({ language }) => language !== "english") && Boolean((await readCastAsked(campaign, cast, lines, others))?.casts);

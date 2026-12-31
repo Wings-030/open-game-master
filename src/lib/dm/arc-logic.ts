@@ -6,7 +6,7 @@ import {
   type WorldArcUpdate,
 } from "./world-arc-logic.ts";
 import { RENDER_EVENT_CHARS, selectPendingEvents, type ArcTrace, type SceneCues } from "./arc-relevance.ts";
-import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { containsPhrase, hasHan, textKey } from "../language/text-logic.ts";
 import { keptForAct } from "./arc-secrets-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import { normalizeCreatureType, type CreatureType } from "../bestiary/creature-type.ts";
@@ -2808,12 +2808,17 @@ const ARTICLE = /^(?:the|an?|der|die|das|den|le|la|les|l'|el|los|las|il|lo|gli|i
 // Words a name opens with that are not the name: said of half the cast.
 const TITLE_WORDS = new Set(["lord", "lady", "captain", "elder", "master", "mistress", "king", "queen", "prince", "princess", "baron", "count", "duke", "father", "mother", "brother", "sister", "doctor", "saint", "high", "great", "young"]);
 
+// Short Han names can give away a later act just as readily as long ones.
+function spoilerName(key: string): boolean {
+  return hasHan(key) ? [...key].length >= 2 : key.length >= 4;
+}
+
 // The words one name is known by: the name whole, and each capitalised word
 // of it a line might use alone ("Malin" for "Malin Thorne").
 export function nameTerms(name: string): string[] {
   const whole = name.trim().replace(ARTICLE, "");
   const key = textKey(whole);
-  if (key.length < 4) {
+  if (!spoilerName(key)) {
     return [];
   }
   const words = whole
@@ -2830,7 +2835,7 @@ export function nameTerms(name: string): string[] {
 export function spoilerTerms(plan: PlanShape, publicText: string): string[] {
   const later = plan.sketches.filter((sketch) => sketch.act > 1);
   const people = [antagonistName(plan.antagonist), plan.finaleBoss?.name ?? "", ...later.map((sketch) => sketch.boss?.name ?? "")];
-  const places = later.map((sketch) => textKey((sketch.place ?? "").trim().replace(ARTICLE, ""))).filter((place) => place.length >= 4);
+  const places = later.map((sketch) => textKey((sketch.place ?? "").trim().replace(ARTICLE, ""))).filter(spoilerName);
   return [...new Set([...people.flatMap(nameTerms), ...places])].filter((term) => !containsPhrase(publicText, term));
 }
 

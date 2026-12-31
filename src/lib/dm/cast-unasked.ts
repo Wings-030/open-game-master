@@ -16,12 +16,13 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
-import { spellNamesAt } from "@/lib/dm/cast-asked";
+import { castAsked, spellNamesAt } from "@/lib/dm/cast-asked";
+import { bareCast } from "@/lib/dm/slotless-cast-logic";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { playerLinesSinceDm } from "@/lib/dm/turn-context";
-import { containsPhrase, textKey, words } from "@/lib/language/text-logic";
+import { argsObject, linesOf, playerLinesSinceDm, type TurnContext } from "@/lib/dm/turn-context";
+import { containsPhrase, hasHan, textKey, words } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 const ASKS_FOR_MAGIC = /(?<!\p{L})(?:cast|spell|magic|heal|bless|pray|prayer|chant|ritual|conjur|summon|enchant|incant|invoke|mend|cure)\p{L}*/iu;
@@ -51,4 +52,32 @@ export function castUnasked(campaign: Campaign, turn: Pick<DmTurn, "actor" | "co
     return null;
   }
   return { error: `${refusal} What a hero casts is their player's to choose: tell what they did write, and never that ${sheet.name} cast it. If their words do ask for this magic in another way, send it again with those words as the reason.`, retry: true };
+}
+
+// A model can issue the tool directly, before the narration guard has
+// anything to check. Read the same player's words on both paths.
+const SPELL_CALLS = new Set(["aoe_damage", "cast_area", "cast_at_enemy", "cast_buff", "use_spell_slot", "heal", "pc_attack"]);
+
+export async function checkSpokenCast(context: TurnContext, turn: DmTurn, name: string, rawArguments: string): Promise<ToolError | null> {
+  if (turn.actor !== "ai" || !SPELL_CALLS.has(name)) return null;
+  const args = argsObject(rawArguments);
+  const caster = args.casterCharacterId ?? args.casterId ?? args.characterId;
+  const spells = [args.spell, ...(Array.isArray(args.attacks) ? args.attacks.map((attack) => attack?.spell) : [])]
+    .filter((spell): spell is string => typeof spell === "string" && Boolean(spell.trim()));
+  if (!spells.length) return null;
+  const sheet = typeof caster === "string" ? context.sheetsById.get(caster) : undefined;
+  if (!sheet || aiPlaysSheet(context.campaign, sheet)) return null;
+  const lines = linesOf(context, turn, sheet.id);
+  if (!lines.some((line) => hasHan(line.content))) return null;
+  for (const spell of new Set(spells)) {
+    const names = spellNamesAt(context.campaign, spell, "chinese");
+    if (!lines.some((line) => names.some((alias) => containsPhrase(line.content, alias)))) continue;
+    if (!(await castAsked(context.campaign, { caster: sheet.name, spell }, lines, []))) {
+      return { error: `${sheet.name}'s player did not request this cast of ${spell}. Nothing was spent. Ask before casting.`, refused: "rules" };
+    }
+    if (name === "aoe_damage" && lines.every((line) => !line.intent && bareCast(names, line.content))) {
+      return { error: "Ask the player where to place the spell before casting it. Nothing was spent.", refused: "rules" };
+    }
+  }
+  return null;
 }

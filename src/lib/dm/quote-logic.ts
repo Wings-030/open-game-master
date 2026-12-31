@@ -4,7 +4,7 @@
 // Dependency-free, so the modules a test imports in plain Node (speech-prose,
 // narration-tidy-logic, claims-logic) can all read it.
 
-// A quoted line, in any pair prose uses: “…”, "…", «…», „…“, »…«. Only a
+// A quoted line, in any pair prose uses: “…”, "…", «…», „…“, »…«, 「…」, 『…』. Only a
 // matched pair is a line, so an apostrophe or a lone guillemet opens
 // nothing; never across a line break, so one unclosed quote cannot swallow
 // the paragraph after it.
@@ -19,13 +19,13 @@
 // The one definition every reader of a spoken line shares (speech-prose.ts
 // and all that import it, narration-tidy-logic.ts): the second kept a copy
 // "written out" for itself, which is how two lists drift apart.
-export const QUOTE = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„((?:[^„“”"\n]|"(?=[^„“”\n]*[“”])){2,600})[“”"]|»([^»«\n]{2,600})«/g;
-export const QUOTE_OPEN = /[“"«„»]/;
+export const QUOTE = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„((?:[^„“”"\n]|"(?=[^„“”\n]*[“”])){2,600})[“”"]|»([^»«\n]{2,600})«|「([^「」\n]{1,600})」|『([^『』\n]{1,600})』/g;
+export const QUOTE_OPEN = /[“"«„»「『]/;
 
 // The words inside a QUOTE match, without its marks or the spaces French
 // sets inside them (« Tenez »).
 export function quotedText(match: RegExpMatchArray): string {
-  return (match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").trim();
+  return (match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[6] ?? "").trim();
 }
 
 // The marks the narration voices never read: markdown's emphasis, headings,
@@ -45,7 +45,7 @@ export const UNSPOKEN_MARKS = /[*_#>`]/g;
 // (src/lib/tts-segments.ts): until the passage is cut into its voices, the
 // marks as written are what finds each quoted line its speaker (QUOTE above).
 // The text the table reads and the server stores is never touched.
-const DOUBLE_QUOTE_MARKS = /[“”„‟«»〝〞＂]/g;
+const DOUBLE_QUOTE_MARKS = /[“”„‟«»〝〞＂「」『』]/g;
 const SINGLE_QUOTE_MARKS = /[‘’‚‛‹›＇]/g;
 const UNSEEN_CHARACTERS = /[\u00ad\u200b\u2060\ufeff]/g;
 
@@ -70,7 +70,7 @@ export function barestSpeechText(text: string): string {
 // A paragraph inside one pair of quotation marks of any table language, with
 // no other speech mark between them, set in emphasis or not: a letter read
 // out, an inscription.
-const ONE_QUOTATION = /^\s*[*_]{0,3}[“"«„»][^“”"«»„]+[”"»“«][*_]{0,3}\s*$/u;
+const ONE_QUOTATION = /^\s*[*_]{0,3}[“"«„»「『][^“”"«»„「」『』]+[”"»“«」』][*_]{0,3}\s*$/u;
 
 // A line, or a whole paragraph, inside one pair of emphasis marks with none
 // between them: a verse set in italics line by line, a note in a hand of its
@@ -239,7 +239,7 @@ export function labelledBrackets(text: string): Array<{ start: number; end: numb
       }
     }
     if (at < 0) {
-      if (!/^\s*[“"«„»]/u.test(text.slice(inside, inside + 10))) {
+      if (!/^\s*[“"«„»「『]/u.test(text.slice(inside, inside + 10))) {
         continue;
       }
       const stop = text.indexOf("\n\n", inside);

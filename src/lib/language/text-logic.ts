@@ -299,6 +299,14 @@ export function namesPattern(names: Iterable<string>, flags: string): RegExp {
   return new RegExp(spellings.length ? `${START}(?:${spellings.join("|")})${END}` : "(?!)", flags);
 }
 
+// Match the supplied Han names together. A full place name consumes its
+// shorter prefix. A single character on its own is too weak a signal.
+export function hanNameKeys(text: string, names: Iterable<string>): Set<string> {
+  if (!hasHan(text)) return new Set();
+  const candidates = [...names].filter((name) => hasHan(name) && [...textKey(name)].length >= 2);
+  return new Set(Array.from(text.matchAll(namesPattern(candidates, "giu")), (match) => textKey(match[0])));
+}
+
 // The words a text writes in lower case somewhere: common words ("old",
 // "captain", "the"), not names, wherever a capital only marks a sentence
 // start. What replaces a hand-written list of titles in every language.

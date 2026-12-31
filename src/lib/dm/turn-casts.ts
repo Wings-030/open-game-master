@@ -17,7 +17,7 @@ import { aimedAt } from "@/lib/dm/cast-asked-logic";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import type { FightCall } from "@/lib/dm/fight-told";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
-import { textKey } from "@/lib/language/text-logic";
+import { hasHan, textKey } from "@/lib/language/text-logic";
 import type { EngineItemCall } from "@/lib/dm/item-claims-logic";
 import type { TimeCall } from "@/lib/dm/time-told-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -131,11 +131,16 @@ export function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { ca
     // words are read for once. In a fight the target stays the model's.
     const named = namedCreature(lines, creatures, context.campaign.gameSettings.tableLanguage);
     const aimless = !ritual && !named && !encounter && (mech?.resolution === "heal" || (mech?.resolution === "buff" && mech.buff?.target !== "self"));
-    const reading = aimless ? await readCastAsked(context.campaign, cast, lines, names) : null;
+    // For Han prose castAsked normally has this reading cached already.
+    // The listed name still has to resolve uniquely, including in combat.
+    const area = castFillsArea(context.campaign, cast.spell, mech);
+    const needsTarget = !ritual && !named && !area && mech && mech.resolution !== "utility" && lines.some((line) => hasHan(line.content));
+    const reading = aimless || needsTarget ? await readCastAsked(context.campaign, cast, lines, names) : null;
     const target = named ?? (reading?.casts ? aimedAt(reading.on, sheet, creatures, pets, context.campaign.gameSettings.tableLanguage) : null);
+    if (encounter && target?.kind === "stranger") return { owed: true };
     const call = ritual
       ? { name: "use_spell_slot", args: { characterId: sheet.id, spell: ritual, ritual: true } }
-      : slotlessCastCall(mech, sheet.id, cast.spell, target, castFillsArea(context.campaign, cast.spell, mech));
+      : slotlessCastCall(mech, sheet.id, cast.spell, target, area);
     if (!call || (castRolled(call.name) && call.name !== "cast_at_enemy" && sheet.userId && context.realDiceUserIds.has(sheet.userId))) {
       return { owed: true };
     }

@@ -31,6 +31,8 @@ await test("A spell counts as asked for when the player's words or card name it,
   const kara = { id: "k", name: "Kara", kind: "ally" };
   const rook = { id: "r", name: "Rook", kind: "ally" };
   assert.deepEqual(logic.namedCreature(lines, [kara, rook]), kara);
+  const bai = { ...kara, name: "小白" };
+  assert.equal(logic.namedCreature([{ content: "我拿着小白菜施放祝福术。" }], [bai], "chinese"), null, "a substring is not a spell target");
   assert.equal(logic.namedCreature([{ content: "I cast Bless on Kara and Rook." }], [kara, rook]), null, "two named: the server does not guess which");
 });
 
