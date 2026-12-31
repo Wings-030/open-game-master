@@ -1,6 +1,6 @@
 # E 阶段 · 界面与版本兼容
 
-[返回总计划](chinese-table-language-plan.zh-CN.md) · 代码修复、单测与部分网页实测完成（待生产构建复跑其余网页场景；App 缺构建未验证） · `68ff09e1b`
+[返回总计划](chinese-table-language-plan.zh-CN.md) · 网页生产构建通过，场景 9/11 通过，建团页待复验，App 未验证 · `68ff09e1b`、`73414af9f`
 
 ## 阶段目标
 
@@ -61,12 +61,37 @@
 
 已更新 [docs/translation.md](../translation.md)（补充在线切换历史不变及能力协商说明），并更新 5 个浏览器场景脚本（`140-server-language`、`141-server-language-creator`、`140-embedding-language`、`141-rulebook-language`、`176-story-language`）与 [scripts/browser/lib.mjs](../../scripts/browser/lib.mjs)（`newContext` 固定 `locale: "en-US"`，避免中文系统默认以中文界面启动导致英文基线断言误判）。
 
-| 范围 | 场景 | 状态 | 说明 |
+### 2026-12-31 网页生产构建
+
+在 `2dbf79c20` 上单独执行一次 `npm run build`，用时 **635.99 s**，退出码 0。Next.js 16.4.6 生成 20/20 个静态页面，Turbopack 输出 28 条警告。后续复跑沿用这份构建。对六个场景脚本和 `scripts/browser/lib.mjs` 运行 ESLint，0 错误，6 条匿名默认导出警告。
+
+使用 `next start`、隔离库和本机 Chromium 159.0.8154.6。最后一轮完整报告为 **9/11 通过**，场景计时 **276 s**，含建库、启动和清理的命令总耗时 **314.51 s**。下表按 `report.json` 的毫秒值换算，场景名加列头后缀即为完整名称。
+
+| 场景 | 桌面 `-desktop` | 手机 `-phone` | 核验内容 |
 |---|---|---|---|
-| 网页（`next dev` + 隔离库 + Chromium 159） | `server-language-desktop` | **已通过**（26.9s） | 17 种语言、日/夜主题默认与展开 `简体中文` 及选中记忆提示截图、键盘聚焦、`#admin-language` axe 无障碍通过 |
-| 网页（`next dev` + 隔离库 + Chromium 159） | `server-language-phone` | **已通过**（10.5s） | 手机宽度日/夜截图、触发器与选项行 ≥ 40px、无截断、axe 无障碍通过 |
-| 网页（`next dev` + 隔离库 + Chromium 159） | `rulebook-language-desktop` | **已通过**（8.2s） | `Accept-Language: zh-CN` 返回中文火球术页面与 `/api/rulebook/search?q=火球` 命中 |
-| 网页（生产构建 `next start`） | `embedding-language`、`server-language-creator`、`interface-language`、`story-language` | **待生产构建复跑** | 场景中文用例、旧服隐藏 16 项检查、日/夜+手机截图与在线切换断言均已编写并 lint 通过；本次未执行 `npm run build`，开发模式存在首页 hydration 检测差异，留待 F 阶段生产构建后统一通过 `next start` 全量跑通并归档截图 |
-| App（`--app <client>/mobile/www`） | 全部语言场景 | **未验证（缺少客户端构建）** | 本地无 `open-game-master-client` / `mobile/www` 构建，本次仅验证网页端 |
+| `embedding-language` | 通过 12.630 s | 通过 5.542 s | 意大利语和简体中文触发记忆模型提示，跳转到桌内设置，切回英语后提示消失 |
+| `server-language` | 通过 15.529 s | 通过 7.370 s | 17 项语言、键盘选择、简体中文选中态、记忆模型切换提示及语言区 axe 检查 |
+| `rulebook-language` | 通过 1.902 s | 未定义该视口 | 七种语言的火球术页面，中文搜索「火球」命中并检查响应按语言区分缓存 |
+| `server-language-creator` | 未通过 91.614 s | 未通过 66.013 s | 模拟法语及简体中文服务器，默认值、国旗和中文选中标记通过。两端均停在夜间展开菜单的键盘焦点检查，尚未执行旧服 16 项及隐藏中文断言 |
+| `interface-language` | 通过 18.351 s | 通过 10.636 s | 六种非英语界面切换及刷新，中文页面和服务端均为 zh-Hans，自动模式跟随浏览器 |
+| `story-language` | 通过 27.261 s | 通过 16.586 s | 双读者查看原文与译文、翻译重试、英语 → 简体中文 → 英语的保存与重载，历史原文保留且译文恢复 |
+
+建团页已将国旗与选中对勾分开断言。上表所列完整运行后，脚本又增加 `Home` 键操作，先确认焦点进入菜单首行再做 axe 检查。后续复跑按要求停止，前 5 项通过，未取得新版建团页结果。两种宽度均待手动复验。
+
+此前开发模式通过的管理后台桌面（26.9 s）、手机（10.5 s）和规则书桌面（8.2 s）均已在生产模式覆盖，未重复计数。
+
+### 截图留存
+
+桌面为 1920 × 1080，手机为 412 × 892 的网页触屏视口。两种宽度均保留日间和夜间截图。
+
+| 入口 | 状态 | 张数 |
+|---|---|---:|
+| 管理后台 | 默认英语、展开列表、选中简体中文并显示记忆提示。已调整截图位置，避免手机底部保存栏遮住选择器。未提交服务器设置 | 12 |
+| 建团页 | 默认简体中文、展开列表。夜间展开态两张为失败现场截图，保留原名 `*-failed.png` | 6 + 2 |
+| 桌内设置 | 默认英语、展开列表、选中并保存简体中文，补齐日间选中态 | 12 |
+
+本机归档 `.theme-preview/phase-e-aNpqG1/` 的 `index.html` 汇集上述 32 张截图。该目录保留最后一轮完整运行的 77 张 PNG 和 `report.json`，不随 Git 提交。原始运行目录为 `%TEMP%\odm-browser-aNpqG1`。
+
+**客户端 App 未验证**。本轮没有构建客户端或运行 `--app`。
 
 [浏览器与 App 检查命令](phase-f-acceptance.zh-CN.md)
