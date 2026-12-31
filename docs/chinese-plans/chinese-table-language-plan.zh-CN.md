@@ -1,6 +1,6 @@
 # 原生简体中文跑团实施方案
 
-**功能验收只剩一场真实中文长团。** 通过后再整理一个覆盖 A～F 的上游 PR，关联 [#1728](https://github.com/Lebbitheplow/open-game-master/issues/1728)。开发分支为 `feat/spacing-independent-text`，初始基线为 0.52.0（`4110523da`），当前验收基线为 0.53.0（`1c0f539dc`）。
+**真实中文长团在 T22 被模型服务阻断，F 阶段尚未通过。** 通过后再整理一个覆盖 A～F 的上游 PR，关联 [#1728](https://github.com/Lebbitheplow/open-game-master/issues/1728)。开发分支为 `feat/spacing-independent-text`，初始基线为 0.52.0（`4110523da`），当前验收基线为 0.53.0（`1c0f539dc`）。
 
 ## 阶段导航
 
@@ -11,7 +11,7 @@
 | [C · 接入简体中文跑团语言](phase-c-language.zh-CN.md) | 让服务器和战役可选简体中文，直接生成并保存中文剧情 | 17 个测试文件通过 · `53c116453` |
 | [D · 玩法与资源结算](phase-d-gameplay.zh-CN.md) | 从玩家行动追踪到工具和存档，验证中文玩法、权限与资源变化 | 隔离测试和两场四轮短测完成 · `bd1616c0b` |
 | [E · 界面与版本兼容](phase-e-compatibility.zh-CN.md) | 验证网页语言选择、在线切换和新旧服务器兼容 | 网页 11/11 通过，App 可选、未验证 |
-| [F · 整体验收](phase-f-acceptance.zh-CN.md) | 全量回归、存档恢复、记忆检索和真实中文长团 | 云端 20 项通过，恢复与检索已实测，仅剩[真实中文长团](phase-f-acceptance.zh-CN.md#真实中文长团) |
+| [F · 整体验收](phase-f-acceptance.zh-CN.md) | 全量回归、存档恢复、记忆检索和真实中文长团 | 云端 20 项通过，恢复与检索已实测，[真实中文长团](phase-f-acceptance.zh-CN.md#真实中文长团) |
 
 ## 实测记录与日志
 
@@ -20,6 +20,7 @@
 | 雾港的铜钥匙 | [C 阶段短测](phase-c-language.zh-CN.md) | 仅有两轮调用汇总，见左侧记录 |
 | 灰烬堡的第十三声钟 | [场景与对白](ashkeep-acceptance.zh-CN.md) | [逐轮结算与用量摘录](ashkeep-engine.zh-CN.md) |
 | 坠入阿弗纳斯 · 无名者的渡资 | [场景与对白](avernus-acceptance.zh-CN.md) | [脱敏 JSON，含逐次调用](avernus-engine.zh-CN.json) |
+| 髓渡村的无声钟（T22 阻塞） | [实录](silent-bell-acceptance.zh-CN.md) · [问题](silent-bell-issues.zh-CN.md) · [体验](silent-bell-review.zh-CN.md) | [逐轮 JSON](silent-bell-engine.zh-CN.json) |
 
 ### E 阶段网页验收（2026-12-31）
 

@@ -1,0 +1,4551 @@
+{
+  "commit": "529ffe4b7441d1d55c5aaaaadee538aac868ee69",
+  "status": "blocked",
+  "initial": {
+    "Brakk": {
+      "current_hp": 14,
+      "max_hp": 14,
+      "temp_hp": 0,
+      "gold": 10,
+      "copper": 0,
+      "xp": 0,
+      "concentrating_on": null,
+      "exhaustion": 0,
+      "resources": {
+        "rage": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "conditions": [],
+      "spellcasting": null,
+      "death_saves": null,
+      "hit_dice": {
+        "die": "d12",
+        "total": 1,
+        "spent": 0
+      },
+      "equipment": [
+        {
+          "name": "Greataxe",
+          "equipped": true
+        },
+        {
+          "name": "Handaxe",
+          "equipped": false
+        },
+        {
+          "name": "Backpack",
+          "equipped": false
+        },
+        {
+          "name": "Bedroll",
+          "equipped": false
+        },
+        {
+          "name": "Mess Kit",
+          "equipped": false
+        },
+        {
+          "name": "Tinderbox",
+          "equipped": false
+        },
+        {
+          "name": "Torch",
+          "equipped": false
+        },
+        {
+          "name": "Rations (1 day)",
+          "equipped": false
+        },
+        {
+          "name": "Waterskin",
+          "equipped": false
+        },
+        {
+          "name": "Rope, Hempen (50 feet)",
+          "equipped": false
+        },
+        {
+          "name": "Javelin",
+          "equipped": false
+        }
+      ]
+    },
+    "Kara": {
+      "current_hp": 12,
+      "max_hp": 12,
+      "temp_hp": 0,
+      "gold": 10,
+      "copper": 0,
+      "xp": 0,
+      "concentrating_on": null,
+      "exhaustion": 0,
+      "resources": {
+        "second_wind": {
+          "max": 1,
+          "used": 0
+        }
+      },
+      "conditions": [],
+      "spellcasting": null,
+      "death_saves": null,
+      "hit_dice": {
+        "die": "d10",
+        "total": 1,
+        "spent": 0
+      },
+      "equipment": [
+        {
+          "name": "Chain Mail",
+          "equipped": true
+        },
+        {
+          "name": "Longsword",
+          "equipped": true
+        },
+        {
+          "name": "Shield",
+          "equipped": true
+        },
+        {
+          "name": "Light Crossbow",
+          "equipped": false
+        },
+        {
+          "name": "Crossbow Bolts",
+          "equipped": false
+        },
+        {
+          "name": "Backpack",
+          "equipped": false
+        },
+        {
+          "name": "Crowbar",
+          "equipped": false
+        },
+        {
+          "name": "Hammer",
+          "equipped": false
+        },
+        {
+          "name": "Piton",
+          "equipped": false
+        },
+        {
+          "name": "Torch",
+          "equipped": false
+        },
+        {
+          "name": "Tinderbox",
+          "equipped": false
+        },
+        {
+          "name": "Rations (1 day)",
+          "equipped": false
+        },
+        {
+          "name": "Waterskin",
+          "equipped": false
+        },
+        {
+          "name": "Rope, Hempen (50 feet)",
+          "equipped": false
+        }
+      ]
+    },
+    "Vex": {
+      "current_hp": 10,
+      "max_hp": 10,
+      "temp_hp": 0,
+      "gold": 15,
+      "copper": 0,
+      "xp": 0,
+      "concentrating_on": null,
+      "exhaustion": 0,
+      "resources": {},
+      "conditions": [],
+      "spellcasting": null,
+      "death_saves": null,
+      "hit_dice": {
+        "die": "d8",
+        "total": 1,
+        "spent": 0
+      },
+      "equipment": [
+        {
+          "name": "Rapier",
+          "equipped": true
+        },
+        {
+          "name": "Shortbow",
+          "equipped": false
+        },
+        {
+          "name": "Quiver",
+          "equipped": false
+        },
+        {
+          "name": "Arrows",
+          "equipped": false
+        },
+        {
+          "name": "Backpack",
+          "equipped": false
+        },
+        {
+          "name": "Ball Bearings (bag of 1000)",
+          "equipped": false
+        },
+        {
+          "name": "String (10 feet)",
+          "equipped": false
+        },
+        {
+          "name": "Bell",
+          "equipped": false
+        },
+        {
+          "name": "Candle",
+          "equipped": false
+        },
+        {
+          "name": "Crowbar",
+          "equipped": false
+        },
+        {
+          "name": "Hammer",
+          "equipped": false
+        },
+        {
+          "name": "Piton",
+          "equipped": false
+        },
+        {
+          "name": "Lantern, Hooded",
+          "equipped": false
+        },
+        {
+          "name": "Oil (flask)",
+          "equipped": false
+        },
+        {
+          "name": "Rations (1 day)",
+          "equipped": false
+        },
+        {
+          "name": "Tinderbox",
+          "equipped": false
+        },
+        {
+          "name": "Waterskin",
+          "equipped": false
+        },
+        {
+          "name": "Rope, Hempen (50 feet)",
+          "equipped": false
+        },
+        {
+          "name": "Leather",
+          "equipped": true
+        },
+        {
+          "name": "Dagger",
+          "equipped": false
+        },
+        {
+          "name": "Thieves' Tools",
+          "equipped": false
+        }
+      ]
+    },
+    "Sera": {
+      "current_hp": 10,
+      "max_hp": 10,
+      "temp_hp": 0,
+      "gold": 15,
+      "copper": 0,
+      "xp": 0,
+      "concentrating_on": null,
+      "exhaustion": 0,
+      "resources": {},
+      "conditions": [],
+      "spellcasting": {
+        "ability": "wis",
+        "slots": {
+          "1": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "prepared": [
+          "Cure Wounds",
+          "Bless",
+          "Guiding Bolt",
+          "Healing Word"
+        ],
+        "known": [],
+        "cantrips": [
+          "Sacred Flame",
+          "Guidance",
+          "Light"
+        ]
+      },
+      "death_saves": null,
+      "hit_dice": {
+        "die": "d8",
+        "total": 1,
+        "spent": 0
+      },
+      "equipment": [
+        {
+          "name": "Mace",
+          "equipped": false
+        },
+        {
+          "name": "Scale Mail",
+          "equipped": true
+        },
+        {
+          "name": "Spear",
+          "equipped": false
+        },
+        {
+          "name": "Backpack",
+          "equipped": false
+        },
+        {
+          "name": "Blanket",
+          "equipped": false
+        },
+        {
+          "name": "Candle",
+          "equipped": false
+        },
+        {
+          "name": "Tinderbox",
+          "equipped": false
+        },
+        {
+          "name": "Alms Box",
+          "equipped": false
+        },
+        {
+          "name": "Block of Incense",
+          "equipped": false
+        },
+        {
+          "name": "Censer",
+          "equipped": false
+        },
+        {
+          "name": "Vestments",
+          "equipped": false
+        },
+        {
+          "name": "Rations (1 day)",
+          "equipped": false
+        },
+        {
+          "name": "Waterskin",
+          "equipped": false
+        },
+        {
+          "name": "Shield",
+          "equipped": true
+        },
+        {
+          "name": "Holy Symbol",
+          "equipped": false
+        }
+      ]
+    }
+  },
+  "handoff": {
+    "turn": 22,
+    "seq": [
+      276,
+      279
+    ],
+    "http": [
+      429,
+      503
+    ],
+    "models": [
+      "gemini-helium",
+      "deepseek-v4.1-flash"
+    ]
+  },
+  "tasks": {
+    "arc_generate": 1,
+    "arc_plan": 2,
+    "world": 1,
+    "turn": 63,
+    "claims": 37,
+    "item_moves": 15,
+    "party_split": 13,
+    "waypoint_judge": 6,
+    "tools_closed_rescue": 5,
+    "cast_asked": 3,
+    "player_word": 4
+  },
+  "story_translation": 0,
+  "turns": [
+    {
+      "turn": 0,
+      "tag": 0,
+      "at": "2026-12-31T10:27:20.842Z",
+      "seat": null,
+      "seq": [
+        15,
+        22
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:28:38.611Z",
+          "task": "arc_generate",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3892,
+          "output_tokens": 10929,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 8964,
+          "duration_ms": 47784,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:29:11.392Z",
+          "task": "arc_plan",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4043,
+          "output_tokens": 7605,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 6093,
+          "duration_ms": 32767,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:29:48.069Z",
+          "task": "arc_plan",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4128,
+          "output_tokens": 9328,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 7739,
+          "duration_ms": 36633,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:30:09.694Z",
+          "task": "world",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3621,
+          "output_tokens": 4652,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3912,
+          "duration_ms": 21585,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:30:22.331Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 32582,
+          "output_tokens": 1910,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1587,
+          "duration_ms": 10141,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 34,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:30:31.673Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 33934,
+          "output_tokens": 1612,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1176,
+          "duration_ms": 9171,
+          "first_token_ms": 7159,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:30:41.657Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4362,
+          "output_tokens": 2149,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1844,
+          "duration_ms": 9939,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:30:44.290Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 5742,
+          "output_tokens": 327,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 322,
+          "duration_ms": 2595,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "move_party",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "set_npc",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 1,
+      "tag": 1,
+      "at": "2026-12-31T10:30:49.390Z",
+      "seat": "Kara",
+      "seq": [
+        25,
+        28
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:30:51.662Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 455,
+          "output_tokens": 186,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 178,
+          "duration_ms": 2049,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:31:06.807Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 34198,
+          "output_tokens": 3062,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 2904,
+          "duration_ms": 14172,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:31:12.552Z",
+          "task": "waypoint_judge",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 1306,
+          "output_tokens": 1168,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1034,
+          "duration_ms": 5707,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:31:23.815Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 34931,
+          "output_tokens": 1374,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1274,
+          "duration_ms": 11081,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:31:35.821Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 35429,
+          "output_tokens": 2178,
+          "cached_input_tokens": 32885,
+          "reasoning_tokens": 1809,
+          "duration_ms": 11818,
+          "first_token_ms": 10144,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 1
+        },
+        {
+          "at": "2026-12-31T10:31:49.406Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3506,
+          "output_tokens": 2989,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 2588,
+          "duration_ms": 13571,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:31:52.563Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2812,
+          "output_tokens": 241,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 236,
+          "duration_ms": 2919,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:31:55.760Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4456,
+          "output_tokens": 304,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 299,
+          "duration_ms": 3139,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "set_quest",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "complete_beat",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "tick_objective",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "set_npc",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 2,
+      "tag": 2,
+      "at": "2026-12-31T10:32:01.189Z",
+      "seat": "Brakk",
+      "seq": [
+        31,
+        38
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:32:04.093Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 475,
+          "output_tokens": 227,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 219,
+          "duration_ms": 2853,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:32:11.474Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 34346,
+          "output_tokens": 884,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 853,
+          "duration_ms": 6318,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:32:30.880Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 34441,
+          "output_tokens": 4097,
+          "cached_input_tokens": 32300,
+          "reasoning_tokens": 3595,
+          "duration_ms": 18997,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:32:45.835Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 35442,
+          "output_tokens": 1777,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1760,
+          "duration_ms": 14762,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:32:50.235Z",
+          "task": "waypoint_judge",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 1729,
+          "output_tokens": 1065,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 952,
+          "duration_ms": 4376,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:32:58.376Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 16068,
+          "output_tokens": 1489,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1219,
+          "duration_ms": 8100,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:33:07.405Z",
+          "task": "tools_closed_rescue",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 4,
+          "input_tokens": 16260,
+          "output_tokens": 1306,
+          "cached_input_tokens": 14022,
+          "reasoning_tokens": 957,
+          "duration_ms": 8992,
+          "first_token_ms": 6944,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:33:15.627Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2615,
+          "output_tokens": 532,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 527,
+          "duration_ms": 8192,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:33:27.300Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3544,
+          "output_tokens": 2788,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 2588,
+          "duration_ms": 11648,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:33:32.149Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 5035,
+          "output_tokens": 377,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 372,
+          "duration_ms": 4823,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "move_party",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "npc_reaction",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "complete_beat",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "complete_beat",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 3,
+      "tag": 3,
+      "at": "2026-12-31T10:34:05.517Z",
+      "seat": "Sera",
+      "seq": [
+        41,
+        45
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:34:07.821Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 456,
+          "output_tokens": 238,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 230,
+          "duration_ms": 2277,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:34:14.655Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 34399,
+          "output_tokens": 910,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 890,
+          "duration_ms": 5593,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:34:23.545Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 34483,
+          "output_tokens": 848,
+          "cached_input_tokens": 32353,
+          "reasoning_tokens": 744,
+          "duration_ms": 8589,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:34:35.351Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 34738,
+          "output_tokens": 1885,
+          "cached_input_tokens": 32437,
+          "reasoning_tokens": 1548,
+          "duration_ms": 11654,
+          "first_token_ms": 9465,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:34:49.742Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3119,
+          "output_tokens": 3000,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3000,
+          "duration_ms": 14380,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "length",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:34:53.302Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2777,
+          "output_tokens": 416,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 411,
+          "duration_ms": 3521,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:34:55.636Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4428,
+          "output_tokens": 257,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 252,
+          "duration_ms": 2311,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "social_check",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "skill_check",
+          "detail": "Sera: persuasion on 塔姆·里尔",
+          "expression": "1d20+3",
+          "total": 17,
+          "dc": 15,
+          "success": 1
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 4,
+      "tag": 4,
+      "at": "2026-12-31T10:35:01.441Z",
+      "seat": "Vex",
+      "seq": [
+        48,
+        52
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:35:04.269Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 456,
+          "output_tokens": 370,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 362,
+          "duration_ms": 2806,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:35:12.892Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35539,
+          "output_tokens": 996,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 858,
+          "duration_ms": 7911,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:35:26.059Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 35909,
+          "output_tokens": 2001,
+          "cached_input_tokens": 33493,
+          "reasoning_tokens": 1984,
+          "duration_ms": 13015,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:35:58.362Z",
+          "task": "waypoint_judge",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2514,
+          "output_tokens": 8214,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 8062,
+          "duration_ms": 32269,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:36:11.650Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 36151,
+          "output_tokens": 1785,
+          "cached_input_tokens": 33863,
+          "reasoning_tokens": 1432,
+          "duration_ms": 13241,
+          "first_token_ms": 10710,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:36:18.715Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3561,
+          "output_tokens": 1482,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1320,
+          "duration_ms": 7048,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:36:21.690Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2792,
+          "output_tokens": 307,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 302,
+          "duration_ms": 2628,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:36:26.395Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4443,
+          "output_tokens": 435,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 430,
+          "duration_ms": 4690,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "request_roll",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "complete_beat",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "skill_check",
+          "detail": "investigation",
+          "expression": "1d20+3",
+          "total": 11,
+          "dc": 15,
+          "success": 0
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 5,
+      "tag": 5,
+      "at": "2026-12-31T10:36:31.566Z",
+      "seat": "Kara",
+      "seq": [
+        55,
+        62
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:36:38.618Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35784,
+          "output_tokens": 473,
+          "cached_input_tokens": 28304,
+          "reasoning_tokens": 440,
+          "duration_ms": 5441,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:36:44.628Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 35881,
+          "output_tokens": 810,
+          "cached_input_tokens": 33738,
+          "reasoning_tokens": 785,
+          "duration_ms": 5982,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:36:58.634Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 35974,
+          "output_tokens": 2717,
+          "cached_input_tokens": 33835,
+          "reasoning_tokens": 2235,
+          "duration_ms": 13909,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:10.607Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 17357,
+          "output_tokens": 1252,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 955,
+          "duration_ms": 11785,
+          "first_token_ms": 10079,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:14.399Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2563,
+          "output_tokens": 652,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 647,
+          "duration_ms": 3773,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:18.574Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2590,
+          "output_tokens": 905,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 900,
+          "duration_ms": 4151,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:22.807Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4222,
+          "output_tokens": 253,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 248,
+          "duration_ms": 4220,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "move_party",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "request_roll",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "skill_check",
+          "detail": "perception",
+          "expression": "1d20+2",
+          "total": 14,
+          "dc": 10,
+          "success": 1
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 6,
+      "tag": 6,
+      "at": "2026-12-31T10:37:28.150Z",
+      "seat": "Sera",
+      "seq": [
+        65,
+        73
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:37:30.486Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 452,
+          "output_tokens": 238,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 230,
+          "duration_ms": 2315,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:36.452Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35700,
+          "output_tokens": 806,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 693,
+          "duration_ms": 5150,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:41.150Z",
+          "task": "cast_asked",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 327,
+          "output_tokens": 902,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 892,
+          "duration_ms": 4611,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:46.252Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 36004,
+          "output_tokens": 551,
+          "cached_input_tokens": 33654,
+          "reasoning_tokens": 520,
+          "duration_ms": 4944,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:37:59.957Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 36103,
+          "output_tokens": 2403,
+          "cached_input_tokens": 33958,
+          "reasoning_tokens": 2134,
+          "duration_ms": 13530,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:38:09.033Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 17205,
+          "output_tokens": 1734,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1533,
+          "duration_ms": 8937,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:38:19.504Z",
+          "task": "tools_closed_rescue",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 4,
+          "input_tokens": 17649,
+          "output_tokens": 1005,
+          "cached_input_tokens": 15159,
+          "reasoning_tokens": 720,
+          "duration_ms": 10382,
+          "first_token_ms": 8860,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:38:24.962Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2551,
+          "output_tokens": 719,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 714,
+          "duration_ms": 5184,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:38:30.414Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2571,
+          "output_tokens": 1345,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1255,
+          "duration_ms": 5404,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:38:34.789Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2727,
+          "output_tokens": 742,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 737,
+          "duration_ms": 4341,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:38:49.497Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4370,
+          "output_tokens": 856,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 851,
+          "duration_ms": 14697,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "use_spell_slot",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "update_location",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "request_player_input",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {
+        "Sera": {
+          "conditions": {
+            "before": [],
+            "after": [
+              "shedding light"
+            ]
+          }
+        }
+      },
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 7,
+      "tag": 7,
+      "at": "2026-12-31T10:38:54.299Z",
+      "seat": "Vex",
+      "seq": [
+        77
+      ],
+      "calls": [],
+      "tools": [],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 8,
+      "tag": 8,
+      "at": "2026-12-31T10:39:10.414Z",
+      "seat": "Brakk",
+      "seq": [
+        79
+      ],
+      "calls": [],
+      "tools": [],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 9,
+      "tag": 9,
+      "at": "2026-12-31T10:39:12.240Z",
+      "seat": "Kara",
+      "seq": [
+        81
+      ],
+      "calls": [],
+      "tools": [],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 10,
+      "tag": 10,
+      "at": "2026-12-31T10:39:17.459Z",
+      "seat": "Sera",
+      "seq": [
+        83,
+        91
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:39:22.338Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 542,
+          "output_tokens": 340,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 332,
+          "duration_ms": 4844,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:39:30.614Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35719,
+          "output_tokens": 890,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 768,
+          "duration_ms": 7030,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:39:41.841Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 36060,
+          "output_tokens": 1668,
+          "cached_input_tokens": 33673,
+          "reasoning_tokens": 1476,
+          "duration_ms": 11142,
+          "first_token_ms": 10483,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:39:45.779Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3354,
+          "output_tokens": 781,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 776,
+          "duration_ms": 3934,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:39:49.204Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 5193,
+          "output_tokens": 630,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 625,
+          "duration_ms": 3364,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:39:55.281Z",
+          "task": "waypoint_judge",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2532,
+          "output_tokens": 1416,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1348,
+          "duration_ms": 5921,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "request_roll",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "skill_check",
+          "detail": "investigation",
+          "expression": "1d20",
+          "total": 9,
+          "dc": 10,
+          "success": 0
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 11,
+      "tag": 11,
+      "at": "2026-12-31T10:39:59.570Z",
+      "seat": "Kara",
+      "seq": [
+        94,
+        100
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:40:04.233Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 444,
+          "output_tokens": 255,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 247,
+          "duration_ms": 4641,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:08.582Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35786,
+          "output_tokens": 214,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 184,
+          "duration_ms": 3447,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:11.369Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 35880,
+          "output_tokens": 155,
+          "cached_input_tokens": 33740,
+          "reasoning_tokens": 125,
+          "duration_ms": 2737,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:21.007Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 35978,
+          "output_tokens": 1330,
+          "cached_input_tokens": 33834,
+          "reasoning_tokens": 1115,
+          "duration_ms": 9485,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:30.686Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 16796,
+          "output_tokens": 1806,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1745,
+          "duration_ms": 9303,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:38.144Z",
+          "task": "tools_closed_rescue",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 4,
+          "input_tokens": 17112,
+          "output_tokens": 1077,
+          "cached_input_tokens": 14750,
+          "reasoning_tokens": 805,
+          "duration_ms": 7433,
+          "first_token_ms": 6130,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:42.365Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2538,
+          "output_tokens": 620,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 615,
+          "duration_ms": 4213,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:48.069Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2544,
+          "output_tokens": 925,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 920,
+          "duration_ms": 5655,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:52.961Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2714,
+          "output_tokens": 221,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 216,
+          "duration_ms": 4888,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:40:56.154Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4349,
+          "output_tokens": 383,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 378,
+          "duration_ms": 3177,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "request_player_input",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 12,
+      "tag": 12,
+      "at": "2026-12-31T10:41:01.432Z",
+      "seat": "Brakk",
+      "seq": [
+        103,
+        112
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:41:08.010Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35802,
+          "output_tokens": 856,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 809,
+          "duration_ms": 5668,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:41:25.337Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 35951,
+          "output_tokens": 4107,
+          "cached_input_tokens": 33756,
+          "reasoning_tokens": 4040,
+          "duration_ms": 17282,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:41:51.148Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 36170,
+          "output_tokens": 3588,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3166,
+          "duration_ms": 25708,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:41:57.139Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 17435,
+          "output_tokens": 1021,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 822,
+          "duration_ms": 5831,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:42:07.345Z",
+          "task": "tools_closed_rescue",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 4,
+          "input_tokens": 17627,
+          "output_tokens": 1390,
+          "cached_input_tokens": 15389,
+          "reasoning_tokens": 1055,
+          "duration_ms": 10094,
+          "first_token_ms": 8569,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:42:10.574Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2601,
+          "output_tokens": 528,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 523,
+          "duration_ms": 3225,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:42:16.447Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2605,
+          "output_tokens": 717,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 712,
+          "duration_ms": 5846,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:42:20.525Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4264,
+          "output_tokens": 679,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 674,
+          "duration_ms": 4010,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "move_party",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "group_check",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 13,
+      "tag": 13,
+      "at": "2026-12-31T10:42:46.508Z",
+      "seat": "Vex",
+      "seq": [
+        115,
+        121
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:42:49.470Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 458,
+          "output_tokens": 249,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 241,
+          "duration_ms": 2269,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:42:57.643Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35901,
+          "output_tokens": 850,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 823,
+          "duration_ms": 5992,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:02.431Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 35992,
+          "output_tokens": 781,
+          "cached_input_tokens": 33855,
+          "reasoning_tokens": 752,
+          "duration_ms": 4747,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:08.457Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 36089,
+          "output_tokens": 848,
+          "cached_input_tokens": 33946,
+          "reasoning_tokens": 741,
+          "duration_ms": 5980,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:11.408Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 16813,
+          "output_tokens": 187,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 72,
+          "duration_ms": 2866,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:19.696Z",
+          "task": "tools_closed_rescue",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 4,
+          "input_tokens": 17005,
+          "output_tokens": 1367,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1143,
+          "duration_ms": 8268,
+          "first_token_ms": 7194,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:23.279Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2490,
+          "output_tokens": 614,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 609,
+          "duration_ms": 3576,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:27.728Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2494,
+          "output_tokens": 794,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 789,
+          "duration_ms": 4422,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:32.354Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2666,
+          "output_tokens": 566,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 561,
+          "duration_ms": 4623,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:35.640Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4316,
+          "output_tokens": 509,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 504,
+          "duration_ms": 3255,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:43:48.110Z",
+          "task": "waypoint_judge",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3168,
+          "output_tokens": 3467,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3391,
+          "duration_ms": 12295,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "request_roll",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 14,
+      "tag": 14,
+      "at": "2026-12-31T10:43:52.439Z",
+      "seat": "Kara",
+      "seq": [
+        124,
+        131
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:43:55.703Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 437,
+          "output_tokens": 286,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 278,
+          "duration_ms": 3242,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:02.082Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35842,
+          "output_tokens": 445,
+          "cached_input_tokens": 28304,
+          "reasoning_tokens": 387,
+          "duration_ms": 5784,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:19.909Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 36006,
+          "output_tokens": 3557,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 2839,
+          "duration_ms": 17749,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:25.581Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 37182,
+          "output_tokens": 688,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 464,
+          "duration_ms": 5600,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:38.639Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 18009,
+          "output_tokens": 1779,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1376,
+          "duration_ms": 12983,
+          "first_token_ms": 11300,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:41.726Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2669,
+          "output_tokens": 462,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 457,
+          "duration_ms": 3074,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:49.632Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2675,
+          "output_tokens": 823,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 818,
+          "duration_ms": 7882,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:54.573Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2845,
+          "output_tokens": 1187,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1182,
+          "duration_ms": 4663,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:44:57.439Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4474,
+          "output_tokens": 379,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 374,
+          "duration_ms": 2849,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "search_lore",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "update_location",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "check_notice",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 15,
+      "tag": 15,
+      "at": "2026-12-31T10:45:03.135Z",
+      "seat": "Brakk",
+      "seq": [
+        134,
+        141
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:45:05.029Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 458,
+          "output_tokens": 215,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 207,
+          "duration_ms": 1853,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:45:12.654Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35854,
+          "output_tokens": 1117,
+          "cached_input_tokens": 29544,
+          "reasoning_tokens": 881,
+          "duration_ms": 6238,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:45:22.937Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 36307,
+          "output_tokens": 1888,
+          "cached_input_tokens": 33808,
+          "reasoning_tokens": 1706,
+          "duration_ms": 10179,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:45:31.264Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 36552,
+          "output_tokens": 1180,
+          "cached_input_tokens": 34261,
+          "reasoning_tokens": 769,
+          "duration_ms": 8285,
+          "first_token_ms": 5699,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:45:35.502Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2688,
+          "output_tokens": 938,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 933,
+          "duration_ms": 4231,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:45:40.439Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2852,
+          "output_tokens": 1084,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1079,
+          "duration_ms": 4803,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:45:44.482Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4502,
+          "output_tokens": 592,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 587,
+          "duration_ms": 4030,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "check_notice",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "update_location",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 16,
+      "tag": 16,
+      "at": "2026-12-31T10:45:48.913Z",
+      "seat": "Vex",
+      "seq": [
+        144,
+        152
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:45:51.374Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 453,
+          "output_tokens": 225,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 217,
+          "duration_ms": 2433,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:45:56.898Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35849,
+          "output_tokens": 749,
+          "cached_input_tokens": 29544,
+          "reasoning_tokens": 633,
+          "duration_ms": 4913,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:46:10.329Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 36128,
+          "output_tokens": 2524,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 2346,
+          "duration_ms": 13274,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:46:23.281Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 36369,
+          "output_tokens": 2299,
+          "cached_input_tokens": 33803,
+          "reasoning_tokens": 1970,
+          "duration_ms": 12892,
+          "first_token_ms": 10994,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:46:29.325Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2631,
+          "output_tokens": 1314,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1309,
+          "duration_ms": 6035,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:46:34.120Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2771,
+          "output_tokens": 997,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 992,
+          "duration_ms": 4763,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:46:38.903Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 4416,
+          "output_tokens": 1039,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1034,
+          "duration_ms": 4774,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:46:54.469Z",
+          "task": "waypoint_judge",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3648,
+          "output_tokens": 4692,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 4629,
+          "duration_ms": 15378,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "request_roll",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "update_location",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "ability_check",
+          "detail": "dex",
+          "expression": "1d20+5",
+          "total": 16,
+          "dc": 12,
+          "success": 1
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 17,
+      "tag": 17,
+      "at": "2026-12-31T10:46:58.977Z",
+      "seat": "Sera",
+      "seq": [
+        155,
+        176
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:47:02.755Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 451,
+          "output_tokens": 467,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 459,
+          "duration_ms": 3444,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:47:09.689Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35798,
+          "output_tokens": 891,
+          "cached_input_tokens": 29544,
+          "reasoning_tokens": 685,
+          "duration_ms": 5633,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:47:12.529Z",
+          "task": "cast_asked",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 327,
+          "output_tokens": 319,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 309,
+          "duration_ms": 2753,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:47:27.226Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 36146,
+          "output_tokens": 1364,
+          "cached_input_tokens": 33752,
+          "reasoning_tokens": 1110,
+          "duration_ms": 14447,
+          "first_token_ms": 13337,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:47:34.782Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 3408,
+          "output_tokens": 1959,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1841,
+          "duration_ms": 7541,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:47:38.899Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 5017,
+          "output_tokens": 652,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 647,
+          "duration_ms": 3786,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "cast_buff",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {
+        "Brakk": {
+          "conditions": {
+            "before": [],
+            "after": [
+              "blessed"
+            ]
+          }
+        },
+        "Kara": {
+          "conditions": {
+            "before": [],
+            "after": [
+              "blessed"
+            ]
+          }
+        },
+        "Vex": {
+          "conditions": {
+            "before": [],
+            "after": [
+              "blessed"
+            ]
+          }
+        },
+        "Sera": {
+          "concentrating_on": {
+            "before": null,
+            "after": "Bless"
+          },
+          "spellcasting": {
+            "before": {
+              "ability": "wis",
+              "slots": {
+                "1": {
+                  "max": 2,
+                  "used": 0
+                }
+              },
+              "prepared": [
+                "Cure Wounds",
+                "Bless",
+                "Guiding Bolt",
+                "Healing Word"
+              ],
+              "known": [],
+              "cantrips": [
+                "Sacred Flame",
+                "Guidance",
+                "Light"
+              ]
+            },
+            "after": {
+              "ability": "wis",
+              "slots": {
+                "1": {
+                  "max": 2,
+                  "used": 1
+                }
+              },
+              "prepared": [
+                "Cure Wounds",
+                "Bless",
+                "Guiding Bolt",
+                "Healing Word"
+              ],
+              "known": [],
+              "cantrips": [
+                "Sacred Flame",
+                "Guidance",
+                "Light"
+              ]
+            }
+          }
+        }
+      },
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 18,
+      "tag": 18,
+      "at": "2026-12-31T10:47:47.468Z",
+      "seat": "Brakk",
+      "seq": [
+        179,
+        200
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:47:49.198Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 442,
+          "output_tokens": 189,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 181,
+          "duration_ms": 1698,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:47:54.071Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 35869,
+          "output_tokens": 412,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 392,
+          "duration_ms": 3784,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:48:01.480Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 35953,
+          "output_tokens": 1214,
+          "cached_input_tokens": 33823,
+          "reasoning_tokens": 1140,
+          "duration_ms": 7319,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:48:05.695Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 475,
+          "output_tokens": 790,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 763,
+          "duration_ms": 4201,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:48:15.538Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 40963,
+          "output_tokens": 1655,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1344,
+          "duration_ms": 9216,
+          "first_token_ms": 7732,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:48:19.385Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2536,
+          "output_tokens": 707,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 702,
+          "duration_ms": 3813,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "recall_story",
+          "result": "error",
+          "flags": {
+            "retry": true
+          }
+        },
+        {
+          "name": "start_encounter",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "request_player_input",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "initiative",
+          "detail": "initiative",
+          "expression": "1d20+2",
+          "total": 12,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "initiative",
+          "detail": "initiative",
+          "expression": "1d20+2",
+          "total": 3,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "initiative",
+          "detail": "initiative",
+          "expression": "1d20+3",
+          "total": 7,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "initiative",
+          "detail": "initiative",
+          "expression": "1d20-1",
+          "total": 10,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 19,
+      "tag": 19,
+      "at": "2026-12-31T10:48:23.683Z",
+      "seat": "Brakk",
+      "seq": [
+        204,
+        215,
+        233
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:48:30.441Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 47890,
+          "output_tokens": 880,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 769,
+          "duration_ms": 5542,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:48:44.698Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 474,
+          "output_tokens": 3000,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3000,
+          "duration_ms": 14241,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "length",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:48:55.546Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 48320,
+          "output_tokens": 800,
+          "cached_input_tokens": 45844,
+          "reasoning_tokens": 646,
+          "duration_ms": 10495,
+          "first_token_ms": 9911,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:00.568Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2482,
+          "output_tokens": 1112,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1107,
+          "duration_ms": 4997,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:03.012Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2297,
+          "output_tokens": 259,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 242,
+          "duration_ms": 2078,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "pc_attack",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Greataxe vs 巨鼠 1",
+          "expression": "1d20+5+1d4",
+          "total": 20,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "damage",
+          "detail": "Greataxe vs 巨鼠 1",
+          "expression": "1d12+3",
+          "total": 15,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 20,
+      "tag": 20,
+      "at": "2026-12-31T10:49:07.321Z",
+      "seat": "Sera",
+      "seq": [
+        238,
+        244,
+        245
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:49:12.240Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 47640,
+          "output_tokens": 524,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 401,
+          "duration_ms": 4244,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:14.598Z",
+          "task": "cast_asked",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 327,
+          "output_tokens": 242,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 229,
+          "duration_ms": 2284,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:17.157Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 481,
+          "output_tokens": 289,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 262,
+          "duration_ms": 2557,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:21.306Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 47908,
+          "output_tokens": 267,
+          "cached_input_tokens": 45594,
+          "reasoning_tokens": 212,
+          "duration_ms": 3635,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:26.601Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 48045,
+          "output_tokens": 692,
+          "cached_input_tokens": 45862,
+          "reasoning_tokens": 559,
+          "duration_ms": 5142,
+          "first_token_ms": 4575,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:38.541Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2456,
+          "output_tokens": 3000,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3000,
+          "duration_ms": 11931,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "length",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "cast_at_enemy",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "end_turn",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        10,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 21,
+      "tag": 21,
+      "at": "2026-12-31T10:49:43.271Z",
+      "seat": "Vex",
+      "seq": [
+        249,
+        269,
+        271
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:49:51.915Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": 47752,
+          "output_tokens": 1400,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1349,
+          "duration_ms": 8018,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:55.631Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 480,
+          "output_tokens": 629,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 602,
+          "duration_ms": 3694,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:49:59.340Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 1,
+          "input_tokens": 47976,
+          "output_tokens": 387,
+          "cached_input_tokens": 45706,
+          "reasoning_tokens": 281,
+          "duration_ms": 3520,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:50:05.580Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 2,
+          "input_tokens": 48492,
+          "output_tokens": 929,
+          "cached_input_tokens": 45930,
+          "reasoning_tokens": 630,
+          "duration_ms": 5692,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:50:15.106Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 3,
+          "input_tokens": 25076,
+          "output_tokens": 1898,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1713,
+          "duration_ms": 8740,
+          "first_token_ms": 8060,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 1
+        },
+        {
+          "at": "2026-12-31T10:50:18.450Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": 2474,
+          "output_tokens": 583,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 578,
+          "duration_ms": 3326,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:50:19.848Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "gemini-helium",
+          "call_index": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "duration_ms": 1373,
+          "first_token_ms": null,
+          "outcome": "error",
+          "finish_reason": null,
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "move_token",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "pc_attack",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "enemy_attack",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "enemy_attack",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "enemy_attack",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Shortbow vs 巨鼠 2",
+          "expression": "1d20+5+1d4",
+          "total": 7,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "attack",
+          "detail": "Bite vs Brakk",
+          "expression": "1d20+4",
+          "total": 13,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "attack",
+          "detail": "Bite vs Vex",
+          "expression": "1d20+4",
+          "total": 20,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "damage",
+          "detail": "Bite vs Vex",
+          "expression": "1d4+2",
+          "total": 3,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "attack",
+          "detail": "Bite vs Brakk",
+          "expression": "2d20kh1+4",
+          "total": 15,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "damage",
+          "detail": "Bite vs Brakk",
+          "expression": "1d4+2",
+          "total": 3,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {
+        "Brakk": {
+          "current_hp": {
+            "before": 14,
+            "after": 11
+          }
+        },
+        "Vex": {
+          "current_hp": {
+            "before": 10,
+            "after": 7
+          },
+          "equipment": {
+            "before": [
+              {
+                "name": "Rapier",
+                "equipped": true
+              },
+              {
+                "name": "Shortbow",
+                "equipped": false
+              },
+              {
+                "name": "Quiver",
+                "equipped": false
+              },
+              {
+                "name": "Arrows",
+                "equipped": false
+              },
+              {
+                "name": "Backpack",
+                "equipped": false
+              },
+              {
+                "name": "Ball Bearings (bag of 1000)",
+                "equipped": false
+              },
+              {
+                "name": "String (10 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Bell",
+                "equipped": false
+              },
+              {
+                "name": "Candle",
+                "equipped": false
+              },
+              {
+                "name": "Crowbar",
+                "equipped": false
+              },
+              {
+                "name": "Hammer",
+                "equipped": false
+              },
+              {
+                "name": "Piton",
+                "equipped": false
+              },
+              {
+                "name": "Lantern, Hooded",
+                "equipped": false
+              },
+              {
+                "name": "Oil (flask)",
+                "equipped": false
+              },
+              {
+                "name": "Rations (1 day)",
+                "equipped": false
+              },
+              {
+                "name": "Tinderbox",
+                "equipped": false
+              },
+              {
+                "name": "Waterskin",
+                "equipped": false
+              },
+              {
+                "name": "Rope, Hempen (50 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Leather",
+                "equipped": true
+              },
+              {
+                "name": "Dagger",
+                "equipped": false
+              },
+              {
+                "name": "Thieves' Tools",
+                "equipped": false
+              }
+            ],
+            "after": [
+              {
+                "name": "Rapier",
+                "equipped": false
+              },
+              {
+                "name": "Shortbow",
+                "equipped": true
+              },
+              {
+                "name": "Quiver",
+                "equipped": false
+              },
+              {
+                "name": "Arrows",
+                "equipped": false
+              },
+              {
+                "name": "Backpack",
+                "equipped": false
+              },
+              {
+                "name": "Ball Bearings (bag of 1000)",
+                "equipped": false
+              },
+              {
+                "name": "String (10 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Bell",
+                "equipped": false
+              },
+              {
+                "name": "Candle",
+                "equipped": false
+              },
+              {
+                "name": "Crowbar",
+                "equipped": false
+              },
+              {
+                "name": "Hammer",
+                "equipped": false
+              },
+              {
+                "name": "Piton",
+                "equipped": false
+              },
+              {
+                "name": "Lantern, Hooded",
+                "equipped": false
+              },
+              {
+                "name": "Oil (flask)",
+                "equipped": false
+              },
+              {
+                "name": "Rations (1 day)",
+                "equipped": false
+              },
+              {
+                "name": "Tinderbox",
+                "equipped": false
+              },
+              {
+                "name": "Waterskin",
+                "equipped": false
+              },
+              {
+                "name": "Rope, Hempen (50 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Leather",
+                "equipped": true
+              },
+              {
+                "name": "Dagger",
+                "equipped": false
+              },
+              {
+                "name": "Thieves' Tools",
+                "equipped": false
+              }
+            ]
+          }
+        }
+      },
+      "hp": [
+        11,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1
+    },
+    {
+      "turn": 22,
+      "tag": 22,
+      "at": "2026-12-31T10:50:24.306Z",
+      "seat": "Kara",
+      "seq": [
+        275,
+        276,
+        279
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:50:26.511Z",
+          "task": "turn",
+          "role": "story",
+          "model": "gemini-helium",
+          "call_index": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "duration_ms": 796,
+          "first_token_ms": null,
+          "outcome": "error",
+          "finish_reason": null,
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:52:37.867Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "duration_ms": 806,
+          "first_token_ms": null,
+          "outcome": "error",
+          "finish_reason": null,
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        11,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1
+    }
+  ]
+}
