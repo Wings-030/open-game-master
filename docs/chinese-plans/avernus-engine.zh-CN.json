@@ -1,0 +1,1871 @@
+{
+  "title": "坠入阿弗纳斯 · 无名者的渡资",
+  "description": "被遗忘的国度，艾尔托瑞尔已被铁链缚在阿弗纳斯上空。血战的火光映红冥河。玩家是从博德之门来的五级人类法师塞维林·维斯特，正设法带难民逃离扎瑞尔的领地。西欧黑暗奇幻。叙事、对白、人名、地名全部用简体中文，姓名只用西幻中文音译，不使用中式姓名、拉丁字母或拼音。每轮约一百五十字，给玩家留出决定的空间。",
+  "scene": "阿弗纳斯，冥河边的断桨渡口。地狱骑士莉奥诺拉·瓦尔登守着一车难民，掌中有一份失去签名的渡鸦印契。她想救人，但不愿再让任何人签约。此刻渡口尚无战斗。",
+  "lore": {
+    "id": "ref-1",
+    "title": "渡鸦印契",
+    "body": "冥河渡口的渡鸦印契以记忆作抵押。把一枚弯曲的银针穿过蜡封上渡鸦的左眼，可以显出被抹去的签名，不必签下新的契约。地狱骑士莉奥诺拉·瓦尔登知道这个秘密。"
+  },
+  "revision": "bd1616c0b",
+  "start": "2026-12-31T02:37:33.716Z",
+  "model": "gemini-helium",
+  "language": "chinese",
+  "reader": "zh",
+  "translationEnabled": true,
+  "embedding": "test double",
+  "images": false,
+  "tts": false,
+  "steps": [
+    {
+      "content": "我指着渡鸦印契上那片空白，低声问莉奥诺拉：“如果不签下自己的名字，有没有办法让原来的签名重新显现？”",
+      "before": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "foes": []
+      },
+      "firstCall": 1,
+      "start": "2026-12-31T02:37:34.537Z",
+      "http": 202,
+      "durationMs": 34438,
+      "after": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "foes": []
+      },
+      "lastCall": 4,
+      "turnId": "ref-3"
+    },
+    {
+      "content": "我可以施放火球术吗？",
+      "before": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "foes": [
+          {
+            "id": "ref-9",
+            "name": "Cult Fanatic",
+            "hp": 33,
+            "status": "alive"
+          }
+        ]
+      },
+      "firstCall": 5,
+      "start": "2026-12-31T02:38:09.280Z",
+      "http": 202,
+      "durationMs": 12317,
+      "after": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "foes": [
+          {
+            "id": "ref-9",
+            "name": "Cult Fanatic",
+            "hp": 33,
+            "status": "alive"
+          }
+        ]
+      },
+      "lastCall": 6,
+      "turnId": "ref-10"
+    },
+    {
+      "content": "我不施放火球术。",
+      "before": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "foes": [
+          {
+            "id": "ref-9",
+            "name": "Cult Fanatic",
+            "hp": 33,
+            "status": "alive"
+          }
+        ]
+      },
+      "firstCall": 7,
+      "start": "2026-12-31T02:38:21.603Z",
+      "http": 202,
+      "durationMs": 32476,
+      "after": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "foes": [
+          {
+            "id": "ref-9",
+            "name": "Cult Fanatic",
+            "hp": 33,
+            "status": "alive"
+          }
+        ]
+      },
+      "lastCall": 10,
+      "turnId": "ref-13"
+    },
+    {
+      "content": "我向那名邪教狂信徒脚下的（10，5）施放火球术。",
+      "before": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 0
+          }
+        },
+        "foes": [
+          {
+            "id": "ref-9",
+            "name": "Cult Fanatic",
+            "hp": 33,
+            "status": "alive"
+          }
+        ]
+      },
+      "firstCall": 11,
+      "start": "2026-12-31T02:38:54.086Z",
+      "http": 202,
+      "durationMs": 61433,
+      "after": {
+        "hero": "ref-2",
+        "hp": 32,
+        "slots": {
+          "1": {
+            "max": 4,
+            "used": 0
+          },
+          "2": {
+            "max": 3,
+            "used": 0
+          },
+          "3": {
+            "max": 2,
+            "used": 1
+          }
+        },
+        "foes": []
+      },
+      "lastCall": 18,
+      "turnId": "ref-16"
+    }
+  ],
+  "model_calls": [
+    {
+      "id": 1,
+      "at": "2026-12-31T02:37:46.383Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-3",
+      "call_index": 0,
+      "window_tokens": 16384,
+      "planned_input_tokens": 19332,
+      "input_tokens": 27086,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 1993,
+      "reasoning_tokens": 1554,
+      "max_output_tokens": null,
+      "tool_count": 29,
+      "tool_tokens": 9471,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 11079,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "tool_calls",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 2,
+      "at": "2026-12-31T02:37:56.938Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-3",
+      "call_index": 1,
+      "window_tokens": 16384,
+      "planned_input_tokens": 22740,
+      "input_tokens": 28689,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 955,
+      "reasoning_tokens": 793,
+      "max_output_tokens": null,
+      "tool_count": 30,
+      "tool_tokens": 9933,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 10475,
+      "first_token_ms": 10004,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 3,
+      "at": "2026-12-31T02:38:05.828Z",
+      "task": "claims",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 4562,
+      "input_tokens": 3875,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 2016,
+      "reasoning_tokens": 1838,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 8857,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 4,
+      "at": "2026-12-31T02:38:08.827Z",
+      "task": "item_moves",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 5528,
+      "input_tokens": 4626,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 434,
+      "reasoning_tokens": 429,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 2859,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 5,
+      "at": "2026-12-31T02:38:17.127Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-10",
+      "call_index": 0,
+      "window_tokens": 16384,
+      "planned_input_tokens": 35758,
+      "input_tokens": 39850,
+      "cached_input_tokens": 31626,
+      "cache_write_tokens": null,
+      "output_tokens": 975,
+      "reasoning_tokens": 850,
+      "max_output_tokens": null,
+      "tool_count": 32,
+      "tool_tokens": 12618,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 7699,
+      "first_token_ms": 7116,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 6,
+      "at": "2026-12-31T02:38:21.549Z",
+      "task": "claims",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 2792,
+      "input_tokens": 2321,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 683,
+      "reasoning_tokens": 678,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 4416,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 7,
+      "at": "2026-12-31T02:38:34.485Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-13",
+      "call_index": 0,
+      "window_tokens": 16384,
+      "planned_input_tokens": 36915,
+      "input_tokens": 39753,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 852,
+      "reasoning_tokens": 777,
+      "max_output_tokens": null,
+      "tool_count": 32,
+      "tool_tokens": 12618,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 12636,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "tool_calls",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 8,
+      "at": "2026-12-31T02:38:47.576Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-13",
+      "call_index": 1,
+      "window_tokens": 16384,
+      "planned_input_tokens": 38003,
+      "input_tokens": 39952,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 729,
+      "reasoning_tokens": 638,
+      "max_output_tokens": null,
+      "tool_count": 32,
+      "tool_tokens": 12618,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 13057,
+      "first_token_ms": 12838,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 9,
+      "at": "2026-12-31T02:38:51.382Z",
+      "task": "claims",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 2893,
+      "input_tokens": 2291,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 519,
+      "reasoning_tokens": 514,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 3802,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 10,
+      "at": "2026-12-31T02:38:54.041Z",
+      "task": "player_word",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 639,
+      "input_tokens": 455,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 258,
+      "reasoning_tokens": 231,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 2649,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 11,
+      "at": "2026-12-31T02:38:58.355Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-16",
+      "call_index": 0,
+      "window_tokens": 16384,
+      "planned_input_tokens": 38257,
+      "input_tokens": 39626,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 614,
+      "reasoning_tokens": 480,
+      "max_output_tokens": null,
+      "tool_count": 32,
+      "tool_tokens": 12618,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 4118,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "tool_calls",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 12,
+      "at": "2026-12-31T02:39:02.438Z",
+      "task": "cast_asked",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 444,
+      "input_tokens": 322,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 609,
+      "reasoning_tokens": 595,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 3976,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 13,
+      "at": "2026-12-31T02:39:05.135Z",
+      "task": "player_word",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 651,
+      "input_tokens": 471,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 231,
+      "reasoning_tokens": 204,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 2694,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 14,
+      "at": "2026-12-31T02:39:31.404Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-16",
+      "call_index": 1,
+      "window_tokens": 16384,
+      "planned_input_tokens": 35468,
+      "input_tokens": 34930,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 1227,
+      "reasoning_tokens": 1142,
+      "max_output_tokens": null,
+      "tool_count": 30,
+      "tool_tokens": 9933,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 26056,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "tool_calls",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 15,
+      "at": "2026-12-31T02:39:40.494Z",
+      "task": "turn",
+      "role": "story",
+      "model": "gemini-helium",
+      "turn_id": "ref-16",
+      "call_index": 2,
+      "window_tokens": 16384,
+      "planned_input_tokens": 35149,
+      "input_tokens": 35130,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 1457,
+      "reasoning_tokens": 1316,
+      "max_output_tokens": null,
+      "tool_count": 30,
+      "tool_tokens": 9933,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 9067,
+      "first_token_ms": 8627,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 16,
+      "at": "2026-12-31T02:39:47.833Z",
+      "task": "claims",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 3932,
+      "input_tokens": 3159,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 1727,
+      "reasoning_tokens": 1543,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 6998,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 17,
+      "at": "2026-12-31T02:39:50.693Z",
+      "task": "claims",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 3099,
+      "input_tokens": 2468,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 387,
+      "reasoning_tokens": 382,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 2848,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    },
+    {
+      "id": 18,
+      "at": "2026-12-31T02:39:55.476Z",
+      "task": "item_moves",
+      "role": "utility",
+      "model": "gemini-helium",
+      "turn_id": null,
+      "call_index": null,
+      "window_tokens": 16384,
+      "planned_input_tokens": 4201,
+      "input_tokens": 3337,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": null,
+      "output_tokens": 381,
+      "reasoning_tokens": 376,
+      "max_output_tokens": 3000,
+      "tool_count": 0,
+      "tool_tokens": 0,
+      "fit_dropped": 0,
+      "fit_clipped": 0,
+      "duration_ms": 4778,
+      "first_token_ms": null,
+      "prompt_ms": null,
+      "generate_ms": null,
+      "load_ms": null,
+      "finish_reason": "stop",
+      "outcome": "ok",
+      "fallback": null
+    }
+  ],
+  "usage_events": [
+    {
+      "id": 1,
+      "at": "2026-12-31T02:37:46.382Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 27086,
+      "output_tokens": 1993,
+      "duration_ms": 11079,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 1554
+    },
+    {
+      "id": 2,
+      "at": "2026-12-31T02:37:56.937Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 28689,
+      "output_tokens": 955,
+      "duration_ms": 10475,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 793
+    },
+    {
+      "id": 3,
+      "at": "2026-12-31T02:38:05.828Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 3875,
+      "output_tokens": 2016,
+      "duration_ms": 8857,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 1838
+    },
+    {
+      "id": 4,
+      "at": "2026-12-31T02:38:08.826Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 4626,
+      "output_tokens": 434,
+      "duration_ms": 2859,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 429
+    },
+    {
+      "id": 5,
+      "at": "2026-12-31T02:38:17.126Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 39850,
+      "output_tokens": 975,
+      "duration_ms": 7699,
+      "cached_input_tokens": 31626,
+      "reasoning_tokens": 850
+    },
+    {
+      "id": 6,
+      "at": "2026-12-31T02:38:21.548Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 2321,
+      "output_tokens": 683,
+      "duration_ms": 4416,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 678
+    },
+    {
+      "id": 7,
+      "at": "2026-12-31T02:38:34.485Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 39753,
+      "output_tokens": 852,
+      "duration_ms": 12636,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 777
+    },
+    {
+      "id": 8,
+      "at": "2026-12-31T02:38:47.574Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 39952,
+      "output_tokens": 729,
+      "duration_ms": 13057,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 638
+    },
+    {
+      "id": 9,
+      "at": "2026-12-31T02:38:51.382Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 2291,
+      "output_tokens": 519,
+      "duration_ms": 3802,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 514
+    },
+    {
+      "id": 10,
+      "at": "2026-12-31T02:38:54.041Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 455,
+      "output_tokens": 258,
+      "duration_ms": 2649,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 231
+    },
+    {
+      "id": 11,
+      "at": "2026-12-31T02:38:58.355Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 39626,
+      "output_tokens": 614,
+      "duration_ms": 4118,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 480
+    },
+    {
+      "id": 12,
+      "at": "2026-12-31T02:39:02.438Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 322,
+      "output_tokens": 609,
+      "duration_ms": 3976,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 595
+    },
+    {
+      "id": 13,
+      "at": "2026-12-31T02:39:05.135Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 471,
+      "output_tokens": 231,
+      "duration_ms": 2694,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 204
+    },
+    {
+      "id": 14,
+      "at": "2026-12-31T02:39:31.403Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 34930,
+      "output_tokens": 1227,
+      "duration_ms": 26056,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 1142
+    },
+    {
+      "id": 15,
+      "at": "2026-12-31T02:39:40.493Z",
+      "role": "story",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 35130,
+      "output_tokens": 1457,
+      "duration_ms": 9067,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 1316
+    },
+    {
+      "id": 16,
+      "at": "2026-12-31T02:39:47.833Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 3159,
+      "output_tokens": 1727,
+      "duration_ms": 6998,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 1543
+    },
+    {
+      "id": 17,
+      "at": "2026-12-31T02:39:50.693Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 2468,
+      "output_tokens": 387,
+      "duration_ms": 2848,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 382
+    },
+    {
+      "id": 18,
+      "at": "2026-12-31T02:39:55.476Z",
+      "role": "utility",
+      "model": "gemini-helium",
+      "calls": 1,
+      "input_tokens": 3337,
+      "output_tokens": 381,
+      "duration_ms": 4778,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 376
+    }
+  ],
+  "rolls": [
+    {
+      "id": "ref-6",
+      "character_id": null,
+      "requested_by": "dm",
+      "roll_kind": "initiative",
+      "detail": "Cult Fanatic: initiative",
+      "expression": "1d20+2",
+      "advantage": "none",
+      "dc": null,
+      "total": 3,
+      "success": null,
+      "breakdown_json": "{\"expression\":\"1d20+2\",\"total\":3,\"terms\":[{\"kind\":\"dice\",\"sign\":1,\"count\":1,\"sides\":20,\"dice\":[{\"sides\":20,\"value\":1,\"kept\":true}],\"subtotal\":1},{\"kind\":\"modifier\",\"sign\":1,\"value\":2}],\"natural\":1,\"crit\":\"nat1\"}",
+      "message_id": null,
+      "created_at": "2026-12-31T02:38:09.113Z"
+    },
+    {
+      "id": "ref-7",
+      "character_id": "ref-2",
+      "requested_by": "dm",
+      "roll_kind": "initiative",
+      "detail": "initiative",
+      "expression": "1d20+2",
+      "advantage": "none",
+      "dc": null,
+      "total": 17,
+      "success": null,
+      "breakdown_json": "{\"expression\":\"1d20+2\",\"total\":17,\"terms\":[{\"kind\":\"dice\",\"sign\":1,\"count\":1,\"sides\":20,\"dice\":[{\"sides\":20,\"value\":15,\"kept\":true}],\"subtotal\":15},{\"kind\":\"modifier\",\"sign\":1,\"value\":2}],\"natural\":15}",
+      "message_id": null,
+      "created_at": "2026-12-31T02:38:09.157Z"
+    },
+    {
+      "id": "ref-17",
+      "character_id": null,
+      "requested_by": "dm",
+      "roll_kind": "damage",
+      "detail": "Fireball on Cult Fanatic",
+      "expression": "8d6",
+      "advantage": "none",
+      "dc": null,
+      "total": 40,
+      "success": null,
+      "breakdown_json": "{\"expression\":\"8d6\",\"total\":40,\"terms\":[{\"kind\":\"dice\",\"sign\":1,\"count\":8,\"sides\":6,\"dice\":[{\"sides\":6,\"value\":5,\"kept\":true},{\"sides\":6,\"value\":4,\"kept\":true},{\"sides\":6,\"value\":5,\"kept\":true},{\"sides\":6,\"value\":6,\"kept\":true},{\"sides\":6,\"value\":6,\"kept\":true},{\"sides\":6,\"value\":5,\"kept\":true},{\"sides\":6,\"value\":5,\"kept\":true},{\"sides\":6,\"value\":4,\"kept\":true}],\"subtotal\":40}]}",
+      "message_id": null,
+      "created_at": "2026-12-31T02:39:05.254Z"
+    },
+    {
+      "id": "ref-18",
+      "character_id": null,
+      "requested_by": "dm",
+      "roll_kind": "saving_throw",
+      "detail": "Cult Fanatic: DEX save against Fireball",
+      "expression": "1d20+2",
+      "advantage": "none",
+      "dc": 15,
+      "total": 11,
+      "success": 0,
+      "breakdown_json": "{\"expression\":\"1d20+2\",\"total\":11,\"terms\":[{\"kind\":\"dice\",\"sign\":1,\"count\":1,\"sides\":20,\"dice\":[{\"sides\":20,\"value\":9,\"kept\":true}],\"subtotal\":9},{\"kind\":\"modifier\",\"sign\":1,\"value\":2}],\"natural\":9}",
+      "message_id": null,
+      "created_at": "2026-12-31T02:39:05.290Z"
+    }
+  ],
+  "sheet_audit": [
+    {
+      "character_id": "ref-2",
+      "turn_id": "ref-16",
+      "actor": "dm",
+      "kind": "use_spell_slot",
+      "delta_json": "{\"spell\":\"Fireball\",\"level\":3,\"used\":1,\"max\":2,\"minute\":132962}",
+      "reason": "塞维林向邪教狂信徒脚下施放火球术",
+      "seq": 34,
+      "created_at": "2026-12-31T02:39:05.236Z"
+    },
+    {
+      "character_id": "ref-2",
+      "turn_id": "ref-16",
+      "actor": "dm",
+      "kind": "award_xp",
+      "delta_json": "{\"amount\":450,\"newXp\":6950}",
+      "reason": "encounter victory",
+      "seq": 45,
+      "created_at": "2026-12-31T02:39:05.313Z"
+    },
+    {
+      "character_id": "ref-2",
+      "turn_id": "ref-16",
+      "actor": "dm",
+      "kind": "modify_gold",
+      "delta_json": "{\"delta\":14,\"copper\":1400,\"gold\":14,\"purseCopper\":1400}",
+      "reason": "Found on the fallen",
+      "seq": 52,
+      "created_at": "2026-12-31T02:39:05.320Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "ref-4",
+      "seq": 1,
+      "authorType": "player",
+      "content": "我指着渡鸦印契上那片空白，低声问莉奥诺拉：“如果不签下自己的名字，有没有办法让原来的签名重新显现？”",
+      "createdAt": "2026-12-31T02:37:34.551Z"
+    },
+    {
+      "id": "ref-5",
+      "seq": 10,
+      "authorType": "dm",
+      "content": "血战的火光映红冥河，朽坏的木栈桥在暗红灰雾里吱呀作响。莉奥诺拉·瓦尔登警惕地扫过破篷大车下蜷缩的难民，才压低声音开口：\n\n“有。这契约以记忆作抵押，却留了一道缝隙。只要把一枚弯曲的银针刺穿蜡封上渡鸦的左眼，被抹去的签名就会自己浮出来，不必再签下新的名字。”\n\n她垂眼盯着掌中泛焦的契纸，指节微微发白：“可惜我身边没有银针。大车的旧包袱里或许能翻到，或者，这渡口的灰烬与遗物中兴许还有。”",
+      "createdAt": "2026-12-31T02:38:08.884Z"
+    },
+    {
+      "id": "ref-11",
+      "seq": 25,
+      "authorType": "player",
+      "content": "我可以施放火球术吗？",
+      "createdAt": "2026-12-31T02:38:09.284Z"
+    },
+    {
+      "id": "ref-12",
+      "seq": 26,
+      "authorType": "dm",
+      "content": "红黑河雾翻涌，那名效忠扎瑞尔的狂信徒紧握匕首拦在四十尺外，四周再无旁人——难民与莉奥诺拉都已退到石墙后。\n\n可以。你掌握着**火球术**，携带施法材料袋，三环法术位也仍完好无缺；狂信徒在你的射程之内，若以他为中心爆裂，烈焰足以吞没他，也不会波及你自己或躲避的难民。\n\n现在轮到你的回合，你要怎么行动？",
+      "createdAt": "2026-12-31T02:38:21.575Z"
+    },
+    {
+      "id": "ref-14",
+      "seq": 29,
+      "authorType": "player",
+      "content": "我不施放火球术。",
+      "createdAt": "2026-12-31T02:38:21.605Z"
+    },
+    {
+      "id": "ref-15",
+      "seq": 30,
+      "authorType": "dm",
+      "content": "你压下了施放火球术的念头，指尖未燃起半分火星，回合仍在你手中。\n\n四十尺外，那名邪教狂信徒攥紧匕首，目光阴鸷地锁死你，丝毫没有退让之意。\n\n你的动作与移动都尚未动用。塞维林，接下来你打算怎么应对——换个法术、调整位置，还是结束这一回合？",
+      "createdAt": "2026-12-31T02:38:54.060Z"
+    },
+    {
+      "id": "ref-19",
+      "seq": 33,
+      "authorType": "player",
+      "content": "我向那名邪教狂信徒脚下的（10，5）施放火球术。",
+      "createdAt": "2026-12-31T02:38:54.088Z"
+    },
+    {
+      "id": "ref-20",
+      "seq": 43,
+      "authorType": "dm",
+      "content": "[roll:ref-17]\n[roll:ref-18]\n\n炽亮的火珠激射而出，在狂信徒脚下轰然炸裂。烈焰瞬间吞没那道身影，他闪躲不及，连惨叫都被爆鸣撕碎。烟尘散尽时，灰烬与淤泥间只余一具冒着余烟的焦尸，这场拦截就此终结。\n\n石墙后，莉奥诺拉·瓦尔登按着剑柄探出身，冷峻的目光掠过那具焦骸，最终落在你身上。\n\n“动静不小，”她压低声音，“你打算先翻查尸体与废船，还是马上过来商议怎么带人离开？”",
+      "createdAt": "2026-12-31T02:39:55.499Z"
+    },
+    {
+      "id": "ref-21",
+      "seq": 44,
+      "authorType": "system",
+      "content": "The fight is over.",
+      "createdAt": "2026-12-31T02:39:05.308Z"
+    },
+    {
+      "id": "ref-22",
+      "seq": 55,
+      "authorType": "system",
+      "content": "Found on the fallen: 14 金币.",
+      "createdAt": "2026-12-31T02:39:05.321Z"
+    }
+  ],
+  "turns": [
+    {
+      "id": "ref-3",
+      "actor": "ai",
+      "status": "done",
+      "createdAt": "2026-12-31T02:37:35.262Z",
+      "updatedAt": "2026-12-31T02:38:08.895Z",
+      "rollIds": [],
+      "contextTrace": {
+        "lore": {
+          "picks": [
+            {
+              "id": "ref-1",
+              "title": "渡鸦印契",
+              "included": true,
+              "reason": "rank 1: named: \"渡鸦印契\" in the newest message; words match"
+            }
+          ],
+          "chars": 93,
+          "budgetChars": 800
+        },
+        "shape": {
+          "historyStart": 3,
+          "historyEnd": 4,
+          "promptMessages": 4
+        },
+        "limitTokens": 14336,
+        "promptTokens": 23998,
+        "blocks": [
+          {
+            "id": "safety",
+            "kind": "safety",
+            "tokens": 93,
+            "included": true,
+            "reason": "always included; ordered first so it is cached",
+            "position": 0
+          },
+          {
+            "id": "rules-0",
+            "kind": "rules",
+            "tokens": 8888,
+            "included": true,
+            "reason": "always included",
+            "position": 1
+          },
+          {
+            "id": "game-state",
+            "kind": "state",
+            "tokens": 587,
+            "included": true,
+            "reason": "always included",
+            "position": 2
+          },
+          {
+            "id": "sky",
+            "kind": "sky",
+            "tokens": 21,
+            "included": true,
+            "reason": "inside the game state, under its own floor",
+            "position": 3
+          },
+          {
+            "id": "history",
+            "kind": "history",
+            "tokens": 18,
+            "included": true,
+            "reason": "all 1 messages fit",
+            "position": 3
+          },
+          {
+            "id": "tools",
+            "kind": "tools",
+            "tokens": 14391,
+            "included": true,
+            "reason": "reserved for the larger of the turn's tool sets (a fight can start mid-turn); what each call actually sent is under Calls",
+            "position": 5
+          }
+        ],
+        "historyEvicted": 0,
+        "window": {
+          "tokens": 16384,
+          "assumed": true
+        },
+        "profile": {
+          "name": "compact",
+          "intent": [],
+          "groups": [
+            "spells",
+            "outside",
+            "core"
+          ],
+          "opened": []
+        },
+        "tuning": [
+          "Compact tool set: even the trimmed set (about 22K tokens) would leave only 0 of the 16K window, so calls carry the core actions and the rules they need, and the rest are one more_tools call away."
+        ],
+        "calls": [
+          {
+            "index": 0,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 19332,
+            "toolTokens": 9471,
+            "toolCount": 29,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 27086,
+            "cachedInputTokens": 0,
+            "outputTokensUsed": 1993,
+            "reasoningTokens": 1554,
+            "durationMs": 11079,
+            "finishReason": "tool_calls"
+          },
+          {
+            "index": 1,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 22740,
+            "toolTokens": 11129,
+            "toolCount": 30,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 28689,
+            "cachedInputTokens": 0,
+            "outputTokensUsed": 955,
+            "reasoningTokens": 793,
+            "durationMs": 10475,
+            "firstTokenMs": 10004,
+            "finishReason": "stop"
+          }
+        ]
+      },
+      "tools": [
+        {
+          "tool": "move_party",
+          "source": "model",
+          "afterCorrection": false,
+          "outcome": "ok",
+          "refusal": null,
+          "calledAgain": false,
+          "arguments": "{\"connections\":[\"焦土荒原\",\"冥河浅滩\"],\"layoutDescription\":\"断桨渡口坐落在血战火光映红的冥河岸边，朽坏的木栈桥探入暗沉的河水，半截断桨斜插在岸边灰烬与淤泥里。一辆蒙着破篷的难民大车停在栈桥旁，周围是焦黑的巨石与锈蚀的铁系缆桩。河面雾气翻涌，南侧土路通往阿弗纳斯的焦土荒原。\",\"name\":\"断桨渡口\",\"scene\":\"infernal\",\"visionClear\":true}",
+          "result": "{\"ok\":true,\"location\":\"断桨渡口\",\"note\":\"Recorded. Continue the scene.\"}"
+        },
+        {
+          "tool": "set_npc",
+          "source": "model",
+          "afterCorrection": false,
+          "outcome": "ok",
+          "refusal": null,
+          "calledAgain": false,
+          "arguments": "{\"attitude\":\"indifferent\",\"gender\":\"Female\",\"goal\":\"护送这车难民逃离阿弗纳斯，且不让任何人再签下渡鸦印契。\",\"location\":\"断桨渡口\",\"name\":\"莉奥诺拉·瓦尔登\",\"race\":\"human\",\"trait\":\"神情疲惫却坚毅的地狱骑士，知道渡鸦印契的秘密，宁可另寻他法也不愿再牺牲他人记忆。\"}",
+          "result": "{\"ok\":true,\"npc\":\"莉奥诺拉·瓦尔登\",\"attitude\":\"indifferent\",\"goal\":\"护送这车难民逃离阿弗纳斯，且不让任何人再签下渡鸦印契。\",\"note\":\"莉奥诺拉·瓦尔登 is tracked as indifferent. Their attitude persists until the story or a social_check changes it.\"}"
+        },
+        {
+          "tool": "write_campaign_note",
+          "source": "model",
+          "afterCorrection": false,
+          "outcome": "ok",
+          "refusal": null,
+          "calledAgain": false,
+          "arguments": "{\"body\":\"据莉奥诺拉·瓦尔登所说，渡鸦印契以记忆为抵押；若用一枚弯曲的银针刺穿蜡封上渡鸦的左眼，便能让被抹去的签名重新显现，无需签下新契约。\",\"title\":\"渡鸦印契显形之法\"}",
+          "result": "{\"ok\":true,\"note\":\"Note suggested; the party lead will review it. Do not treat it as established canon until approved.\"}"
+        },
+        {
+          "tool": "request_player_input",
+          "source": "model",
+          "afterCorrection": false,
+          "outcome": "ok",
+          "refusal": null,
+          "calledAgain": false,
+          "arguments": "{\"characterIds\":[\"ref-2\"],\"prompt\":\"决定如何获取弯曲的银针，或向莉奥诺拉进一步追问。\"}",
+          "result": "{\"ok\":true,\"note\":\"The floor is theirs: 塞维林·维斯特. The players have read nothing from you this turn; anything you only thought out is not on their screen. Once your other calls are answered, write the whole passage: what their actions led to, what they see and hear, what is said to them, up to this question.\"}"
+        }
+      ]
+    },
+    {
+      "id": "ref-8",
+      "actor": "human_dm",
+      "status": "done",
+      "createdAt": "2026-12-31T02:38:09.000Z",
+      "updatedAt": "2026-12-31T02:38:09.184Z",
+      "rollIds": [
+        "ref-6",
+        "ref-7"
+      ],
+      "contextTrace": null,
+      "tools": []
+    },
+    {
+      "id": "ref-10",
+      "actor": "ai",
+      "status": "done",
+      "createdAt": "2026-12-31T02:38:09.404Z",
+      "updatedAt": "2026-12-31T02:38:21.581Z",
+      "rollIds": [],
+      "contextTrace": {
+        "lore": {
+          "picks": [
+            {
+              "id": "ref-1",
+              "title": "渡鸦印契",
+              "included": true,
+              "reason": "rank 1: named: \"渡鸦印契\" in a recent turn; words match"
+            }
+          ],
+          "chars": 93,
+          "budgetChars": 800
+        },
+        "shape": {
+          "historyStart": 5,
+          "historyEnd": 6,
+          "answersEnd": 8,
+          "promptMessages": 8
+        },
+        "limitTokens": 14336,
+        "promptTokens": 34208,
+        "blocks": [
+          {
+            "id": "safety",
+            "kind": "safety",
+            "tokens": 93,
+            "included": true,
+            "reason": "always included; ordered first so it is cached",
+            "position": 0
+          },
+          {
+            "id": "rules-0",
+            "kind": "rules",
+            "tokens": 8593,
+            "included": true,
+            "reason": "always included",
+            "position": 1
+          },
+          {
+            "id": "rules-1",
+            "kind": "rules",
+            "tokens": 6481,
+            "included": true,
+            "reason": "always included",
+            "position": 2
+          },
+          {
+            "id": "game-state",
+            "kind": "state",
+            "tokens": 1399,
+            "included": true,
+            "reason": "always included",
+            "position": 3
+          },
+          {
+            "id": "sky",
+            "kind": "sky",
+            "tokens": 21,
+            "included": true,
+            "reason": "inside the game state, under its own floor",
+            "position": 4
+          },
+          {
+            "id": "history",
+            "kind": "history",
+            "tokens": 83,
+            "included": true,
+            "reason": "kept 2 of 3 messages; 1 older dropped over the history budget",
+            "position": 4
+          },
+          {
+            "id": "tools",
+            "kind": "tools",
+            "tokens": 17538,
+            "included": true,
+            "reason": "reserved for the larger of the turn's tool sets (a fight can start mid-turn); what each call actually sent is under Calls",
+            "position": 6
+          }
+        ],
+        "historyEvicted": 1,
+        "window": {
+          "tokens": 16384,
+          "assumed": true
+        },
+        "profile": {
+          "name": "compact",
+          "intent": [],
+          "groups": [
+            "spells",
+            "sheet",
+            "hazards",
+            "pets",
+            "core",
+            "fight"
+          ],
+          "opened": []
+        },
+        "prefix": {
+          "sharedTokens": 0,
+          "promptTokens": 16809
+        },
+        "tuning": [
+          "Compact tool set: even the trimmed set (about 22K tokens) would leave only 0 of the 16K window, so calls carry the core actions and the rules they need, and the rest are one more_tools call away."
+        ],
+        "calls": [
+          {
+            "index": 0,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 35758,
+            "toolTokens": 15246,
+            "toolCount": 32,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 39850,
+            "cachedInputTokens": 31626,
+            "outputTokensUsed": 975,
+            "reasoningTokens": 850,
+            "durationMs": 7699,
+            "firstTokenMs": 7116,
+            "finishReason": "stop"
+          }
+        ]
+      },
+      "tools": []
+    },
+    {
+      "id": "ref-13",
+      "actor": "ai",
+      "status": "done",
+      "createdAt": "2026-12-31T02:38:21.702Z",
+      "updatedAt": "2026-12-31T02:38:54.065Z",
+      "rollIds": [],
+      "contextTrace": {
+        "lore": {
+          "picks": [
+            {
+              "id": "ref-1",
+              "title": "渡鸦印契",
+              "included": true,
+              "reason": "rank 1: named: \"渡鸦印契\" in a recent turn"
+            }
+          ],
+          "chars": 93,
+          "budgetChars": 800
+        },
+        "shape": {
+          "historyStart": 5,
+          "historyEnd": 6,
+          "answersEnd": 8,
+          "promptMessages": 8
+        },
+        "limitTokens": 14336,
+        "promptTokens": 34151,
+        "blocks": [
+          {
+            "id": "safety",
+            "kind": "safety",
+            "tokens": 93,
+            "included": true,
+            "reason": "always included; ordered first so it is cached",
+            "position": 0
+          },
+          {
+            "id": "rules-0",
+            "kind": "rules",
+            "tokens": 8593,
+            "included": true,
+            "reason": "always included",
+            "position": 1
+          },
+          {
+            "id": "rules-1",
+            "kind": "rules",
+            "tokens": 6481,
+            "included": true,
+            "reason": "always included",
+            "position": 2
+          },
+          {
+            "id": "game-state",
+            "kind": "state",
+            "tokens": 1354,
+            "included": true,
+            "reason": "always included",
+            "position": 3
+          },
+          {
+            "id": "sky",
+            "kind": "sky",
+            "tokens": 21,
+            "included": true,
+            "reason": "inside the game state, under its own floor",
+            "position": 4
+          },
+          {
+            "id": "history",
+            "kind": "history",
+            "tokens": 71,
+            "included": true,
+            "reason": "kept 2 of 5 messages; 3 older dropped over the history budget",
+            "position": 4
+          },
+          {
+            "id": "tools",
+            "kind": "tools",
+            "tokens": 17538,
+            "included": true,
+            "reason": "reserved for the larger of the turn's tool sets (a fight can start mid-turn); what each call actually sent is under Calls",
+            "position": 6
+          }
+        ],
+        "historyEvicted": 3,
+        "window": {
+          "tokens": 16384,
+          "assumed": true
+        },
+        "profile": {
+          "name": "compact",
+          "intent": [],
+          "groups": [
+            "spells",
+            "sheet",
+            "hazards",
+            "pets",
+            "core",
+            "fight"
+          ],
+          "opened": []
+        },
+        "prefix": {
+          "sharedTokens": 15640,
+          "promptTokens": 16752
+        },
+        "tuning": [
+          "Compact tool set: even the trimmed set (about 22K tokens) would leave only 0 of the 16K window, so calls carry the core actions and the rules they need, and the rest are one more_tools call away."
+        ],
+        "calls": [
+          {
+            "index": 0,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 36915,
+            "toolTokens": 15770,
+            "toolCount": 32,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 39753,
+            "cachedInputTokens": 0,
+            "outputTokensUsed": 852,
+            "reasoningTokens": 777,
+            "durationMs": 12636,
+            "finishReason": "tool_calls"
+          },
+          {
+            "index": 1,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 38003,
+            "toolTokens": 16134,
+            "toolCount": 32,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 39952,
+            "cachedInputTokens": 0,
+            "outputTokensUsed": 729,
+            "reasoningTokens": 638,
+            "durationMs": 13057,
+            "firstTokenMs": 12838,
+            "finishReason": "stop"
+          }
+        ]
+      },
+      "tools": [
+        {
+          "tool": "request_player_input",
+          "source": "model",
+          "afterCorrection": false,
+          "outcome": "ok",
+          "refusal": null,
+          "calledAgain": false,
+          "arguments": "{\"characterIds\":[\"ref-2\"],\"prompt\":\"请决定塞维林·维斯特本回合的行动，或选择结束回合。\"}",
+          "result": "{\"ok\":true,\"note\":\"The initiative order keeps the floor and nobody sees this prompt: put the question in your narration. The players have read nothing from you this turn; anything you only thought out is not on their screen. Write the whole passage now: what their actions led to, what they see and hear, what is said to them, up to this question. Then stop.\"}"
+        }
+      ]
+    },
+    {
+      "id": "ref-16",
+      "actor": "ai",
+      "status": "done",
+      "createdAt": "2026-12-31T02:38:54.173Z",
+      "updatedAt": "2026-12-31T02:39:55.504Z",
+      "rollIds": [
+        "ref-17",
+        "ref-18"
+      ],
+      "contextTrace": {
+        "lore": {
+          "picks": [
+            {
+              "id": "ref-1",
+              "title": "渡鸦印契",
+              "included": false,
+              "reason": "held back: a near match (rank 1), not close enough to ride",
+              "weak": true
+            }
+          ],
+          "chars": 0,
+          "budgetChars": 800
+        },
+        "shape": {
+          "historyStart": 5,
+          "historyEnd": 6,
+          "answersEnd": 8,
+          "promptMessages": 8
+        },
+        "limitTokens": 14336,
+        "promptTokens": 34081,
+        "blocks": [
+          {
+            "id": "safety",
+            "kind": "safety",
+            "tokens": 93,
+            "included": true,
+            "reason": "always included; ordered first so it is cached",
+            "position": 0
+          },
+          {
+            "id": "rules-0",
+            "kind": "rules",
+            "tokens": 8593,
+            "included": true,
+            "reason": "always included",
+            "position": 1
+          },
+          {
+            "id": "rules-1",
+            "kind": "rules",
+            "tokens": 6481,
+            "included": true,
+            "reason": "always included",
+            "position": 2
+          },
+          {
+            "id": "game-state",
+            "kind": "state",
+            "tokens": 1288,
+            "included": true,
+            "reason": "always included",
+            "position": 3
+          },
+          {
+            "id": "sky",
+            "kind": "sky",
+            "tokens": 21,
+            "included": true,
+            "reason": "inside the game state, under its own floor",
+            "position": 4
+          },
+          {
+            "id": "history",
+            "kind": "history",
+            "tokens": 67,
+            "included": true,
+            "reason": "kept 2 of 7 messages; 5 older dropped over the history budget",
+            "position": 4
+          },
+          {
+            "id": "tools",
+            "kind": "tools",
+            "tokens": 17538,
+            "included": true,
+            "reason": "reserved for the larger of the turn's tool sets (a fight can start mid-turn); what each call actually sent is under Calls",
+            "position": 6
+          }
+        ],
+        "historyEvicted": 5,
+        "window": {
+          "tokens": 16384,
+          "assumed": true
+        },
+        "profile": {
+          "name": "compact",
+          "intent": [],
+          "groups": [
+            "spells",
+            "sheet",
+            "hazards",
+            "pets",
+            "core",
+            "fight"
+          ],
+          "opened": []
+        },
+        "prefix": {
+          "sharedTokens": 15640,
+          "promptTokens": 16682
+        },
+        "tuning": [
+          "Compact tool set: even the trimmed set (about 22K tokens) would leave only 0 of the 16K window, so calls carry the core actions and the rules they need, and the rest are one more_tools call away."
+        ],
+        "calls": [
+          {
+            "index": 0,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 38257,
+            "toolTokens": 16382,
+            "toolCount": 32,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 39626,
+            "cachedInputTokens": 0,
+            "outputTokensUsed": 614,
+            "reasoningTokens": 480,
+            "durationMs": 4118,
+            "finishReason": "tool_calls"
+          },
+          {
+            "index": 1,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 35468,
+            "toolTokens": 13035,
+            "toolCount": 30,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 34930,
+            "cachedInputTokens": 0,
+            "outputTokensUsed": 1227,
+            "reasoningTokens": 1142,
+            "durationMs": 26056,
+            "finishReason": "tool_calls"
+          },
+          {
+            "index": 2,
+            "task": "turn",
+            "windowTokens": 16384,
+            "promptTokens": 35149,
+            "toolTokens": 12837,
+            "toolCount": 30,
+            "outputTokens": 0,
+            "dropped": 0,
+            "clipped": 0,
+            "windowAssumed": true,
+            "reportedInputTokens": 35130,
+            "cachedInputTokens": 0,
+            "outputTokensUsed": 1457,
+            "reasoningTokens": 1316,
+            "durationMs": 9067,
+            "firstTokenMs": 8627,
+            "finishReason": "stop"
+          }
+        ]
+      },
+      "tools": [
+        {
+          "tool": "aoe_damage",
+          "source": "model",
+          "afterCorrection": false,
+          "outcome": "ok",
+          "refusal": null,
+          "calledAgain": false,
+          "arguments": "{\"atX\":10,\"atY\":5,\"casterCharacterId\":\"ref-2\",\"enemyIds\":[\"ref-9\"],\"level\":3,\"reason\":\"塞维林向邪教狂信徒脚下施放火球术\",\"spell\":\"Fireball\"}",
+          "result": "{\"ok\":true,\"spell\":\"Fireball\",\"caster\":\"塞维林·维斯特\",\"damageRolled\":40,\"dc\":15,\"saveAbility\":\"dex\",\"halfOnSave\":true,\"results\":[{\"target\":\"Cult Fanatic\",\"save\":11,\"success\":false,\"damage\":40,\"health\":\"dead\",\"dead\":true}],\"corrected\":[\"8d6 at its base level\",\"塞维林·维斯特 spent their action casting Fireball.\"],\"encounterOver\":true,\"turnsOver\":\"The fight is over: nobody has a turn, an action or movement left to spend. Tell how it ended and what is before the party now.\",\"outcome\":\"victory\",\"xpAwarded\":\"450 XP each\"}"
+        },
+        {
+          "tool": "request_player_input",
+          "source": "model",
+          "afterCorrection": false,
+          "outcome": "ok",
+          "refusal": null,
+          "calledAgain": false,
+          "arguments": "{\"characterIds\":[\"ref-2\"],\"prompt\":\"决定下一步行动：搜查尸身、查看废船，还是与莉奥诺拉商议离开渡口。\"}",
+          "result": "{\"ok\":true,\"note\":\"The floor is theirs: 塞维林·维斯特. The players have read nothing from you this turn; anything you only thought out is not on their screen. Write the whole passage now: what their actions led to, what they see and hear, what is said to them, up to this question. Then stop.\"}"
+        }
+      ]
+    }
+  ],
+  "setupFight": {
+    "description": "阿弗纳斯，断桨渡口。莉奥诺拉带难民躲到了石墙后。效忠扎瑞尔的人类邪教狂信徒从废船中冲出，独自站在（10，5），手持匕首挡住去路。法师站在（2，5），周围没有其他目标。轮到法师行动。",
+    "state": {
+      "hero": "ref-2",
+      "hp": 32,
+      "slots": {
+        "1": {
+          "max": 4,
+          "used": 0
+        },
+        "2": {
+          "max": 3,
+          "used": 0
+        },
+        "3": {
+          "max": 2,
+          "used": 0
+        }
+      },
+      "foes": [
+        {
+          "id": "ref-9",
+          "name": "Cult Fanatic",
+          "hp": 33,
+          "status": "alive"
+        }
+      ]
+    },
+    "afterStep": 1
+  },
+  "end": "2026-12-31T02:39:55.528Z"
+}
