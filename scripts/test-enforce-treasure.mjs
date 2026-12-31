@@ -207,7 +207,7 @@ await test("a Chinese table stores post-combat loot in Chinese without an Englis
   win([{ monster: "bandit", count: 2 }]);
   const loot = notes().filter((note) => note.includes("在倒下的敌人身上找到："));
   assert.equal(loot.length, 1, notes().join(" | "));
-  assert.match(loot[0], /^在倒下的敌人身上找到：\d+ 金币(?: \d+ 银币)?，每人 \d+ 金币(?: \d+ 银币)?。$/);
+  assert.match(loot[0], /^在倒下的敌人身上找到：共 \d+ 金币(?: \d+ 银币)?，每人 \d+ 金币(?: \d+ 银币)?。$/);
   assert.equal(notes().some((note) => note.startsWith("Found on the fallen:")), false, notes().join(" | "));
 });
 

@@ -137,7 +137,7 @@ test("post-combat system lines (fight over and treasure found) read in the viewe
   assert.equal(translateSystemNote(fr, "Found on the fallen: 14 po."), "Trouvé sur les ennemis abattus : 14 po.");
   assert.equal(
     translateSystemNote(zh, "Treasure of Act I: 80 gp. Each player takes their share on their own screen."),
-    "第 I 幕宝藏：80 gp。 每位玩家可在自己的界面领取份额。",
+    "第 I 幕宝藏：80 gp。 每位玩家在自己的屏幕上领取各自的份额。",
   );
 });
 
