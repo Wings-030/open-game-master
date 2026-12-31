@@ -22,7 +22,7 @@ type Refusal = {
   joins: string;
 };
 
-const REFUSALS: Record<Exclude<TableLanguage, "english">, Refusal> = {
+const REFUSALS: Record<Exclude<TableLanguage, "english" | "chinese">, Refusal> = {
   danish: { not: "ikke|ingen|intet|aldrig|uden|hverken|i stedet for", joins: "og|men|så" },
   dutch: { not: "niet|geen|nooit|zonder|noch|in plaats van", joins: "en|maar|dan|dus" },
   finnish: { not: "en|et|ei|emme|ette|eivät|enkä|eikä|älä|älkää|ilman|sijaan", joins: "ja|mutta|sitten" },
@@ -48,9 +48,16 @@ const REFUSALS: Record<Exclude<TableLanguage, "english">, Refusal> = {
 
 const whole = (source: string) => `(?<![\\p{L}\\p{M}\\p{N}])(?:${source})(?![\\p{L}\\p{M}\\p{N}])`;
 
+const CHINESE = {
+  not: /[不没未勿]|别再|别用|别施|放弃|取消|算了|[吗？?]/u,
+  breaks: /([。！；：，、.!;:,\n…—–]|但是|改用|改为|然后)/u,
+};
+
 const patterns = new Map<string, { not: RegExp; breaks: RegExp }>();
 
 function patternsFor(language: Exclude<TableLanguage, "english">): { not: RegExp; breaks: RegExp } {
+  // Han clauses have no spaces around a refusal or a change of mind.
+  if (language === "chinese") return CHINESE;
   let made = patterns.get(language);
   if (!made) {
     const { not, joins } = REFUSALS[language];

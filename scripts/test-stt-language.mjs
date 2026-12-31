@@ -75,6 +75,7 @@ const dictate = async (campaignId) => {
 await test("each table language has Whisper's code; Irish, which Whisper does not know, has none", () => {
   const codes = Object.fromEntries(TABLE_LANGUAGES.map((language) => [language, whisperLanguageCode(language)]));
   assert.deepEqual(codes, {
+    chinese: "zh",
     danish: "da",
     dutch: "nl",
     english: "en",
@@ -113,8 +114,9 @@ await test("the phone's own recognizer is asked for every table language as Andr
   const tags = Object.fromEntries(TABLE_LANGUAGES.map((language) => [language, deviceSpeechLanguage(language)]));
   assert.equal(tags.irish, "ga", "the phone may know Irish where Whisper does not");
   assert.equal(tags.norwegian, "nb", "Android's Norwegian is Bokmal");
+  assert.equal(tags.chinese, "zh-CN");
   assert.equal(tags.turkish, "tr-TR");
-  for (const language of TABLE_LANGUAGES.filter((each) => each !== "turkish")) {
+  for (const language of TABLE_LANGUAGES.filter((each) => each !== "turkish" && each !== "chinese")) {
     assert.match(tags[language], /^[a-z]{2}$/, language);
     if (language !== "irish" && language !== "norwegian") {
       assert.equal(tags[language], whisperLanguageCode(language), language);
@@ -128,7 +130,7 @@ process.env.STT_MODEL = "large-v3";
 
 await test("the Whisper service hears a member's clip in the table's language", async () => {
   as(lead);
-  for (const [language, code] of [["english", "en"], ["italian", "it"], ["french", "fr"], ["spanish", "es"], ["german", "de"], ["turkish", "tr"]]) {
+  for (const [language, code] of [["english", "en"], ["italian", "it"], ["french", "fr"], ["spanish", "es"], ["german", "de"], ["turkish", "tr"], ["chinese", "zh"]]) {
     assert.equal(await dictate(tableIn(language)), code, language);
     assert.equal(sent.at(-1).url, "http://stt.test:8870/v1/audio/transcriptions");
   }

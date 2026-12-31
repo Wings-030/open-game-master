@@ -30,6 +30,7 @@ export type SttBackend = "whisper" | "builtin" | "openai" | "none";
 // clip from a table is heard in that table's language. Irish is not one of
 // Whisper's languages: its clips go with no hint, as every clip did before.
 const WHISPER_CODES: Record<TableLanguage, string | null> = {
+  chinese: "zh",
   danish: "da",
   dutch: "nl",
   english: "en",
@@ -73,6 +74,7 @@ const DEVICE_SPEECH_TAGS: Record<TableLanguage, string> = {
   spanish: "es",
   swedish: "sv",
   turkish: "tr-TR",
+  chinese: "zh-CN",
 };
 
 export function deviceSpeechLanguage(language: TableLanguage | null): string | null {

@@ -7,6 +7,7 @@ import { GoldTitle } from "@/components/ui/GoldTitle";
 import { forgetTtsVoices } from "@/lib/tts-voice-list";
 import { navigateTo } from "@/lib/navigation";
 import type { EnvDefaults, MaskedConfig } from "@/app/admin/AdminSettingsFields";
+import { useCapabilities } from "@/lib/use-capabilities";
 import { draftFromConfig, draftStoryIsOpenAi, draftWithScan, picturesBlocker as picturesStepBlocker, type Draft } from "@/app/setup/draft";
 import { PicturesStep, VoiceStep, withNarration, withPictures } from "@/app/setup/MediaSteps";
 import { PlayersStep } from "@/app/setup/PlayersStep";
@@ -68,7 +69,8 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
   const t = useT();
   const [config, setConfig] = useState(initialConfig);
   const firstRun = !info.state.finishedAt;
-  const [draft, setDraft] = useState<Draft>(() => draftFromConfig(initialConfig, firstRun));
+  const acceptsChinese = useCapabilities()?.features?.chineseTableLanguage === true;
+  const [draft, setDraft] = useState<Draft>(() => draftFromConfig(initialConfig, firstRun, acceptsChinese));
   const [scan, setScan] = useState<ScanResult | null>(null);
   const [scanning, setScanning] = useState(true);
   const [step, setStep] = useState(0);

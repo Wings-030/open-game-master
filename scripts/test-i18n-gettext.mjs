@@ -252,15 +252,12 @@ assert.equal(localeOfServerLanguage("german"), "de");
 assert.equal(resolveLocale({ serverLocale: localeOfServerLanguage("german"), acceptLanguage: "en-US" }), "de");
 assert.equal(localeOfTableLanguage("german"), "de");
 assert.equal(localeTag("de"), "de");
-// Simplified Chinese from the reader's choice, the cookie or the browser's
-// languages. It is no table language (the server reads a table's story with
-// a Snowball stemmer, which has none for Chinese), so no server or table
-// language asks for it.
+// Simplified Chinese can come from the reader, browser or server.
 assert.equal(resolveLocale({ savedLocale: "zh", cookieHeader: "odm_locale=fr", acceptLanguage: "en-US" }), "zh");
 assert.equal(resolveLocale({ cookieHeader: "odm_locale=zh", acceptLanguage: "en-US" }), "zh");
 assert.equal(resolveLocale({ acceptLanguage: "zh-CN,zh;q=0.9,en;q=0.8" }), "zh");
 assert.equal(localeFromAcceptLanguage("it-IT,zh-Hans;q=0.8"), "zh");
-assert.equal(localeOfServerLanguage("chinese"), null);
+assert.equal(localeOfServerLanguage("chinese"), "zh");
 assert.equal(localeTag("zh"), "zh-Hans");
 assert.equal(localeTag("fr"), "fr-FR");
 // A French server opens in French for a reader who chose nothing; their own

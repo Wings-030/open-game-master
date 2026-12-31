@@ -9,7 +9,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 register("./lib/register-routes.mjs", import.meta.url);
 
 const { browserLanguages, isStoryText, menuLocaleOf, parseReader, readerFrom, shownWords, storyLocaleFor, translatedLines } = await import("../src/lib/story-language-logic.ts");
-const { maskText, namesIn, readTranslation, replyTokensFor, translationMessages, wroteIn } = await import("../src/lib/story-translation-logic.ts");
+const { maskText, namesIn, readTranslation, replyTokensFor, targetName, translationMessages, wroteIn } = await import("../src/lib/story-translation-logic.ts");
 
 const { test, finish } = suite("test-story-language");
 const ROLL_A = "[roll:11111111-1111-4111-8111-111111111111]";
@@ -30,6 +30,10 @@ await test("a page load says what its reader reads; an agent's request says noth
 await test("the menus' language is the story's, and a table's own readers are left alone", () => {
   const chose = (locale, ...browser) => ({ locale, chosen: true, browser });
   const left = (locale, ...browser) => ({ locale, chosen: false, browser });
+  assert.equal(menuLocaleOf("chinese"), "zh");
+  assert.equal(storyLocaleFor(chose("zh", "en"), "chinese"), null);
+  assert.equal(storyLocaleFor(left("en", "zh", "en"), "chinese"), null);
+  assert.equal(storyLocaleFor(chose("en", "zh"), "chinese"), "en");
   assert.equal(storyLocaleFor(chose("zh", "zh"), "english"), "zh");
   assert.equal(storyLocaleFor(chose("en", "en"), "english"), null);
   assert.equal(storyLocaleFor(chose("en", "fr"), "french"), "en", "English menus chosen at a French table");
@@ -74,6 +78,14 @@ await test("only what the GM and the players say is story", () => {
 });
 
 await test("a line's language is read from its script, or its common words", () => {
+  assert.equal(targetName({ table: "chinese" }), "Simplified Chinese");
+  assert.equal(wroteIn("我攻击哥布林", "zh", "chinese"), "table");
+  assert.equal(wroteIn("我施放 Fire Bolt", "en", "chinese"), "table");
+  assert.equal(wroteIn("I open the gate.", "en", "chinese"), "reader");
+  const passage = "The keeper opens the door and shows us the key. ".repeat(5).trim();
+  const translated = "守门人打开门，向我们展示了钥匙。".repeat(5);
+  assert.equal(readTranslation(translated, maskText(passage), { table: "chinese" }), translated);
+  assert.equal(readTranslation(passage, maskText(passage), { table: "chinese" }), null);
   assert.equal(wroteIn("我攻击哥布林", "zh", "english"), "reader");
   assert.equal(wroteIn("我对 Goblin 施放 Fire Bolt", "zh", "english"), "reader");
   assert.equal(wroteIn("I attack the goblin", "zh", "english"), "table");

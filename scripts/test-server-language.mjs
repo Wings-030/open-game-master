@@ -49,6 +49,8 @@ test("every table language has a flag", () => {
 });
 
 test("a browser language becomes the wizard's first guess, or nothing", () => {
+  assert.equal(languageFromLocale("zh-Hans-CN"), "chinese");
+  assert.equal(LANGUAGE_FLAGS.chinese, "cn");
   assert.equal(languageFromLocale("fr-FR"), "french");
   assert.equal(languageFromLocale("nb"), "norwegian");
   assert.equal(languageFromLocale("pt_BR"), "portuguese");

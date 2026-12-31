@@ -21,6 +21,16 @@ export const PROBE_ENGLISH: readonly string[] = [
 ];
 
 export const PROBE_SENTENCES: Record<ProbedLanguage, readonly string[]> = {
+  chinese: [
+    "昨天早上，那位老妇人卖给我们一些面包。",
+    "我弟弟害怕那片漆黑的森林。",
+    "雨还没下起来，我们就过了河。",
+    "她把钥匙藏在门边的一块石头下面。",
+    "小狗追着自己的尾巴跑，孩子们笑了起来。",
+    "他弄丢了靴子，光着脚走回了家。",
+    "我们的马累了，需要喝水。",
+    "今晚风很冷，天空晴朗。",
+  ],
   danish: [
     "Den gamle kvinde solgte os brød i går morges.",
     "Min bror er bange for den mørke skov.",

@@ -628,6 +628,8 @@ check("the Party list's companion label copied into the story goes, and the sent
 
 // Play test 2026-12-20 (r27): Qwen3.6-35B slipped Chinese into German prose.
 check("a run of a foreign script goes, in any sentence and any table language; names, Russian tables and other text stay", () => {
+  const mixed = "Mira 向 Sir Algernon 点头。";
+  assert.equal(withoutForeignScript(mixed, "chinese"), mixed);
   assert.equal(withoutForeignScript("Das ist zu weit für einen 近战angriff.", "german"), "Das ist zu weit für einen angriff.");
   assert.equal(withoutForeignScript("Er führt einen 近战 Angriff aus.", "german"), "Er führt einen Angriff aus.");
   assert.equal(withoutForeignScript("Ein Nahkampf-近战 ist nötig.", "german"), "Ein Nahkampf ist nötig.");

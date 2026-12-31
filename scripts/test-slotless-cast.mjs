@@ -67,6 +67,9 @@ await test("A spell named as the table's language prints it, in any of its cases
   assert.equal(asked(["Magic Missile", "Волшебная стрела"], "Кастую Волшебную стрелу в гоблина.", "russian"), true);
   assert.equal(asked(["Protection from Evil and Good", "Защита от добра и зла"], "Накладываю Защиту от добра и зла на Кару.", "russian"), true, "an 'and' inside the name");
   assert.equal(asked(["Bless", "Segen"], "Ich wirke Segen auf Kara.", "german"), true);
+  assert.equal(asked(["Fireball", "火球术"], "我施放火球术。", "chinese"), true);
+  assert.equal(asked(["Fireball", "火球术"], "我不施放火球术。", "chinese"), false);
+  assert.equal(asked(["Fireball", "火球术"], "我可以施放火球术吗？", "chinese"), false);
   assert.equal(asked(["Bless", "Kutsa"], "Kara'ya Kutsa büyüsünü yapıyorum.", "turkish"), true);
   for (const [name, line, language] of [
     ["Лечение ран", "Я не буду применять Лечение ран.", "russian"],
@@ -118,7 +121,9 @@ await test("A line is read in the language it is written in, which is not always
     ["Lanzo Bendición sobre Kara y levanto mi símbolo.", "english", "spanish"],
     ["Ich wirke Bless heute nicht.", "english", "german"],
     ["Я не буду применять Лечение ран.", "english", "russian"],
-    ["我对卡拉施放祝福术", "english", "other"],
+    ["我对卡拉施放祝福术", "english", "chinese"],
+    ["我对卡拉施放 Fire Bolt", "chinese", null],
+    ["I cast Bless on Kara.", "chinese", "english"],
     ["I won't cast Bless on her.", "russian", "english"],
     ["Кастую Bless на Кару.", "russian", null],
     ["Ich wirke Segen auf Kara.", "german", null],

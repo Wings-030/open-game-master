@@ -1,6 +1,6 @@
 # 原生简体中文跑团实施方案
 
-根据 [#1728 的维护者回复](https://github.com/Lebbitheplow/open-game-master/issues/1728#issuecomment-8229480142)，分两个 PR 交付。起点为上游 `main` 的 0.52.0（`4110523da`）。A 阶段基线为 `52a142cc2`，B 阶段已实现共享文本处理并开展回归，C～F 待开展。
+根据 [#1728 的维护者回复](https://github.com/Lebbitheplow/open-game-master/issues/1728#issuecomment-8229480142)，分两个 PR 交付。起点为上游 `main` 的 0.52.0（`4110523da`）。A 阶段基线为 `52a142cc2`，B 阶段共享文本处理已提交为 `891db4a85`。C～F 在同一分支 `feat/spacing-independent-text` 继续开发，C 已通过自动化接入检查，D～F 待开展。
 
 原汉化分支 `feat/chinese-table-language` 保留 P1～P4 成果。两个功能 PR 都用上游已有的中文资源验证，独立于 [#1764](https://github.com/Lebbitheplow/open-game-master/pull/1764) 和 [#1765](https://github.com/Lebbitheplow/open-game-master/pull/1765)。缺译和术语问题单独记录，等相关汉化合并后再对照优化。D 阶段覆盖法术别名和防剧透模式，确保剧情检索与翻译只使用该玩家可见的内容。
 
@@ -75,6 +75,15 @@ npx eslint scripts/test-spacing-independent-text.mjs
 - 用共享函数直接测试「我施放火球术」中的「火球术」、「我去找玛拉」中的「玛拉」和短词「钥匙」。覆盖正常分词与降级路径，不依赖中文桌选项。
 - 对比 A 阶段结果，运行第 4.2 节的语言测试与名称审计。检查原有语言、混合文本、重音、连字符、骰式和英文名称边界，比较长文本和大量候选名的耗时。
 - 检查差异，确保没有新增语言枚举、设置选项、业务层中文判断或依赖。中文否定、疑问及施法决策留到 D 阶段。
+
+### C 阶段接入记录
+
+- 复用现有跑团语言选择器和 GM 英文指令模板，增加简体中文、中文检索停用词、八组记忆模型探针和语音识别标签。中文服务器的新战役默认继承中文，显式选择优先。改变服务器默认值不修改旧战役。
+- 隔离战役中，两位中文玩家在线，开启翻译。发送「我走到门边，仔细听里面的动静。」后，模拟 GM 返回「门后传来一阵轻轻的脚步声。」。检查 GM 请求、双方历史、再次加载，翻译请求为零。访客改用英文后能读到英文译文，房主仍读原文。访客英文输入能转为中文，并保留原话。
+- 服务端通过 `chineseTableLanguage` 声明支持。首次设置时只有已确认支持的服务器才会按中文浏览器预填中文。若初始化时尚未收到能力信息，沿用原默认值，确认支持后可手选。中文语音识别使用 `zh` 和 `zh-CN`，未增加朗读音色。
+- 17 个相关测试文件、全项目 TypeScript 类型检查及改动文件 ESLint 均通过。
+- 真实模型短测使用 `gemini-helium`，通过隔离战役的行动接口和 GM 队列跑了两轮《雾港的铜钥匙》。首轮询问灯塔守卫失踪前的线索，第二轮明确暂不动身并追问调查顺序。GM 用中文延续灯塔线索，留在酒馆等玩家决定。两轮中文原文均可从战役读回，`story_translation` 为 0 次。第二轮重复了擦杯动作，未重点回应铜钥匙。
+- 两轮从提交行动到队列完成并读回分别约 30.2 秒、34.7 秒。游戏记录 4 次 `turn`、2 次 `claims`、2 次 `item_moves`，输入 112,826、输出 9,619 Token。图片和语音关闭，向量检索使用测试替身。此结果只覆盖短对话。D 仍需验证名称、记忆、意图和结算，E 仍需在网页与 App 验证选择器及旧服务器兼容，F 按第 4.3 节补齐完整实团与回归。
 
 ## 3. 具体改动
 
@@ -239,6 +248,6 @@ node scripts/browser/run.mjs --app "<client>/mobile/www" --only server-language,
 ## 5. 提交与回退
 
 1. **PR 1 · Support text processing for languages without word spaces**。从同步后的 `main` 建立 `feat/spacing-independent-text`。A～B 验收通过后，只选取共享实现、测试和必要说明提交到上游 `main`，关联 #1728。此计划单独提交在 Fork。开 PR 时从上游基线另建干净的提交分支，挑选功能提交，排除计划文件。
-2. **PR 2 · Add Simplified Chinese as a table language**。B 完成后从 PR 1 的功能提交建立 `feat/native-chinese-table-language`，可以在评审期间继续 C～F。记录分支起点，待 PR 1 合并后将 C～F 的提交移植到最新上游 `main`，复跑回归，检查差异没有重复带入 PR 1。语言枚举和必填表一起提交，测试跟随实现。完成第 4.3 节后再向上游提交，关联 #1728。
+2. **PR 2 · Add Simplified Chinese as a table language**。继续在原开发分支完成 C～F，以 B 阶段最后一次提交标记两组改动的分界。待 PR 1 合并后将 C～F 的提交移植到最新上游 `main`，复跑回归，检查差异没有重复带入 PR 1。语言枚举和必填表一起提交，测试跟随实现。完成第 4.3 节后再向上游提交，关联 #1728。
 3. PR 2 更新 [translation.md](../translation.md) 的跑团语言说明，复核 [engines.md](../engines.md) 的语言处理说明。用英文说明选项用途、默认值、兼容边界及测试结果，附选择器截图。遵守 [贡献指南](../../.github/CONTRIBUTING.md)、[PR 模板](../../.github/pull_request_template.md) 和 [AGENTS.md](../../AGENTS.md)。两个 PR 均排除独立汉化改动，开出后在 Issue 回链。
 4. 上线前备份测试世界并验证恢复。回退到不支持中文枚举的版本前，在新版本中将使用中文的服务器、战役和个人建团默认值换回旧版支持的语言，或恢复升级前备份。回退不删除或翻译已经写入的中文剧情。若服务器默认模型随语言改变，按存储文档验证索引重建和关键词降级。

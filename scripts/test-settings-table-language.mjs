@@ -71,6 +71,18 @@ await test("new campaigns inherit the Turkish server language or keep an explici
   }
 });
 
+await test("Chinese defaults apply to new tables only and an explicit language wins", async () => {
+  const existing = await newCampaign({ tableLanguage: "english" });
+  saveGlobalConfig({ serverLanguage: "chinese" });
+  try {
+    assert.equal(getCampaignById(existing).gameSettings.tableLanguage, "english");
+    assert.equal(getCampaignById(await newCampaign(undefined)).gameSettings.tableLanguage, "chinese");
+    assert.equal(getCampaignById(await newCampaign({ tableLanguage: "french" })).gameSettings.tableLanguage, "french");
+  } finally {
+    saveGlobalConfig({ serverLanguage: "english" });
+  }
+});
+
 await test("a new campaign starts on its table language's narrator when it names no voice, and keeps the voice its creator picked", async () => {
   for (const [tableLanguage, voice] of [["english", "af_heart"], ["italian", "if_sara"], ["french", "ff_siwis"], ["spanish", "ef_dora"], ["portuguese", "pf_dora"], ["german", "af_heart"]]) {
     const campaignId = await newCampaign({ tableLanguage });

@@ -225,10 +225,10 @@ The interface language and the table language are two settings:
   **Settings > Language**. "Automatic" follows the browser, after the
   server's own language if its admin set one.
 - **The table language** is the campaign's: the AI GM narrates and writes
-  every line of the story in it. A table can play in any language the
-  server's word stemmer reads (`TABLE_LANGUAGES` in
-  `src/lib/schemas/game-settings-options.ts`), including some the menus do
-  not have yet. A non-English table also needs a multilingual embedding
+  every line of the story in it. The available choices are in
+  `TABLE_LANGUAGES` in `src/lib/schemas/game-settings-options.ts`.
+  Simplified Chinese uses word segmentation and exact name matching.
+  Other table languages use Snowball for stemming. A non-English table also needs a multilingual embedding
   model for its long-story memory; see [the engines](engines.md) and
   [storage](storage.md).
 
@@ -248,8 +248,11 @@ in it: their line is put into the table's language for the GM and the engine.
   switch appears once someone at the table reads another language.
 - Read-aloud, whispers, side chat, recaps, quests, handouts and the journal
   stay in the table's language.
-- Chinese works for reading and writing this way, although no table can have
-  it as its own language yet.
+- Choose **简体中文** as the table language to play directly in Simplified
+  Chinese. Players with Chinese menus then send and read the original words
+  without a story translation call. Other readers can still use translation.
+  Changing the server default affects new campaigns. Existing campaigns keep
+  their own language.
 
 The GM's own instructions to the model stay in English, whatever the table
 plays in: models follow English instructions best, and are told which

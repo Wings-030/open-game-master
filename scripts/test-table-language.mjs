@@ -115,7 +115,7 @@ await test("English has no directive; every other language names itself", () => 
   assert.equal(languageDirective("english"), "");
   for (const language of TABLE_LANGUAGES.filter((entry) => entry !== "english")) {
     const directive = languageDirective(language);
-    const name = language[0].toUpperCase() + language.slice(1);
+    const name = language === "chinese" ? "Simplified Chinese" : language[0].toUpperCase() + language.slice(1);
     assert.ok(directive.startsWith(`TABLE LANGUAGE: The players read ${name}.`), language);
   }
   // What the engine matches stays as it is, and the wording fits every prose

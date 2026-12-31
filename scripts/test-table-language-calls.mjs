@@ -93,6 +93,72 @@ await test("The claims reader, which only a machine reads, never carries the dir
   assert.ok(!sent.italian[0].includes("TABLE LANGUAGE"));
 });
 
+await test("a Chinese table stores the player and GM in Chinese without a translation call", async () => {
+  const world = await openWorld({ gameSettings: { tableLanguage: "chinese", storyTranslation: true, ttsEnabled: false } });
+  const hero = world.addHero({ name: "玛拉" });
+  const guest = world.addUser();
+  world.addHero({ name: "铁匠", user: guest });
+  const model = await fakeModel();
+  const params = () => ({ params: Promise.resolve({ campaignId: world.campaignId }) });
+  const headers = { cookie: "odm_locale=zh", "accept-language": "zh-CN", "Content-Type": "application/json" };
+  const { subscribe } = await import("../src/lib/events.ts");
+  const leave = [world.owner, guest].map((user) => subscribe(world.campaignId, () => {}, user.id));
+  const action = "我走到门边，仔细听里面的动静。";
+  const answer = "门后传来一阵轻轻的脚步声。";
+  try {
+    await model.pointAt(world);
+    model.script([reply({ text: answer })]);
+    const snapshot = await world.route("campaigns/[campaignId]");
+    const page = async (user, locale = "zh") => {
+      world.signIn(user);
+      const response = await snapshot.GET(new Request("http://test/", { headers: { cookie: `odm_locale=${locale}` } }), params());
+      assert.equal(response.status, 200);
+      const data = await response.json();
+      assert.equal(data.storyLanguage.reader.locale, locale);
+      return data.messages;
+    };
+    await page(guest);
+    await page(world.owner);
+    const actions = await world.route("campaigns/[campaignId]/actions");
+    const sent = await actions.POST(new Request("http://test/", {
+      method: "POST", headers, body: JSON.stringify({ characterId: hero.id, kind: "do", content: action }),
+    }), params());
+    assert.equal(sent.status, 202, await sent.text());
+    await settleQueue(world.campaignId);
+    assert.ok(model.requests.some(({ messages }) =>
+      messages.some(({ content }) => content?.includes(languageDirective("chinese"))) &&
+      messages.some(({ content }) => content?.includes(action))));
+    for (const user of [world.owner, guest, guest]) {
+      const messages = await page(user);
+      for (const content of [action, answer]) {
+        const message = messages.find((row) => row.content === content);
+        assert.ok(message, content);
+        assert.ok(!message.original && !message.translation);
+      }
+    }
+    assert.equal(model.translationRequests.length, 0);
+
+    // Only a reader who explicitly switches to English needs a translation.
+    const { translationsUnderWay, lineForTable } = await import("../src/lib/dm/story-translation.ts");
+    const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+    const englishAnswer = "Soft footsteps sound behind the door.";
+    model.translator((text, language) => language === "Simplified Chinese" ? "我打开门。" :
+      text === answer ? englishAnswer : "I listen at the door.");
+    await page(guest, "en");
+    for (let i = 0; i < 400 && translationsUnderWay(world.campaignId, "en").length; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    const history = await page(guest, "en");
+    assert.equal(history.find((m) => m.content === answer)?.translation?.content, englishAnswer);
+    assert.equal((await page(world.owner)).find((m) => m.content === answer)?.translation, undefined);
+    const translated = await lineForTable(getCampaignById(world.campaignId), guest.id, "I open the door.");
+    assert.deepEqual(translated, { content: "我打开门。", original: { content: "I open the door.", locale: "en" } });
+  } finally {
+    for (const unsubscribe of leave) unsubscribe();
+    model.close();
+  }
+});
+
 await test("A Turkish player message reaches the narrator and both seats read it as written", async () => {
   const world = await openWorld({ gameSettings: { tableLanguage: "turkish", ttsEnabled: false } });
   const hero = world.addHero({ name: "Işıl" });

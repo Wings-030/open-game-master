@@ -59,7 +59,11 @@ export type Draft = {
 };
 
 // Where the saved storyteller points, as one of the wizard's four answers.
-export function draftFromConfig(config: MaskedConfig, firstRun: boolean): Draft {
+export function draftFromConfig(config: MaskedConfig, firstRun: boolean, acceptsChinese = false): Draft {
+  // The browser may suggest a newer language than the host can save.
+  const suggested = firstRun && config.serverLanguage === "english" && typeof navigator !== "undefined"
+    ? languageFromLocale(navigator.language)
+    : null;
   const text = config.text;
   const base = text.customBaseUrl;
   const source = storySourceForUrl(base);
@@ -84,11 +88,7 @@ export function draftFromConfig(config: MaskedConfig, firstRun: boolean): Draft 
     serverName: config.serverName,
     // A fresh server guesses the admin's own browser language; a server
     // already set up starts from what it plays in now.
-    serverLanguage: config.serverLanguage
-      ? firstRun && config.serverLanguage === "english" && typeof navigator !== "undefined"
-        ? (languageFromLocale(navigator.language) ?? config.serverLanguage)
-        : config.serverLanguage
-      : null,
+    serverLanguage: (suggested === "chinese" && !acceptsChinese ? null : suggested) ?? config.serverLanguage ?? null,
     story,
     local: {
       baseUrl:

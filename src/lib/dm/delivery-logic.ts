@@ -42,6 +42,7 @@ const VERBS: Record<TableLanguage, { whisper: string; shout: string }> = {
   // "...," she says over the shouting crowd: a shout with an article is
   // something she hears, not how she says it.
   english: { whisper: "whisper", shout: "(?<!(?<!\\p{L})(?:the|a|of|their) )(?:shout|yell|bellow|scream|roar)" },
+  chinese: { whisper: "低声|轻声|耳语", shout: "大喊|高喊|吼道" },
   danish: { whisper: "hvisk", shout: "råb|skrig|skreg|brøl" },
   dutch: { whisper: "fluister", shout: "schreeuw|brul" },
   finnish: { whisper: "kuiska|kuiski", shout: "huuta|huusi|huuda|karju|kilju" },
@@ -63,7 +64,9 @@ const VERBS: Record<TableLanguage, { whisper: string; shout: string }> = {
 const PATTERNS = Object.fromEntries(
   Object.entries(VERBS).map(([language, verbs]) => [
     language,
-    { whisper: new RegExp(`(?<!\\p{L})(?:${verbs.whisper})`, "iu"), shout: new RegExp(`(?<!\\p{L})(?:${verbs.shout})`, "iu") },
+    language === "chinese"
+      ? { whisper: new RegExp(verbs.whisper, "u"), shout: new RegExp(verbs.shout, "u") }
+      : { whisper: new RegExp(`(?<!\\p{L})(?:${verbs.whisper})`, "iu"), shout: new RegExp(`(?<!\\p{L})(?:${verbs.shout})`, "iu") },
   ]),
 ) as Record<TableLanguage, { whisper: RegExp; shout: RegExp }>;
 
@@ -81,11 +84,11 @@ export function deliveryInTag(text: string, start: number, end: number, language
     return undefined;
   }
   const said = (words: string) => (patterns.whisper.test(words) ? "whisper" : patterns.shout.test(words) ? "shout" : undefined);
-  const after = text.slice(end).split(/[.!?…\n]/)[0].split(QUOTE_OPEN)[0].replace(/^[\s,–—-]+/, "");
+  const after = text.slice(end).split(/[.!?…。！？\n]/)[0].split(QUOTE_OPEN)[0].replace(/^[\s,–—-]+/, "");
   const tag = said(firstWords(after, /^\p{Lu}/u.test(after) ? 3 : 5));
   if (tag) {
     return tag;
   }
-  const before = text.slice(0, start).split(/[.!?…\n]/).at(-1)?.split(QUOTE_OPEN).at(-1)?.trimEnd() ?? "";
-  return /[,:]$/.test(before) ? said(before.trim().split(/\s+/).slice(-4).join(" ")) : undefined;
+  const before = text.slice(0, start).split(/[.!?…。！？\n]/).at(-1)?.split(QUOTE_OPEN).at(-1)?.trimEnd() ?? "";
+  return /[,:，：]$/.test(before) ? said(before.trim().split(/\s+/).slice(-4).join(" ")) : undefined;
 }

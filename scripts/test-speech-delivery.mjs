@@ -43,6 +43,7 @@ function tagged(text, language = "english") {
 await test("a tag that whispers or shouts says so in every table language", () => {
   const lines = {
     english: ['"Behind you," she whispers.', '"Run!" Marla yells.'],
+    chinese: ['玛拉低声说："在你身后。"', '玛拉大喊："快跑！"'],
     danish: ['"Bag dig," hvisker hun.', '"Løb!" råber Marla.'],
     dutch: ['"Achter je," fluistert ze.', '"Rennen!" schreeuwt Marla.'],
     finnish: ['"Takanasi", hän kuiskaa.', '"Juokse!" Marla huutaa.'],

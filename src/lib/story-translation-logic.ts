@@ -8,7 +8,7 @@ import { stopWordsFor } from "./language/language.ts";
 import { languageFromLocale } from "./language/server-language.ts";
 import { containsPhrase, tableLowerCase, words } from "./language/text-logic.ts";
 import type { Locale } from "./i18n/translate.ts";
-import { TABLE_LANGUAGES, type TableLanguage } from "./schemas/game-settings-options.ts";
+import { TABLE_LANGUAGES, TABLE_LANGUAGE_NAMES, type TableLanguage } from "./schemas/game-settings-options.ts";
 import { OOC_PREFIX, ROLL_MARKERS } from "./story-language-logic.ts";
 
 // What a stored translation is filed under: an edit, a reroll or "continue"
@@ -31,8 +31,6 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
 export function localeName(locale: Locale): string {
   return LANGUAGE_NAMES[locale];
 }
-
-const tableName = (language: TableLanguage) => language[0].toUpperCase() + language.slice(1);
 
 // ---- which language a player's line is in ----
 
@@ -58,7 +56,7 @@ function scriptOf(text: string): Script | null {
   return latin ? "latin" : null;
 }
 
-const scriptOfLanguage = (language: TableLanguage | null): Script => (language === null ? "han" : language === "russian" ? "cyrillic" : "latin");
+const scriptOfLanguage = (language: TableLanguage | null): Script => (language === "chinese" ? "han" : language === "russian" ? "cyrillic" : "latin");
 
 // Whether a player who reads `reader` wrote a line in it or in the table's
 // language. The script settles it where the two differ; between two
@@ -70,14 +68,12 @@ export function wroteIn(text: string, reader: Locale, tableLanguage: TableLangua
   if (!script) {
     return "table";
   }
-  const own = reader === "zh" ? null : languageFromLocale(reader);
+  const own = languageFromLocale(reader);
+  if (!own || own === tableLanguage) return "table";
   const readerScript = scriptOfLanguage(own);
   const tableScript = scriptOfLanguage(tableLanguage);
   if (readerScript !== tableScript) {
     return script === readerScript ? "reader" : "table";
-  }
-  if (!own) {
-    return "table";
   }
   const tokens = (language: TableLanguage) => words(text).map((word) => tableLowerCase(word, language));
   const hits = (language: TableLanguage, other: TableLanguage) =>
@@ -91,14 +87,15 @@ export function wroteIn(text: string, reader: Locale, tableLanguage: TableLangua
 }
 
 // The language a line at a table is in when it is plainly not the table's own:
-// a supported one, "other" for a script no table plays in (Chinese, Arabic),
+// a supported one, "other" for a script no table plays in (such as Arabic),
 // or null when it reads as the table's or is too short to tell. For a reader
 // of a player's own words where nothing translated them first: a player who
 // writes Spanish at a table left on English still says "no lanzo", and one
 // who writes English at a Russian table still says "I won't".
 export function foreignLanguageOf(text: string, tableLanguage: TableLanguage): TableLanguage | "other" | null {
   const script = scriptOf(text);
-  if (!script || script === "han") {
+  if (script === "han") return tableLanguage === "chinese" ? null : "chinese";
+  if (!script) {
     return /\p{L}/u.test(text) ? "other" : null;
   }
   const hits = (language: TableLanguage) => words(text).filter((word) => stopWordsFor(language).has(tableLowerCase(word, language))).length;
@@ -179,7 +176,7 @@ export function translationMessages(
 }
 
 export function targetName(target: Locale | { table: TableLanguage }): string {
-  return typeof target === "string" ? localeName(target) : tableName(target.table);
+  return typeof target === "string" ? localeName(target) : TABLE_LANGUAGE_NAMES[target.table].english;
 }
 
 // Room for the longest translation of a text: Chinese into English or
@@ -191,7 +188,7 @@ export function replyTokensFor(text: string): number {
 // ---- the reply ----
 
 const targetScript = (target: Locale | { table: TableLanguage }): Script =>
-  typeof target === "string" ? scriptOfLanguage(target === "zh" ? null : languageFromLocale(target)) : scriptOfLanguage(target.table);
+  typeof target === "string" ? scriptOfLanguage(languageFromLocale(target)) : scriptOfLanguage(target.table);
 
 // The translation a reply holds, whole, with its markers put back; null when
 // it cannot be shown: empty, cut short, a dice card lost or doubled, far too

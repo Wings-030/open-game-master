@@ -180,32 +180,33 @@ export function withoutTableSelfTalk(text: string, language: TableLanguage): str
 // A word of another script in the story: Qwen3.6-35B wrote "zu weit für einen
 // 近战angriff" into German narration (play test 2026-12-20, r27). The model
 // slips a word of its own training language into the sentence, so the check
-// is by script, not by phrase: a run of Han, Kana, Hangul, Arabic, Hebrew,
+// is by script, not by phrase: a run of Kana, Hangul, Arabic, Hebrew,
 // Thai or Devanagari letters is foreign at every table language the app
-// offers, and Cyrillic everywhere but at a Russian table. A run goes alone,
-// with the hyphen or the space it leaves behind, when the sentence stays
+// offers. Han belongs at a Chinese table and Cyrillic at a Russian one.
+// A run goes alone with the hyphen or space it leaves when the sentence stays
 // readable; a sentence that is mostly foreign goes whole.
 //
-// Only a slip goes. A group may play in a language the setting does not list
+// Only a slip goes. A group may play in a different language from its setting
 // (Chinese or Ukrainian at a table left on English), and the narrator follows
 // theirs: when a player writes in such a script, or the passage is mostly
 // written in one, it stands as told. So do a name the table spells in it, a
 // word a player wrote, and a line someone says aloud in it.
-const FOREIGN_SCRIPTS = ["Han", "Hiragana", "Katakana", "Hangul", "Arabic", "Hebrew", "Thai", "Devanagari"];
-const foreignScriptCache = new Map<boolean, { letter: RegExp; run: RegExp }>();
+const FOREIGN_SCRIPTS = ["Hiragana", "Katakana", "Hangul", "Arabic", "Hebrew", "Thai", "Devanagari"];
+const foreignScriptCache = new Map<TableLanguage, { letter: RegExp; run: RegExp }>();
 
 function foreignScript(language: TableLanguage) {
-  const cyrillic = language !== "russian";
-  let found = foreignScriptCache.get(cyrillic);
+  let found = foreignScriptCache.get(language);
   if (!found) {
-    const scripts = cyrillic ? [...FOREIGN_SCRIPTS, "Cyrillic"] : FOREIGN_SCRIPTS;
+    const scripts = [...FOREIGN_SCRIPTS];
+    if (language !== "russian") scripts.push("Cyrillic");
+    if (language !== "chinese") scripts.push("Han");
     const letter = `[${scripts.map((script) => `\\p{Script=${script}}`).join("")}]`;
     const punctuation = "[\\u3000-\\u303F\\uFF01-\\uFF0F\\uFF1A-\\uFF20\\u00B7]";
     found = {
       letter: new RegExp(letter, "u"),
       run: new RegExp(`[-\u2013]?${letter}(?:(?:${letter}|${punctuation}|[ \\t])*${letter})?${punctuation}*[-\u2013]?`, "gu"),
     };
-    foreignScriptCache.set(cyrillic, found);
+    foreignScriptCache.set(language, found);
   }
   return found;
 }

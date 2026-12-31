@@ -55,6 +55,13 @@ test("every table language has a stemmer and a stop list", () => {
   }
 });
 
+test("Chinese retrieval keeps names, negation and questions without Snowball", () => {
+  assert.deepEqual(stems("我 的 钥匙 Fireball", "chinese"), ["钥匙", "fireball"]);
+  for (const word of ["不", "没", "不能", "如果", "吗", "谁", "哪里"]) {
+    assert.ok(!stopWordsFor("chinese").has(word));
+  }
+});
+
 test("singular and regular plural share a stem in each language", () => {
   const pairs = {
     english: ["spider", "spiders"],

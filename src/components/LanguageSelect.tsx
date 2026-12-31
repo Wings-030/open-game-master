@@ -32,9 +32,12 @@ export function LanguageSelect({
 }) {
   const t = useT();
   const capabilities = useCapabilities();
-  const languages = TABLE_LANGUAGES.filter((language) =>
-    language !== "turkish" || value === "turkish" || hostOffers(capabilities, "turkishTableLanguage"),
-  );
+  const languages = TABLE_LANGUAGES.filter((language) => {
+    if (language === value) return true;
+    // A newer client must wait for a host that accepts the new enum value.
+    if (language === "chinese") return capabilities?.features?.chineseTableLanguage === true;
+    return language !== "turkish" || hostOffers(capabilities, "turkishTableLanguage");
+  });
   return (
     <Select<TableLanguage>
       value={value}
@@ -48,7 +51,7 @@ export function LanguageSelect({
         return {
           value: language,
           label: native,
-          hint: english === native || (language === "turkish" && t.locale === "tr") ? undefined : t(english),
+          hint: english === native || (language === "turkish" && t.locale === "tr") || (language === "chinese" && t.locale === "zh") ? undefined : t(english),
           leading: <LanguageFlag language={language} />,
         };
       })}

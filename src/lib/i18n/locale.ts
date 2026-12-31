@@ -6,11 +6,8 @@ export function parseLocale(raw: string | null | undefined): Locale | null {
   return isLocale(raw) ? raw : null;
 }
 
-// The menus' language a table language asks for, where the menus have it:
-// French, Spanish, German, Turkish and Russian. The menus read Simplified
-// Chinese too, but no table plays in Chinese yet: a table's language is one the
-// server's Snowball stemmer reads (TABLE_LANGUAGES), and Snowball has no Chinese.
-const LOCALE_OF_LANGUAGE: Record<string, Locale> = { french: "fr", spanish: "es", german: "de", turkish: "tr", russian: "ru" };
+// The menus' language a table language asks for, where the menus have it.
+const LOCALE_OF_LANGUAGE: Record<string, Locale> = { chinese: "zh", french: "fr", spanish: "es", german: "de", turkish: "tr", russian: "ru" };
 
 // The menus' language a server's own language asks for (global config
 // serverLanguage, set by its admin). English is every server's default and

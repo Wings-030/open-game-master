@@ -1,4 +1,4 @@
-// Reading text in the table's language: Snowball's stemmer and stop list for
+// Reading text in the table's language: a word reader and stop list for
 // it, English included, so every lexical reader (retrieval, waypoints, goal
 // collisions, safety lines, the rulebook) compares words the same way at
 // every table. The stemmers come from Snowball (multilingual-stemmer).
@@ -7,6 +7,7 @@
 import * as snowball from "multilingual-stemmer";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { hasHan, tableLowerCase, words } from "./text-logic.ts";
+import { STOP_LIST as chinese } from "./stop-words/chinese.ts";
 import { STOP_LIST as danish } from "./stop-words/danish.ts";
 import { STOP_LIST as dutch } from "./stop-words/dutch.ts";
 import { STOP_LIST as english } from "./stop-words/english.ts";
@@ -25,6 +26,7 @@ import { STOP_LIST as swedish } from "./stop-words/swedish.ts";
 import { STOP_LIST as turkish } from "./stop-words/turkish.ts";
 
 const STEMMERS: Record<TableLanguage, (word: string) => string> = {
+  chinese: (word) => word,
   danish: snowball.danish,
   dutch: snowball.dutch,
   english: snowball.english,
@@ -44,6 +46,7 @@ const STEMMERS: Record<TableLanguage, (word: string) => string> = {
 };
 
 const STOP_LISTS: Record<TableLanguage, string> = {
+  chinese,
   danish,
   dutch,
   english,

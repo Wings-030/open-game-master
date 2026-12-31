@@ -20,15 +20,14 @@ import type { TableLanguage } from "./schemas/game-settings-options.ts";
 // `browser`: the language codes their browser asks for, first choice first.
 export type StoryReader = { locale: Locale; chosen: boolean; browser: string[] };
 
-const LANGUAGE_OF_LOCALE: Record<Locale, TableLanguage | null> = {
+const LANGUAGE_OF_LOCALE: Record<Locale, TableLanguage> = {
   en: "english",
   fr: "french",
   es: "spanish",
   de: "german",
   tr: "turkish",
   ru: "russian",
-  // The menus read Chinese; no table plays in it (TABLE_LANGUAGES).
-  zh: null,
+  zh: "chinese",
 };
 
 // The menus' language that is a table's own, or null at a table whose
