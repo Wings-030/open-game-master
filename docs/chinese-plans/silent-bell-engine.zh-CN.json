@@ -374,20 +374,21 @@
     "models": [
       "gemini-helium",
       "deepseek-v4.1-flash"
-    ]
+    ],
+    "resumedSeq": 289
   },
   "tasks": {
     "arc_generate": 1,
     "arc_plan": 2,
     "world": 1,
-    "turn": 63,
-    "claims": 37,
+    "turn": 80,
+    "claims": 43,
     "item_moves": 15,
     "party_split": 13,
     "waypoint_judge": 6,
     "tools_closed_rescue": 5,
-    "cast_asked": 3,
-    "player_word": 4
+    "cast_asked": 4,
+    "player_word": 11
   },
   "story_translation": 0,
   "turns": [
@@ -572,7 +573,49 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-696",
+          "at": "2026-12-31T10:27:50.830Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-713",
+          "at": "2026-12-31T10:28:38.625Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-729",
+          "at": "2026-12-31T10:29:11.438Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-753",
+          "at": "2026-12-31T10:29:48.110Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-831",
+          "at": "2026-12-31T10:30:12.194Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-885",
+          "at": "2026-12-31T10:30:22.503Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-993",
+          "at": "2026-12-31T10:30:31.720Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1009",
+          "at": "2026-12-31T10:30:41.697Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 1,
@@ -767,7 +810,49 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-1085",
+          "at": "2026-12-31T10:30:49.615Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1118",
+          "at": "2026-12-31T10:30:52.636Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1152",
+          "at": "2026-12-31T10:31:06.847Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1191",
+          "at": "2026-12-31T10:31:12.754Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1229",
+          "at": "2026-12-31T10:31:24.011Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1325",
+          "at": "2026-12-31T10:31:35.839Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1341",
+          "at": "2026-12-31T10:31:49.646Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1355",
+          "at": "2026-12-31T10:31:52.623Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 2,
@@ -1012,7 +1097,59 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-1421",
+          "at": "2026-12-31T10:32:01.241Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1454",
+          "at": "2026-12-31T10:32:05.153Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1493",
+          "at": "2026-12-31T10:32:11.884Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1566",
+          "at": "2026-12-31T10:32:31.079Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1592",
+          "at": "2026-12-31T10:32:45.859Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1615",
+          "at": "2026-12-31T10:32:50.276Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1638",
+          "at": "2026-12-31T10:32:58.414Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1735",
+          "at": "2026-12-31T10:33:07.435Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1751",
+          "at": "2026-12-31T10:33:15.653Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1765",
+          "at": "2026-12-31T10:33:27.327Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 3,
@@ -1188,7 +1325,44 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-1829",
+          "at": "2026-12-31T10:34:05.541Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1866",
+          "at": "2026-12-31T10:34:09.063Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1905",
+          "at": "2026-12-31T10:34:14.956Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-1947",
+          "at": "2026-12-31T10:34:23.701Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2033",
+          "at": "2026-12-31T10:34:35.365Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2050",
+          "at": "2026-12-31T10:34:49.782Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2064",
+          "at": "2026-12-31T10:34:53.326Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 4,
@@ -1389,7 +1563,49 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-2130",
+          "at": "2026-12-31T10:35:01.465Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2163",
+          "at": "2026-12-31T10:35:04.983Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2205",
+          "at": "2026-12-31T10:35:13.046Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2229",
+          "at": "2026-12-31T10:35:26.093Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2254",
+          "at": "2026-12-31T10:35:58.411Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2348",
+          "at": "2026-12-31T10:36:11.668Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2368",
+          "at": "2026-12-31T10:36:19.062Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2382",
+          "at": "2026-12-31T10:36:21.707Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 5,
@@ -1580,7 +1796,44 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-2479",
+          "at": "2026-12-31T10:36:33.178Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2512",
+          "at": "2026-12-31T10:36:38.646Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2545",
+          "at": "2026-12-31T10:36:44.726Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2608",
+          "at": "2026-12-31T10:36:58.815Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2686",
+          "at": "2026-12-31T10:37:10.628Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2702",
+          "at": "2026-12-31T10:37:14.424Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2716",
+          "at": "2026-12-31T10:37:18.588Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 6,
@@ -1853,7 +2106,64 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-2782",
+          "at": "2026-12-31T10:37:28.172Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2815",
+          "at": "2026-12-31T10:37:31.303Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2843",
+          "at": "2026-12-31T10:37:36.541Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2872",
+          "at": "2026-12-31T10:37:41.311Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2903",
+          "at": "2026-12-31T10:37:46.431Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2951",
+          "at": "2026-12-31T10:38:00.093Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-2983",
+          "at": "2026-12-31T10:38:09.130Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3055",
+          "at": "2026-12-31T10:38:19.779Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3071",
+          "at": "2026-12-31T10:38:25.010Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3085",
+          "at": "2026-12-31T10:38:30.449Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3099",
+          "at": "2026-12-31T10:38:34.800Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 7,
@@ -1879,7 +2189,8 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": []
     },
     {
       "turn": 8,
@@ -1905,7 +2216,8 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": []
     },
     {
       "turn": 9,
@@ -1931,7 +2243,8 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": []
     },
     {
       "turn": 10,
@@ -2089,7 +2402,39 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-3228",
+          "at": "2026-12-31T10:39:17.495Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3265",
+          "at": "2026-12-31T10:39:23.585Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3308",
+          "at": "2026-12-31T10:39:30.700Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3359",
+          "at": "2026-12-31T10:39:41.846Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3375",
+          "at": "2026-12-31T10:39:45.841Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3419",
+          "at": "2026-12-31T10:39:49.361Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 11,
@@ -2320,7 +2665,59 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-3471",
+          "at": "2026-12-31T10:39:59.593Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3504",
+          "at": "2026-12-31T10:40:05.135Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3538",
+          "at": "2026-12-31T10:40:08.635Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3568",
+          "at": "2026-12-31T10:40:11.524Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3605",
+          "at": "2026-12-31T10:40:21.386Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3633",
+          "at": "2026-12-31T10:40:30.715Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3697",
+          "at": "2026-12-31T10:40:38.155Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3713",
+          "at": "2026-12-31T10:40:42.418Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3727",
+          "at": "2026-12-31T10:40:48.074Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3741",
+          "at": "2026-12-31T10:40:52.979Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 12,
@@ -2534,7 +2931,49 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "3869-3834",
+          "at": "2026-12-31T10:41:02.342Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3872",
+          "at": "2026-12-31T10:41:08.060Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3931",
+          "at": "2026-12-31T10:41:25.439Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-3982",
+          "at": "2026-12-31T10:41:51.309Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-4003",
+          "at": "2026-12-31T10:41:57.249Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-4066",
+          "at": "2026-12-31T10:42:07.352Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-4082",
+          "at": "2026-12-31T10:42:10.602Z",
+          "http": 200
+        },
+        {
+          "ref": "3869-4100",
+          "at": "2026-12-31T10:42:16.520Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 13,
@@ -2780,7 +3219,64 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-51",
+          "at": "2026-12-31T10:42:47.206Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-96",
+          "at": "2026-12-31T10:42:51.656Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-132",
+          "at": "2026-12-31T10:42:57.688Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-165",
+          "at": "2026-12-31T10:43:02.478Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-195",
+          "at": "2026-12-31T10:43:08.543Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-215",
+          "at": "2026-12-31T10:43:11.431Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-273",
+          "at": "2026-12-31T10:43:19.705Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-289",
+          "at": "2026-12-31T10:43:23.306Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-303",
+          "at": "2026-12-31T10:43:27.732Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-321",
+          "at": "2026-12-31T10:43:32.385Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-361",
+          "at": "2026-12-31T10:43:35.815Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 14,
@@ -3005,7 +3501,54 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-409",
+          "at": "2026-12-31T10:43:52.462Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-442",
+          "at": "2026-12-31T10:43:56.299Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-481",
+          "at": "2026-12-31T10:44:02.157Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-529",
+          "at": "2026-12-31T10:44:19.982Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-558",
+          "at": "2026-12-31T10:44:25.645Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-650",
+          "at": "2026-12-31T10:44:38.653Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-666",
+          "at": "2026-12-31T10:44:41.750Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-684",
+          "at": "2026-12-31T10:44:49.911Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-702",
+          "at": "2026-12-31T10:44:54.591Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 15,
@@ -3177,7 +3720,44 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-776",
+          "at": "2026-12-31T10:45:03.178Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-813",
+          "at": "2026-12-31T10:45:06.418Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-852",
+          "at": "2026-12-31T10:45:12.761Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-891",
+          "at": "2026-12-31T10:45:22.980Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-989",
+          "at": "2026-12-31T10:45:31.272Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1005",
+          "at": "2026-12-31T10:45:35.636Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1019",
+          "at": "2026-12-31T10:45:40.453Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 16,
@@ -3369,7 +3949,49 @@
           "used": 0
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-1093",
+          "at": "2026-12-31T10:45:48.942Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1126",
+          "at": "2026-12-31T10:45:51.986Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1164",
+          "at": "2026-12-31T10:45:57.055Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1207",
+          "at": "2026-12-31T10:46:10.392Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1296",
+          "at": "2026-12-31T10:46:23.291Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1312",
+          "at": "2026-12-31T10:46:29.357Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1326",
+          "at": "2026-12-31T10:46:34.130Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1366",
+          "at": "2026-12-31T10:46:39.091Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 17,
@@ -3586,7 +4208,39 @@
           "used": 1
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-1419",
+          "at": "2026-12-31T10:46:59.315Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1452",
+          "at": "2026-12-31T10:47:04.057Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1477",
+          "at": "2026-12-31T10:47:09.777Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1540",
+          "at": "2026-12-31T10:47:12.779Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1604",
+          "at": "2026-12-31T10:47:27.242Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1620",
+          "at": "2026-12-31T10:47:35.114Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 18,
@@ -3773,7 +4427,39 @@
           "used": 1
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-1694",
+          "at": "2026-12-31T10:47:47.500Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1731",
+          "at": "2026-12-31T10:47:50.284Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1764",
+          "at": "2026-12-31T10:47:54.163Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1788",
+          "at": "2026-12-31T10:48:01.495Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1903",
+          "at": "2026-12-31T10:48:06.321Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-1965",
+          "at": "2026-12-31T10:48:15.572Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 19,
@@ -3915,7 +4601,34 @@
           "used": 1
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-2063",
+          "at": "2026-12-31T10:48:24.897Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2088",
+          "at": "2026-12-31T10:48:30.458Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2165",
+          "at": "2026-12-31T10:48:45.051Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2212",
+          "at": "2026-12-31T10:48:55.573Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2232",
+          "at": "2026-12-31T10:49:00.935Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 20,
@@ -4063,7 +4776,39 @@
           "used": 1
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-2386",
+          "at": "2026-12-31T10:49:07.998Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2410",
+          "at": "2026-12-31T10:49:12.315Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2424",
+          "at": "2026-12-31T10:49:14.601Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2459",
+          "at": "2026-12-31T10:49:17.672Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2500",
+          "at": "2026-12-31T10:49:21.461Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2542",
+          "at": "2026-12-31T10:49:26.612Z",
+          "http": 200
+        }
+      ]
     },
     {
       "turn": 21,
@@ -4480,7 +5225,44 @@
           "used": 1
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-2638",
+          "at": "2026-12-31T10:49:43.896Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2666",
+          "at": "2026-12-31T10:49:51.940Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2699",
+          "at": "2026-12-31T10:49:55.821Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2759",
+          "at": "2026-12-31T10:49:59.890Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2859",
+          "at": "2026-12-31T10:50:06.371Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2911",
+          "at": "2026-12-31T10:50:15.124Z",
+          "http": 200
+        },
+        {
+          "ref": "11102-2927",
+          "at": "2026-12-31T10:50:18.476Z",
+          "http": 429
+        }
+      ]
     },
     {
       "turn": 22,
@@ -4490,7 +5272,9 @@
       "seq": [
         275,
         276,
-        279
+        279,
+        289,
+        290
       ],
       "calls": [
         {
@@ -4528,9 +5312,422 @@
           "tool_count": 33,
           "fit_dropped": 0,
           "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:56:24.889Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 38189,
+          "output_tokens": 304,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 166,
+          "duration_ms": 2903,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:56:26.205Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 461,
+          "output_tokens": 135,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 106,
+          "duration_ms": 1248,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:56:30.173Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 38590,
+          "output_tokens": 171,
+          "cached_input_tokens": 38144,
+          "reasoning_tokens": 109,
+          "duration_ms": 3053,
+          "first_token_ms": 2392,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:56:34.756Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2346,
+          "output_tokens": 805,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 799,
+          "duration_ms": 4535,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
         }
       ],
-      "tools": [],
+      "tools": [
+        {
+          "name": "pc_attack",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Longsword vs 巨鼠 3",
+          "expression": "1d20+5+1d4",
+          "total": 7,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {},
+      "hp": [
+        11,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "11102-3027",
+          "at": "2026-12-31T10:50:25.720Z",
+          "http": 429
+        },
+        {
+          "ref": "13887-58",
+          "at": "2026-12-31T10:52:37.067Z",
+          "http": 503
+        },
+        {
+          "ref": "13887-121",
+          "at": "2026-12-31T10:56:21.989Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-173",
+          "at": "2026-12-31T10:56:24.959Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-238",
+          "at": "2026-12-31T10:56:27.126Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-288",
+          "at": "2026-12-31T10:56:30.222Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 23,
+      "tag": 23,
+      "at": "2026-12-31T10:56:39.149Z",
+      "seat": "Brakk",
+      "seq": [
+        294,
+        321,
+        322
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:56:43.898Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37770,
+          "output_tokens": 158,
+          "cached_input_tokens": 34816,
+          "reasoning_tokens": 19,
+          "duration_ms": 2388,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:56:46.556Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 458,
+          "output_tokens": 325,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 296,
+          "duration_ms": 2624,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:56:49.118Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 38107,
+          "output_tokens": 48,
+          "cached_input_tokens": 37632,
+          "reasoning_tokens": 1,
+          "duration_ms": 2235,
+          "first_token_ms": 1874,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:56:51.231Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2332,
+          "output_tokens": 284,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 278,
+          "duration_ms": 2084,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "pc_attack",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Greataxe vs 巨鼠 4",
+          "expression": "1d20+5+1d4",
+          "total": 25,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "damage",
+          "detail": "Greataxe vs 巨鼠 4",
+          "expression": "1d12+3",
+          "total": 4,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {},
+      "hp": [
+        11,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-392",
+          "at": "2026-12-31T10:56:41.512Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-428",
+          "at": "2026-12-31T10:56:43.933Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-543",
+          "at": "2026-12-31T10:56:46.880Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-577",
+          "at": "2026-12-31T10:56:49.152Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 24,
+      "tag": 24,
+      "at": "2026-12-31T10:56:55.913Z",
+      "seat": "Sera",
+      "seq": [
+        326,
+        332,
+        333
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:57:00.393Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37753,
+          "output_tokens": 459,
+          "cached_input_tokens": 34816,
+          "reasoning_tokens": 297,
+          "duration_ms": 3337,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:02.441Z",
+          "task": "cast_asked",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 306,
+          "output_tokens": 119,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 106,
+          "duration_ms": 1948,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:04.241Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 455,
+          "output_tokens": 124,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 95,
+          "duration_ms": 1789,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:07.925Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 37916,
+          "output_tokens": 358,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 296,
+          "duration_ms": 2517,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:10.149Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 2,
+          "input_tokens": 38045,
+          "output_tokens": 59,
+          "cached_input_tokens": 37888,
+          "reasoning_tokens": 0,
+          "duration_ms": 1736,
+          "first_token_ms": 1280,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:22.133Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2342,
+          "output_tokens": 3000,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3000,
+          "duration_ms": 11972,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "length",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "cast_at_enemy",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "end_turn",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
       "rolls": [],
       "delta": {},
       "hp": [
@@ -4545,7 +5742,653 @@
           "used": 1
         }
       },
-      "chapters": 1
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-670",
+          "at": "2026-12-31T10:56:57.059Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-736",
+          "at": "2026-12-31T10:57:00.493Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-750",
+          "at": "2026-12-31T10:57:02.453Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-785",
+          "at": "2026-12-31T10:57:05.407Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-942",
+          "at": "2026-12-31T10:57:08.416Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1021",
+          "at": "2026-12-31T10:57:10.161Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 25,
+      "tag": 25,
+      "at": "2026-12-31T10:57:27.429Z",
+      "seat": "Vex",
+      "seq": [
+        337,
+        338,
+        344,
+        352
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:57:30.590Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37795,
+          "output_tokens": 199,
+          "cached_input_tokens": 34816,
+          "reasoning_tokens": 62,
+          "duration_ms": 2329,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:35.095Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 461,
+          "output_tokens": 662,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 633,
+          "duration_ms": 4485,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:37.249Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 37915,
+          "output_tokens": 131,
+          "cached_input_tokens": 34560,
+          "reasoning_tokens": 13,
+          "duration_ms": 2039,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:39.499Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 2,
+          "input_tokens": 38274,
+          "output_tokens": 91,
+          "cached_input_tokens": 37632,
+          "reasoning_tokens": 9,
+          "duration_ms": 2212,
+          "first_token_ms": 1649,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:41.249Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2352,
+          "output_tokens": 122,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 116,
+          "duration_ms": 1727,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "pc_attack",
+          "result": "error",
+          "flags": {
+            "refused": "rules"
+          }
+        },
+        {
+          "name": "request_player_input",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Bite vs Kara",
+          "expression": "2d20kh1+4",
+          "total": 5,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "attack",
+          "detail": "Bite vs Kara",
+          "expression": "2d20kh1+4",
+          "total": 10,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "attack",
+          "detail": "Bite vs Brakk",
+          "expression": "2d20kh1+4",
+          "total": 16,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "damage",
+          "detail": "Bite vs Brakk",
+          "expression": "1d4+2",
+          "total": 6,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {
+        "Brakk": {
+          "current_hp": {
+            "before": 11,
+            "after": 5
+          }
+        }
+      },
+      "hp": [
+        5,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-1118",
+          "at": "2026-12-31T10:57:28.263Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1159",
+          "at": "2026-12-31T10:57:30.611Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1180",
+          "at": "2026-12-31T10:57:35.212Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1248",
+          "at": "2026-12-31T10:57:37.289Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1291",
+          "at": "2026-12-31T10:57:39.529Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 26,
+      "tag": 26,
+      "at": "2026-12-31T10:57:46.703Z",
+      "seat": "Kara",
+      "seq": [
+        359,
+        372,
+        373
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:57:50.717Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37949,
+          "output_tokens": 186,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 50,
+          "duration_ms": 3088,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:52.191Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 456,
+          "output_tokens": 46,
+          "cached_input_tokens": 256,
+          "reasoning_tokens": 17,
+          "duration_ms": 1454,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:57:56.257Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 38335,
+          "output_tokens": 311,
+          "cached_input_tokens": 37888,
+          "reasoning_tokens": 235,
+          "duration_ms": 3661,
+          "first_token_ms": 3155,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:58:00.184Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2360,
+          "output_tokens": 614,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 608,
+          "duration_ms": 3916,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "pc_attack",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Longsword vs 巨鼠 4",
+          "expression": "1d20+5+1d4",
+          "total": 18,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "damage",
+          "detail": "Longsword vs 巨鼠 4",
+          "expression": "1d8+3",
+          "total": 7,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {},
+      "hp": [
+        5,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-1474",
+          "at": "2026-12-31T10:57:47.632Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1531",
+          "at": "2026-12-31T10:57:50.738Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1622",
+          "at": "2026-12-31T10:57:52.602Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1757",
+          "at": "2026-12-31T10:57:56.269Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 27,
+      "tag": 27,
+      "at": "2026-12-31T10:58:06.675Z",
+      "seat": "Brakk",
+      "seq": [
+        377,
+        400,
+        401
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:58:10.272Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37790,
+          "output_tokens": 252,
+          "cached_input_tokens": 34816,
+          "reasoning_tokens": 115,
+          "duration_ms": 2574,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:58:13.070Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 454,
+          "output_tokens": 304,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 275,
+          "duration_ms": 2777,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:58:15.839Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 38059,
+          "output_tokens": 86,
+          "cached_input_tokens": 37632,
+          "reasoning_tokens": 22,
+          "duration_ms": 2356,
+          "first_token_ms": 1807,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:58:18.013Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2349,
+          "output_tokens": 439,
+          "cached_input_tokens": 2048,
+          "reasoning_tokens": 433,
+          "duration_ms": 2165,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "pc_attack",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Greataxe vs 巨鼠 2",
+          "expression": "1d20+5+1d4",
+          "total": 10,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {},
+      "hp": [
+        5,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-1854",
+          "at": "2026-12-31T10:58:07.699Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1902",
+          "at": "2026-12-31T10:58:10.291Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-1999",
+          "at": "2026-12-31T10:58:13.481Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2044",
+          "at": "2026-12-31T10:58:15.849Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 28,
+      "tag": 28,
+      "at": "2026-12-31T10:58:22.369Z",
+      "seat": "Sera",
+      "seq": [
+        405,
+        409,
+        412
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T10:58:26.722Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37439,
+          "output_tokens": 305,
+          "cached_input_tokens": 34560,
+          "reasoning_tokens": 201,
+          "duration_ms": 2754,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:58:28.722Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 459,
+          "output_tokens": 173,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 144,
+          "duration_ms": 1966,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:58:29.825Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "duration_ms": 942,
+          "first_token_ms": null,
+          "outcome": "error",
+          "finish_reason": null,
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T10:58:43.013Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "duration_ms": 736,
+          "first_token_ms": null,
+          "outcome": "error",
+          "finish_reason": null,
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "move_token",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {},
+      "hp": [
+        5,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 1
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-2145",
+          "at": "2026-12-31T10:58:23.971Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2256",
+          "at": "2026-12-31T10:58:26.757Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2289",
+          "at": "2026-12-31T10:58:28.886Z",
+          "http": 401
+        },
+        {
+          "ref": "13887-2349",
+          "at": "2026-12-31T10:58:42.278Z",
+          "http": 503
+        }
+      ]
     }
-  ]
+  ],
+  "blockedTurn": 28
 }

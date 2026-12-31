@@ -1,6 +1,6 @@
 # 原生简体中文跑团实施方案
 
-**真实中文长团在 T22 被模型服务阻断，F 阶段尚未通过。** 通过后再整理一个覆盖 A～F 的上游 PR，关联 [#1728](https://github.com/Lebbitheplow/open-game-master/issues/1728)。开发分支为 `feat/spacing-independent-text`，初始基线为 0.52.0（`4110523da`），当前验收基线为 0.53.0（`1c0f539dc`）。
+**真实中文长团在 T28 被模型服务阻断，F 阶段尚未通过。** 通过后再整理一个覆盖 A～F 的上游 PR，关联 [#1728](https://github.com/Lebbitheplow/open-game-master/issues/1728)。开发分支为 `feat/spacing-independent-text`，初始基线为 0.52.0（`4110523da`），当前验收基线为 0.53.0（`1c0f539dc`）。
 
 ## 阶段导航
 
@@ -20,7 +20,7 @@
 | 雾港的铜钥匙 | [C 阶段短测](phase-c-language.zh-CN.md) | 仅有两轮调用汇总，见左侧记录 |
 | 灰烬堡的第十三声钟 | [场景与对白](ashkeep-acceptance.zh-CN.md) | [逐轮结算与用量摘录](ashkeep-engine.zh-CN.md) |
 | 坠入阿弗纳斯 · 无名者的渡资 | [场景与对白](avernus-acceptance.zh-CN.md) | [脱敏 JSON，含逐次调用](avernus-engine.zh-CN.json) |
-| 髓渡村的无声钟（T22 阻塞） | [实录](silent-bell-acceptance.zh-CN.md) · [问题](silent-bell-issues.zh-CN.md) · [体验](silent-bell-review.zh-CN.md) | [逐轮 JSON](silent-bell-engine.zh-CN.json) |
+| 髓渡村的无声钟（T28 阻塞） | [实录](silent-bell-acceptance.zh-CN.md) · [问题](silent-bell-issues.zh-CN.md) · [体验](silent-bell-review.zh-CN.md) | [逐轮 JSON](silent-bell-engine.zh-CN.json) |
 
 ### E 阶段网页验收（2026-12-31）
 
