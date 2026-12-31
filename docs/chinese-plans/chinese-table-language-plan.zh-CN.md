@@ -1,6 +1,6 @@
 # 原生简体中文跑团实施方案
 
-根据 [#1728 的维护者回复](https://github.com/Lebbitheplow/open-game-master/issues/1728#issuecomment-8229480142)，分两个 PR 交付。起点为上游 `main` 的 0.52.0（`4110523da`）。目前仅完成分支准备，A～F 的实现与验收均待开展。
+根据 [#1728 的维护者回复](https://github.com/Lebbitheplow/open-game-master/issues/1728#issuecomment-8229480142)，分两个 PR 交付。起点为上游 `main` 的 0.52.0（`4110523da`）。A 阶段已建立基线，B～F 待开展。
 
 原汉化分支 `feat/chinese-table-language` 保留 P1～P4 成果。两个功能 PR 都用上游已有的中文资源验证，独立于 [#1764](https://github.com/Lebbitheplow/open-game-master/pull/1764) 和 [#1765](https://github.com/Lebbitheplow/open-game-master/pull/1765)。缺译和术语问题单独记录，等相关汉化合并后再对照优化。D 阶段覆盖法术别名和防剧透模式，确保剧情检索与翻译只使用该玩家可见的内容。
 
@@ -35,6 +35,32 @@
 | D　接入实际玩法 | 在隔离库用模拟模型验证检索、专名、施法与拒绝、对白、混合输入和存档恢复。核对实际工具调用与资源变化 | PR 2 |
 | E　界面和兼容 | 在已有选择器显示中文，检查新旧服务器、浏览器和 App 默认值、快速开始预览与战役种子语言，更新 `docs/translation.md` | PR 2 |
 | F　整体验收 | 完成双语自动化、旧档回归、网页与 App 检查及截图。提交前实际跑一次中文团，将使用的模型与结果写入 PR | PR 2 |
+
+### A 阶段实测记录
+
+Windows 上使用 Node v22.24.0、ICU 78.3、Vitest 5.0.3。分支起点 `1ed7100e7` 的引擎与上游 `4110523da` 一致。17 个既有测试文件全部通过，覆盖语言、翻译、设置、Unicode、检索、施法及两项源码审计。没有启动游戏或调用真实模型。
+
+新增 [共享文本测试](../../scripts/test-spacing-independent-text.mjs) 的 18 个正常样例通过，其中 16 个逐一记录原有语言的检索词干，另两个验证外文边界与分隔符明确的中文专名。以下 7 项按仓库的 `gap()` 机制记录，测试套件通过表示成功复现。修好一项后相应测试会报告 CLOSED，届时将其改为 `test()` 并保留断言。
+
+| 测试编号 | 0.52.0 实测现象 |
+|---|---|
+| `han-words` | `words` 把「我去银月城找守卫。」读成一个词 |
+| `han-phrase` | `containsPhrase` 在「我施放火球术。」中找不到「火球术」 |
+| `han-names` | 给出两个完整名字后，`namesPattern` 在「我去黑曜石酒馆寻找艾莉希娅。」中仍然一个都找不到 |
+| `han-latin-boundary` | 「我施放Fireball了」中找不到 Fireball |
+| `han-short-search` | 即使停用词表为空，「钥匙 酒馆」的搜索词也为空 |
+| `han-running-search` | 「我去寻找钥匙。」的搜索词只有整句，不能单独命中「钥匙」 |
+| `han-sentence-end` | `asSentence` 给「快走！」补成「快走！.」，句号、问号也有同样问题 |
+
+本机 `Intl.Segmenter` 能切出「酒馆」「寻找」，也会把「玛拉」拆成两个字。B 阶段先修分词、检索、短语和专名，保留原文位置。句末标点与施法意图分开验证。D 阶段先用实际链路验证现有模型和规则，仅修复能复现的兼容问题。
+
+复测命令（前两行覆盖 18 个测试文件，第三行只检查新增脚本）：
+
+```sh
+npx vitest run scripts/test-language.mjs scripts/test-language-dictionary.mjs scripts/test-server-language.mjs scripts/test-table-language.mjs scripts/test-settings-table-language.mjs scripts/test-stt-language.mjs scripts/test-table-language-calls.mjs scripts/test-story-language.mjs scripts/test-story-translation.mjs scripts/test-i18n-gettext.mjs scripts/test-name-lookups.mjs scripts/test-text-comparisons.mjs scripts/test-embedding-language.mjs scripts/test-lore-selection.mjs scripts/test-slotless-cast.mjs
+npx vitest run scripts/test-unicode-text.mjs scripts/test-unicode-lookups.mjs scripts/test-spacing-independent-text.mjs --maxWorkers=2
+npx eslint scripts/test-spacing-independent-text.mjs
+```
 
 ### B 阶段独立验收
 
