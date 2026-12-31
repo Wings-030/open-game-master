@@ -381,14 +381,14 @@
     "arc_generate": 1,
     "arc_plan": 2,
     "world": 1,
-    "turn": 80,
-    "claims": 43,
-    "item_moves": 15,
-    "party_split": 13,
-    "waypoint_judge": 6,
+    "turn": 98,
+    "claims": 51,
+    "item_moves": 18,
+    "party_split": 16,
+    "waypoint_judge": 7,
     "tools_closed_rescue": 5,
-    "cast_asked": 4,
-    "player_word": 11
+    "cast_asked": 6,
+    "player_word": 13
   },
   "story_translation": 0,
   "turns": [
@@ -6268,7 +6268,9 @@
       "seq": [
         405,
         409,
-        412
+        412,
+        424,
+        425
       ],
       "calls": [
         {
@@ -6342,6 +6344,114 @@
           "tool_count": 33,
           "fit_dropped": 0,
           "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:01:56.114Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 37789,
+          "output_tokens": 270,
+          "cached_input_tokens": 37376,
+          "reasoning_tokens": 105,
+          "duration_ms": 2694,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:01:58.039Z",
+          "task": "cast_asked",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 311,
+          "output_tokens": 141,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 130,
+          "duration_ms": 1804,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:01.086Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 2,
+          "input_tokens": 38196,
+          "output_tokens": 125,
+          "cached_input_tokens": 34816,
+          "reasoning_tokens": 63,
+          "duration_ms": 2540,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:03.281Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 3,
+          "input_tokens": 38193,
+          "output_tokens": 65,
+          "cached_input_tokens": 37760,
+          "reasoning_tokens": 13,
+          "duration_ms": 1986,
+          "first_token_ms": 1570,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:04.584Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2301,
+          "output_tokens": 49,
+          "cached_input_tokens": 1920,
+          "reasoning_tokens": 43,
+          "duration_ms": 1288,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:19.313Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2331,
+          "output_tokens": 3000,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3001,
+          "duration_ms": 14683,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "length",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
         }
       ],
       "tools": [
@@ -6349,12 +6459,84 @@
           "name": "move_token",
           "result": "returned",
           "flags": {}
+        },
+        {
+          "name": "heal",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "end_turn",
+          "result": "returned",
+          "flags": {}
         }
       ],
-      "rolls": [],
-      "delta": {},
+      "rolls": [
+        {
+          "roll_kind": "custom",
+          "detail": "Cure Wounds on Brakk (1d8+6)",
+          "expression": "1d8+6",
+          "total": 12,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {
+        "Brakk": {
+          "current_hp": {
+            "before": 5,
+            "after": 14
+          }
+        },
+        "Sera": {
+          "spellcasting": {
+            "before": {
+              "ability": "wis",
+              "slots": {
+                "1": {
+                  "max": 2,
+                  "used": 1
+                }
+              },
+              "prepared": [
+                "Cure Wounds",
+                "Bless",
+                "Guiding Bolt",
+                "Healing Word"
+              ],
+              "known": [],
+              "cantrips": [
+                "Sacred Flame",
+                "Guidance",
+                "Light"
+              ]
+            },
+            "after": {
+              "ability": "wis",
+              "slots": {
+                "1": {
+                  "max": 2,
+                  "used": 2
+                }
+              },
+              "prepared": [
+                "Cure Wounds",
+                "Bless",
+                "Guiding Bolt",
+                "Healing Word"
+              ],
+              "known": [],
+              "cantrips": [
+                "Sacred Flame",
+                "Guidance",
+                "Light"
+              ]
+            }
+          }
+        }
+      },
       "hp": [
-        5,
+        14,
         12,
         7,
         10
@@ -6362,7 +6544,7 @@
       "slots": {
         "1": {
           "max": 2,
-          "used": 1
+          "used": 2
         }
       },
       "chapters": 1,
@@ -6386,9 +6568,1413 @@
           "ref": "13887-2349",
           "at": "2026-12-31T10:58:42.278Z",
           "http": 503
+        },
+        {
+          "ref": "13887-2412",
+          "at": "2026-12-31T11:01:53.422Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2532",
+          "at": "2026-12-31T11:01:56.234Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2583",
+          "at": "2026-12-31T11:01:58.542Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2637",
+          "at": "2026-12-31T11:02:01.296Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2703",
+          "at": "2026-12-31T11:02:03.297Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2719",
+          "at": "2026-12-31T11:02:04.627Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 29,
+      "tag": 29,
+      "at": "2026-12-31T11:02:23.294Z",
+      "seat": "Vex",
+      "seq": [
+        429,
+        448
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T11:02:26.593Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37466,
+          "output_tokens": 131,
+          "cached_input_tokens": 34560,
+          "reasoning_tokens": 92,
+          "duration_ms": 1832,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:29.310Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37942,
+          "output_tokens": 325,
+          "cached_input_tokens": 13312,
+          "reasoning_tokens": 204,
+          "duration_ms": 2655,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 34,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:31.388Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 454,
+          "output_tokens": 159,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 130,
+          "duration_ms": 2044,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:33.686Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 38191,
+          "output_tokens": 201,
+          "cached_input_tokens": 37888,
+          "reasoning_tokens": 86,
+          "duration_ms": 2123,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 34,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:36.296Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 2,
+          "input_tokens": 38520,
+          "output_tokens": 121,
+          "cached_input_tokens": 13312,
+          "reasoning_tokens": 1,
+          "duration_ms": 2501,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 34,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:39.272Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 3,
+          "input_tokens": 38823,
+          "output_tokens": 117,
+          "cached_input_tokens": 38400,
+          "reasoning_tokens": 55,
+          "duration_ms": 2666,
+          "first_token_ms": 2125,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 34,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:41.476Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2311,
+          "output_tokens": 240,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 234,
+          "duration_ms": 2183,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:44.927Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2368,
+          "output_tokens": 525,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 519,
+          "duration_ms": 3418,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:46.481Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2244,
+          "output_tokens": 48,
+          "cached_input_tokens": 2048,
+          "reasoning_tokens": 42,
+          "duration_ms": 1528,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "more_tools",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "handle_item",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "handle_item",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "pc_attack",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "attack",
+          "detail": "Rapier vs 巨鼠 3",
+          "expression": "1d20+5+1d4",
+          "total": 16,
+          "dc": null,
+          "success": null
+        },
+        {
+          "roll_kind": "damage",
+          "detail": "Rapier vs 巨鼠 3",
+          "expression": "1d8+3+1d6",
+          "total": 13,
+          "dc": null,
+          "success": null
+        }
+      ],
+      "delta": {
+        "Vex": {
+          "equipment": {
+            "before": [
+              {
+                "name": "Rapier",
+                "equipped": false
+              },
+              {
+                "name": "Shortbow",
+                "equipped": true
+              },
+              {
+                "name": "Quiver",
+                "equipped": false
+              },
+              {
+                "name": "Arrows",
+                "equipped": false
+              },
+              {
+                "name": "Backpack",
+                "equipped": false
+              },
+              {
+                "name": "Ball Bearings (bag of 1000)",
+                "equipped": false
+              },
+              {
+                "name": "String (10 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Bell",
+                "equipped": false
+              },
+              {
+                "name": "Candle",
+                "equipped": false
+              },
+              {
+                "name": "Crowbar",
+                "equipped": false
+              },
+              {
+                "name": "Hammer",
+                "equipped": false
+              },
+              {
+                "name": "Piton",
+                "equipped": false
+              },
+              {
+                "name": "Lantern, Hooded",
+                "equipped": false
+              },
+              {
+                "name": "Oil (flask)",
+                "equipped": false
+              },
+              {
+                "name": "Rations (1 day)",
+                "equipped": false
+              },
+              {
+                "name": "Tinderbox",
+                "equipped": false
+              },
+              {
+                "name": "Waterskin",
+                "equipped": false
+              },
+              {
+                "name": "Rope, Hempen (50 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Leather",
+                "equipped": true
+              },
+              {
+                "name": "Dagger",
+                "equipped": false
+              },
+              {
+                "name": "Thieves' Tools",
+                "equipped": false
+              }
+            ],
+            "after": [
+              {
+                "name": "Rapier",
+                "equipped": true
+              },
+              {
+                "name": "Quiver",
+                "equipped": false
+              },
+              {
+                "name": "Arrows",
+                "equipped": false
+              },
+              {
+                "name": "Backpack",
+                "equipped": false
+              },
+              {
+                "name": "Ball Bearings (bag of 1000)",
+                "equipped": false
+              },
+              {
+                "name": "String (10 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Bell",
+                "equipped": false
+              },
+              {
+                "name": "Candle",
+                "equipped": false
+              },
+              {
+                "name": "Crowbar",
+                "equipped": false
+              },
+              {
+                "name": "Hammer",
+                "equipped": false
+              },
+              {
+                "name": "Piton",
+                "equipped": false
+              },
+              {
+                "name": "Lantern, Hooded",
+                "equipped": false
+              },
+              {
+                "name": "Oil (flask)",
+                "equipped": false
+              },
+              {
+                "name": "Rations (1 day)",
+                "equipped": false
+              },
+              {
+                "name": "Tinderbox",
+                "equipped": false
+              },
+              {
+                "name": "Waterskin",
+                "equipped": false
+              },
+              {
+                "name": "Rope, Hempen (50 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Leather",
+                "equipped": true
+              },
+              {
+                "name": "Dagger",
+                "equipped": false
+              },
+              {
+                "name": "Thieves' Tools",
+                "equipped": false
+              }
+            ]
+          }
+        }
+      },
+      "hp": [
+        14,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 2
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-2820",
+          "at": "2026-12-31T11:02:24.762Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-2895",
+          "at": "2026-12-31T11:02:26.659Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3035",
+          "at": "2026-12-31T11:02:29.348Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3074",
+          "at": "2026-12-31T11:02:31.566Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3179",
+          "at": "2026-12-31T11:02:33.795Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3266",
+          "at": "2026-12-31T11:02:36.603Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3315",
+          "at": "2026-12-31T11:02:39.294Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3331",
+          "at": "2026-12-31T11:02:41.509Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3345",
+          "at": "2026-12-31T11:02:44.956Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 30,
+      "tag": 30,
+      "at": "2026-12-31T11:02:51.046Z",
+      "seat": "Vex",
+      "seq": [
+        452,
+        456,
+        455
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T11:02:54.765Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 37457,
+          "output_tokens": 197,
+          "cached_input_tokens": 34816,
+          "reasoning_tokens": 123,
+          "duration_ms": 2833,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 33,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:02:58.543Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 35269,
+          "output_tokens": 286,
+          "cached_input_tokens": 11264,
+          "reasoning_tokens": 100,
+          "duration_ms": 3575,
+          "first_token_ms": 2313,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:00.959Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 3302,
+          "output_tokens": 359,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 303,
+          "duration_ms": 2407,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:02.547Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 4862,
+          "output_tokens": 35,
+          "cached_input_tokens": 1536,
+          "reasoning_tokens": 29,
+          "duration_ms": 1467,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "end_encounter",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {
+        "Brakk": {
+          "xp": {
+            "before": 0,
+            "after": 21
+          }
+        },
+        "Kara": {
+          "xp": {
+            "before": 0,
+            "after": 21
+          }
+        },
+        "Vex": {
+          "xp": {
+            "before": 0,
+            "after": 21
+          }
+        },
+        "Sera": {
+          "xp": {
+            "before": 0,
+            "after": 21
+          }
+        }
+      },
+      "hp": [
+        14,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 2
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-3429",
+          "at": "2026-12-31T11:02:51.933Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3543",
+          "at": "2026-12-31T11:02:54.974Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3639",
+          "at": "2026-12-31T11:02:58.552Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3655",
+          "at": "2026-12-31T11:03:01.087Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 31,
+      "tag": 31,
+      "at": "2026-12-31T11:03:07.043Z",
+      "seat": "Vex",
+      "seq": [
+        477,
+        502,
+        501
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T11:03:08.402Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 442,
+          "output_tokens": 115,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 105,
+          "duration_ms": 1337,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:18.937Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 28363,
+          "output_tokens": 1951,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 1832,
+          "duration_ms": 9659,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:30.909Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 29196,
+          "output_tokens": 2235,
+          "cached_input_tokens": 15744,
+          "reasoning_tokens": 1871,
+          "duration_ms": 11916,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 36,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:32.887Z",
+          "task": "player_word",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 466,
+          "output_tokens": 206,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 177,
+          "duration_ms": 1954,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:37.879Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 2,
+          "input_tokens": 29791,
+          "output_tokens": 495,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 283,
+          "duration_ms": 4874,
+          "first_token_ms": 3455,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 36,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:39.077Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2465,
+          "output_tokens": 49,
+          "cached_input_tokens": 1920,
+          "reasoning_tokens": 43,
+          "duration_ms": 1190,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:40.953Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 4057,
+          "output_tokens": 102,
+          "cached_input_tokens": 2048,
+          "reasoning_tokens": 96,
+          "duration_ms": 1826,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:03:56.875Z",
+          "task": "waypoint_judge",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 2449,
+          "output_tokens": 3638,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 3601,
+          "duration_ms": 15570,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "more_tools",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "tick_objective",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "handle_item",
+          "result": "returned",
+          "flags": {}
+        },
+        {
+          "name": "move_party",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {
+        "Brakk": {
+          "conditions": {
+            "before": [
+              "blessed"
+            ],
+            "after": []
+          }
+        },
+        "Kara": {
+          "conditions": {
+            "before": [
+              "blessed"
+            ],
+            "after": []
+          }
+        },
+        "Vex": {
+          "conditions": {
+            "before": [
+              "blessed"
+            ],
+            "after": []
+          },
+          "equipment": {
+            "before": [
+              {
+                "name": "Rapier",
+                "equipped": true
+              },
+              {
+                "name": "Quiver",
+                "equipped": false
+              },
+              {
+                "name": "Arrows",
+                "equipped": false
+              },
+              {
+                "name": "Backpack",
+                "equipped": false
+              },
+              {
+                "name": "Ball Bearings (bag of 1000)",
+                "equipped": false
+              },
+              {
+                "name": "String (10 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Bell",
+                "equipped": false
+              },
+              {
+                "name": "Candle",
+                "equipped": false
+              },
+              {
+                "name": "Crowbar",
+                "equipped": false
+              },
+              {
+                "name": "Hammer",
+                "equipped": false
+              },
+              {
+                "name": "Piton",
+                "equipped": false
+              },
+              {
+                "name": "Lantern, Hooded",
+                "equipped": false
+              },
+              {
+                "name": "Oil (flask)",
+                "equipped": false
+              },
+              {
+                "name": "Rations (1 day)",
+                "equipped": false
+              },
+              {
+                "name": "Tinderbox",
+                "equipped": false
+              },
+              {
+                "name": "Waterskin",
+                "equipped": false
+              },
+              {
+                "name": "Rope, Hempen (50 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Leather",
+                "equipped": true
+              },
+              {
+                "name": "Dagger",
+                "equipped": false
+              },
+              {
+                "name": "Thieves' Tools",
+                "equipped": false
+              }
+            ],
+            "after": [
+              {
+                "name": "Rapier",
+                "equipped": true
+              },
+              {
+                "name": "Quiver",
+                "equipped": false
+              },
+              {
+                "name": "Arrows",
+                "equipped": false
+              },
+              {
+                "name": "Backpack",
+                "equipped": false
+              },
+              {
+                "name": "Ball Bearings (bag of 1000)",
+                "equipped": false
+              },
+              {
+                "name": "String (10 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Bell",
+                "equipped": false
+              },
+              {
+                "name": "Candle",
+                "equipped": false
+              },
+              {
+                "name": "Crowbar",
+                "equipped": false
+              },
+              {
+                "name": "Hammer",
+                "equipped": false
+              },
+              {
+                "name": "Piton",
+                "equipped": false
+              },
+              {
+                "name": "Lantern, Hooded",
+                "equipped": false
+              },
+              {
+                "name": "Oil (flask)",
+                "equipped": false
+              },
+              {
+                "name": "Rations (1 day)",
+                "equipped": false
+              },
+              {
+                "name": "Tinderbox",
+                "equipped": false
+              },
+              {
+                "name": "Waterskin",
+                "equipped": false
+              },
+              {
+                "name": "Rope, Hempen (50 feet)",
+                "equipped": false
+              },
+              {
+                "name": "Leather",
+                "equipped": true
+              },
+              {
+                "name": "Dagger",
+                "equipped": false
+              },
+              {
+                "name": "Thieves' Tools",
+                "equipped": false
+              },
+              {
+                "name": "Shortbow",
+                "equipped": false
+              }
+            ]
+          }
+        },
+        "Sera": {
+          "concentrating_on": {
+            "before": "Bless",
+            "after": null
+          },
+          "conditions": {
+            "before": [
+              "shedding light"
+            ],
+            "after": []
+          }
+        }
+      },
+      "hp": [
+        14,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 2
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-3722",
+          "at": "2026-12-31T11:03:07.066Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-3755",
+          "at": "2026-12-31T11:03:09.279Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-4687",
+          "at": "2026-12-31T11:03:18.994Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-5742",
+          "at": "2026-12-31T11:03:30.935Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-5789",
+          "at": "2026-12-31T11:03:33.006Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-5911",
+          "at": "2026-12-31T11:03:37.886Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-5927",
+          "at": "2026-12-31T11:03:39.126Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6007",
+          "at": "2026-12-31T11:03:41.305Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 32,
+      "tag": 32,
+      "at": "2026-12-31T11:04:01.438Z",
+      "seat": "Sera",
+      "seq": [
+        508,
+        514
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T11:04:03.395Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 444,
+          "output_tokens": 65,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 55,
+          "duration_ms": 1632,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:09.605Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 28256,
+          "output_tokens": 647,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 539,
+          "duration_ms": 5014,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:13.395Z",
+          "task": "cast_asked",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 317,
+          "output_tokens": 687,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 676,
+          "duration_ms": 3745,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:18.536Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": 28504,
+          "output_tokens": 559,
+          "cached_input_tokens": 28160,
+          "reasoning_tokens": 359,
+          "duration_ms": 4979,
+          "first_token_ms": 3702,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:21.613Z",
+          "task": "claims",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 3332,
+          "output_tokens": 535,
+          "cached_input_tokens": 3072,
+          "reasoning_tokens": 464,
+          "duration_ms": 3060,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:22.630Z",
+          "task": "item_moves",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 4912,
+          "output_tokens": 47,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 41,
+          "duration_ms": 982,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "use_spell_slot",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [],
+      "delta": {
+        "Sera": {
+          "conditions": {
+            "before": [],
+            "after": [
+              "shedding light"
+            ]
+          }
+        }
+      },
+      "hp": [
+        14,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 2
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-6067",
+          "at": "2026-12-31T11:04:01.763Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6104",
+          "at": "2026-12-31T11:04:04.593Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6193",
+          "at": "2026-12-31T11:04:09.649Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6222",
+          "at": "2026-12-31T11:04:13.557Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6346",
+          "at": "2026-12-31T11:04:18.555Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6362",
+          "at": "2026-12-31T11:04:21.648Z",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "turn": 33,
+      "tag": 33,
+      "at": "2026-12-31T11:04:28.037Z",
+      "seat": "Brakk",
+      "seq": [
+        517,
+        518,
+        522
+      ],
+      "calls": [
+        {
+          "at": "2026-12-31T11:04:29.900Z",
+          "task": "party_split",
+          "role": "utility",
+          "model": "deepseek-v4.1-flash",
+          "call_index": null,
+          "input_tokens": 447,
+          "output_tokens": 92,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 82,
+          "duration_ms": 1819,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "stop",
+          "tool_count": 0,
+          "fit_dropped": 0,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:31.738Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "duration_ms": 825,
+          "first_token_ms": null,
+          "outcome": "error",
+          "finish_reason": null,
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:42.542Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 0,
+          "input_tokens": 28223,
+          "output_tokens": 298,
+          "cached_input_tokens": 896,
+          "reasoning_tokens": 94,
+          "duration_ms": 2083,
+          "first_token_ms": null,
+          "outcome": "ok",
+          "finish_reason": "tool_calls",
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        },
+        {
+          "at": "2026-12-31T11:04:43.455Z",
+          "task": "turn",
+          "role": "story",
+          "model": "deepseek-v4.1-flash",
+          "call_index": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "duration_ms": 745,
+          "first_token_ms": null,
+          "outcome": "error",
+          "finish_reason": null,
+          "tool_count": 35,
+          "fit_dropped": 1,
+          "fit_clipped": 0
+        }
+      ],
+      "tools": [
+        {
+          "name": "group_check",
+          "result": "returned",
+          "flags": {}
+        }
+      ],
+      "rolls": [
+        {
+          "roll_kind": "skill_check",
+          "detail": "Brakk: group athletics check",
+          "expression": "1d20+5",
+          "total": 24,
+          "dc": 20,
+          "success": 1
+        },
+        {
+          "roll_kind": "skill_check",
+          "detail": "Kara: group athletics check",
+          "expression": "1d20+5",
+          "total": 18,
+          "dc": 20,
+          "success": 0
+        }
+      ],
+      "delta": {},
+      "hp": [
+        14,
+        12,
+        7,
+        10
+      ],
+      "slots": {
+        "1": {
+          "max": 2,
+          "used": 2
+        }
+      },
+      "chapters": 1,
+      "requests": [
+        {
+          "ref": "13887-6428",
+          "at": "2026-12-31T11:04:28.081Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6461",
+          "at": "2026-12-31T11:04:30.916Z",
+          "http": 401
+        },
+        {
+          "ref": "13887-6516",
+          "at": "2026-12-31T11:04:40.453Z",
+          "http": 200
+        },
+        {
+          "ref": "13887-6646",
+          "at": "2026-12-31T11:04:42.712Z",
+          "http": 503
         }
       ]
     }
   ],
-  "blockedTurn": 28
+  "blockedTurn": 33
 }
