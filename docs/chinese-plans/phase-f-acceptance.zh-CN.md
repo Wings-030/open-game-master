@@ -33,7 +33,7 @@ gh workflow run dependency-audit.yml -R Wings-030/open-game-master --ref feat/sp
 |---|---|---:|---|---|
 | [第一轮](https://github.com/Wings-030/open-game-master/actions/runs/52928893491) | `fedc8eefe` | 1,755/1,757 | Knip 报 1 个未识别的入口，其余通过 | 构建成功，[11/11、73 张截图与报告](https://github.com/Wings-030/open-game-master/actions/runs/52928893491/artifacts/18315052436) |
 | [第二轮](https://github.com/Wings-030/open-game-master/actions/runs/52929584207) | `7af3c857e` | 1,755/1,757 | 包含 Knip 在内全部通过 | 构建成功，[11/11、73 张截图与报告](https://github.com/Wings-030/open-game-master/actions/runs/52929584207/artifacts/18316335708) |
-| [第三轮](https://github.com/Wings-030/open-game-master/actions/runs/52930954306) | `ded567967` | **1,757/1,757** | 全部通过 | 见下方网页记录 |
+| [第三轮 · 最终成功](https://github.com/Wings-030/open-game-master/actions/runs/52930954306) | `ded567967` | **1,757/1,757** | 全部通过 | 构建成功，[11/11、73 张截图与报告](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/artifacts/18318111748) |
 
 第三轮 Node 24.24.0、Vitest 5.0.3。12 个分片的 `Test Files` 合计覆盖所有 `scripts/test-*.mjs`，0 失败、0 跳过。脚本以顶层执行和自有断言判定成败，Vitest 输出的 `Tests no tests` 是未注册 Vitest 原生用例，不能据此换算断言数。
 
@@ -71,7 +71,7 @@ gh workflow run dependency-audit.yml -R Wings-030/open-game-master --ref feat/sp
 | Vitest (10/12) | [通过 146/146 · 10:45](https://github.com/Wings-030/open-game-master/actions/runs/52928893491/job/163866627172) | [通过 146/146 · 10:16](https://github.com/Wings-030/open-game-master/actions/runs/52929584207/job/163868861996) | [通过 146/146 · 9:12](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163873374263) |
 | Vitest (11/12) | [失败 145/146 · 10:42](https://github.com/Wings-030/open-game-master/actions/runs/52928893491/job/163866627561) | [失败 145/146 · 8:07](https://github.com/Wings-030/open-game-master/actions/runs/52929584207/job/163868862051) | [通过 146/146 · 10:38](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163873374299) |
 | Vitest (12/12) | [通过 146/146 · 13:32](https://github.com/Wings-030/open-game-master/actions/runs/52928893491/job/163866627222) | [通过 146/146 · 12:28](https://github.com/Wings-030/open-game-master/actions/runs/52929584207/job/163868862097) | [通过 146/146 · 12:34](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163873374546) |
-| Next.js build and Phase E web | [通过 12:49](https://github.com/Wings-030/open-game-master/actions/runs/52928893491/job/163866626686) | [通过 9:36](https://github.com/Wings-030/open-game-master/actions/runs/52929584207/job/163868862102) | [取消 27:38](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163873373872) |
+| Next.js build and Phase E web | [通过 12:49](https://github.com/Wings-030/open-game-master/actions/runs/52928893491/job/163866626686) | [通过 9:36](https://github.com/Wings-030/open-game-master/actions/runs/52929584207/job/163868862102) | [通过 12:37](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163889079231) |
 | audit | 跳过 | 跳过 | 跳过 |
 
 ### E 阶段网页复验
@@ -80,20 +80,20 @@ gh workflow run dependency-audit.yml -R Wings-030/open-game-master --ref feat/sp
 
 两轮均完整通过 11 个场景。建团页在日夜主题下用 Home 键把焦点移入菜单首行，检查中文选中态、国旗、宽度和 axe，再模拟缺少中文能力的旧服务器，确认仅 16 项且不显示简体中文。手机使用 412 × 892 的触屏网页视口，桌面为 1920 × 1080。
 
-第三轮首次网页 Job 的构建步骤被标为失败，`always()` 摘要和归档、Chromium 安装均被标为跳过，浏览器步骤仍显示运行。其余 19 项全部完成后，停止失去进展的网页 Job。GitHub 日志接口返回 `BlobNotFound`，没有可核对的编译错误或退出码，原因未定。第二轮至第三轮仅修改两个测试和构建摘要匹配规则。以相同提交单独重跑网页，保留其余 19 项实测结果。
+第三轮[首次网页 Job](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163873373872)（27 分 38 秒）的构建步骤被标为失败，`always()` 摘要和归档、Chromium 安装均被标为跳过，浏览器步骤仍显示运行。其余 19 项全部完成后，停止失去进展的网页 Job。GitHub 日志接口返回 `BlobNotFound`，没有可核对的编译错误或退出码，原因未定。第二轮至第三轮仅修改两个测试和构建摘要匹配规则。以相同提交单独重跑网页，保留其余 19 项实测结果。
 
 第三轮[第一次单独重试](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163886167586)用时 5 分 17 秒。Turbopack 编译成功，进入 TypeScript 阶段后托管 Runner 收到关机信号（`The runner has received a shutdown signal`），以 143 退出，后续网页步骤跳过。该次记录属于执行环境中断，日志未给出关机原因。没有关闭构建内的类型检查。
 
-[相同提交的网页复验](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163889079231)单独运行。以下先列第二轮已归档的场景计时（秒），每个有记录的视口均通过。
+[相同提交的最终网页复验](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/job/163889079231)通过，整轮 20 个验收 Job 成功、0 失败，入口的依赖审计跳过。[生产构建](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/artifacts/18316848512)用时 7 分 13 秒，20/20 个静态页面生成，28 条警告的文件及行列位置仍与上游一致。浏览器步骤用时 4 分 14 秒，11 项通过、0 失败、0 跳过。下表为最终场景计时（秒）。[网页截图与报告](https://github.com/Wings-030/open-game-master/actions/runs/52930954306/artifacts/18318111748)保留至 2027-01-14 09:12 UTC。
 
 | 场景 | 桌面 | 手机 |
 |---|---:|---:|
-| embedding-language | 9.830 | 4.937 |
-| server-language | 10.239 | 6.795 |
-| rulebook-language | 2.490 | 未定义 |
-| **server-language-creator** | **37.744** | **35.289** |
-| interface-language | 13.976 | 9.085 |
-| story-language | 21.618 | 13.461 |
+| embedding-language | 13.129 | 6.911 |
+| server-language | 13.461 | 7.759 |
+| rulebook-language | 3.036 | 未定义 |
+| **server-language-creator** | **61.170** | **50.464** |
+| interface-language | 19.100 | 10.574 |
+| story-language | 27.716 | 15.800 |
 
 ### 失败归属与处理
 
