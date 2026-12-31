@@ -1,6 +1,6 @@
 # 原生简体中文跑团实施方案
 
-**A～F 作为一个上游 PR 提交**，关联 [#1728](https://github.com/Lebbitheplow/open-game-master/issues/1728)。基线为上游 0.52.0（`4110523da`），开发分支为 `feat/spacing-independent-text`。
+**功能验收只剩一场真实中文长团。** 通过后再整理一个覆盖 A～F 的上游 PR，关联 [#1728](https://github.com/Lebbitheplow/open-game-master/issues/1728)。开发分支为 `feat/spacing-independent-text`，初始基线为 0.52.0（`4110523da`），当前验收基线为 0.53.0（`1c0f539dc`）。
 
 ## 阶段导航
 
@@ -10,8 +10,8 @@
 | [B · 共享文本处理](phase-b-text.zh-CN.md) | 修复无空格文本的分词、短语匹配、专名识别和短词检索 | 29 项测试通过 · `891db4a85` |
 | [C · 接入简体中文跑团语言](phase-c-language.zh-CN.md) | 让服务器和战役可选简体中文，直接生成并保存中文剧情 | 17 个测试文件通过 · `53c116453` |
 | [D · 玩法与资源结算](phase-d-gameplay.zh-CN.md) | 从玩家行动追踪到工具和存档，验证中文玩法、权限与资源变化 | 隔离测试和两场四轮短测完成 · `bd1616c0b` |
-| [E · 界面与版本兼容](phase-e-compatibility.zh-CN.md) | 在网页与 App 验证语言选择、在线切换和新旧服务器兼容 | 网页构建通过，9/11 通过，建团页待复验，App 未验证 · `68ff09e1b`、`73414af9f` |
-| [F · 整体验收与提交](phase-f-acceptance.zh-CN.md) | 完成全量检查、真实中文长团和英文桌对照，整理一个上游 PR | 待开展 |
+| [E · 界面与版本兼容](phase-e-compatibility.zh-CN.md) | 验证网页语言选择、在线切换和新旧服务器兼容 | 网页 11/11 通过，App 可选、未验证 |
+| [F · 整体验收](phase-f-acceptance.zh-CN.md) | 全量回归、存档恢复、记忆检索和真实中文长团 | 云端 20 项通过，恢复与检索已实测，仅剩[真实中文长团](phase-f-acceptance.zh-CN.md#真实中文长团) |
 
 ## 实测记录与日志
 
@@ -23,9 +23,7 @@
 
 ### E 阶段网页验收（2026-12-31）
 
-生产构建用时 635.99 s。最后一轮完整运行耗时 276 s，**9/11 通过**。`embedding-language`、`server-language`、`interface-language`、`story-language` 的桌面与手机视口均通过，`rulebook-language` 桌面通过。`server-language-creator` 两种宽度待复验，最后一次复跑已停止。App 未验证。
-
-本机留存管理后台 12 张、建团页 8 张（含 2 张夜间展开失败现场）、桌内设置 12 张，覆盖日夜主题及默认与展开状态。详见 [逐项耗时和截图记录](phase-e-compatibility.zh-CN.md#浏览器与-app-实测清单)。
+[云端复验](phase-f-acceptance.zh-CN.md#e-阶段网页复验) **11/11 通过**，包括本机未通过的建团页桌面与手机场景。两种视口均验证了键盘焦点、简体中文选中态，以及旧服务器只显示原有 16 种语言。手机视口仅覆盖移动网页，App 未验证。
 
 ## 交付目标
 
