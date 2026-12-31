@@ -113,7 +113,8 @@ export default {
       await eventually(() => theirs.getByText("这条消息未能翻译。").locator("visible=true").count(), { timeoutMs: 60_000, label: "the failure said to the player" });
       check((await theirs.getByRole("button", { name: "重试", exact: true }).locator("visible=true").count()) >= 1, "with a way to try again");
       check((await shows(theirs, "Rain has fallen on the pass since noon.").count()) === 1, "and the GM's own words meanwhile");
-      await theirs.screenshot({ path: t.shotPath("failed") });
+      // The harness reserves "failed" for an actual scenario failure.
+      await theirs.screenshot({ path: t.shotPath("translation-retry") });
 
       // ---- the chronicle beside the board, at the same table in a fight ----
       if (viewport === "desktop") {
@@ -182,8 +183,12 @@ export default {
         async () => (await (await api.get(`${base}/api/campaigns/${campaignId}`)).json()).campaign.gameSettings.tableLanguage === "chinese",
         { label: "tableLanguage saved as chinese" },
       );
-      await untilStill(page);
-      await t.shot("table-language-chinese-dark");
+      for (const theme of ["dark", "light"]) {
+        await setTheme(page, theme);
+        await untilStill(page);
+        await checkNotTruncated(langPicker, `Table language with Simplified Chinese (${theme})`);
+        await t.shot(`table-language-chinese-${theme}`);
+      }
 
       // On a Chinese table, a Chinese reader reads messages directly without a
       // translation toggle, and historical messages remain intact across reload.

@@ -31,7 +31,12 @@ export default {
     const section = page.locator(`${root}#admin-language`).first();
     await eventually(() => section.count(), { timeoutMs: 30_000, label: "the Language section" });
     const trigger = section.locator('button[aria-label="Server language"]').first();
-    await trigger.scrollIntoViewIfNeeded();
+    // The sticky Save bar can cover a trigger Chromium considers in view.
+    const capturePicker = async (name) => {
+      await trigger.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+      await untilStill(page);
+      await t.shot(name);
+    };
     check(/English/.test(await trigger.innerText()), "the server plays in English to start");
     check((await trigger.locator("svg").count()) >= 1, "the chosen language shows its flag");
     const box = await laidOutBox(trigger);
@@ -45,7 +50,7 @@ export default {
         await untilStill(page);
         const foundDefault = await axeViolations(page, `${root}#admin-language`);
         check(!foundDefault.length, `axe on #admin-language (${theme}): ${JSON.stringify(foundDefault).slice(0, 600)}`);
-        await t.shot(`language-default-${theme}`);
+        await capturePicker(`language-default-${theme}`);
 
         if (theme === "light") {
           await trigger.focus();
@@ -77,7 +82,7 @@ export default {
         await untilStill(page);
         const foundChinese = await axeViolations(page, `${root}#admin-language`);
         check(!foundChinese.length, `axe on #admin-language with Simplified Chinese (${theme}): ${JSON.stringify(foundChinese).slice(0, 600)}`);
-        await t.shot(`language-chinese-${theme}`);
+        await capturePicker(`language-chinese-${theme}`);
 
         if (theme === "light") {
           await t.tap(trigger);
