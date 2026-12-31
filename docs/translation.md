@@ -253,6 +253,13 @@ in it: their line is put into the table's language for the GM and the engine.
   without a story translation call. Other readers can still use translation.
   Changing the server default affects new campaigns. Existing campaigns keep
   their own language.
+- Changing **Table language** on an existing campaign under **Table settings >
+  World** switches subsequent turns to the new language while keeping past
+  messages, summaries, character sheets, items and resources as written;
+  history is never rewritten.
+- Newer clients and apps only offer **简体中文** as a table or server language
+  when connected to a server that advertises support for it, so older servers
+  never receive an unsupported language value.
 
 The GM's own instructions to the model stay in English, whatever the table
 plays in: models follow English instructions best, and are told which

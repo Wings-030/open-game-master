@@ -50,8 +50,10 @@ test("the recap keeps the words a stored line has always had", () => {
 const { translateSystemNote } = await import("../src/app/campaigns/[campaignId]/MessageParts.tsx");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
+await import("../src/lib/i18n/zh-catalog.ts");
 const en = (key, vars) => translate("en", key, vars);
 const fr = (key, vars) => translate("fr", key, vars);
+const zh = (key, vars) => translate("zh", key, vars);
 const lines = [
   "1 hour passes: The storm blows itself out. It is now Firstday 3 Thaw, year 1492, morning, spring.",
   "10 minutes pass: They wait. It is now Firstday 3 Thaw, year 1492, morning, spring.",
@@ -123,6 +125,20 @@ test("words kept from before a fight, and a legendary action, are said in the re
   assert.equal(translateSystemNote(en, opened), opened);
   assert.equal(translateSystemNote(marked, opened), "[The fight goes by turns now. Kept for their own turn (say go when it comes):] Isk, “I cast Hex on the captain.”");
   assert.match(translateSystemNote(marked, "Legendary action: The Curator strikes Isk."), /^\[Legendary action:\] /);
+});
+
+test("post-combat system lines (fight over and treasure found) read in the viewer's language", () => {
+  assert.equal(translateSystemNote(en, "The fight is over."), "The fight is over.");
+  assert.equal(translateSystemNote(zh, "The fight is over."), "战斗结束了。");
+  assert.equal(translateSystemNote(en, "Found on the fallen: 14 gp."), "Found on the fallen: 14 gp.");
+  // Pre-fix Avernus DB row ("Found on the fallen: 14 金币.") and English-table rows both render in Chinese.
+  assert.equal(translateSystemNote(zh, "Found on the fallen: 14 金币."), "在倒下的敌人身上找到：14 金币。");
+  assert.equal(translateSystemNote(zh, "在倒下的敌人身上找到：14 金币。"), "在倒下的敌人身上找到：14 金币。");
+  assert.equal(translateSystemNote(fr, "Found on the fallen: 14 po."), "Trouvé sur les ennemis abattus : 14 po.");
+  assert.equal(
+    translateSystemNote(zh, "Treasure of Act I: 80 gp. Each player takes their share on their own screen."),
+    "第 I 幕宝藏：80 gp。 每位玩家可在自己的界面领取份额。",
+  );
 });
 
 console.log(`system lines: ${passed} checks passed`);

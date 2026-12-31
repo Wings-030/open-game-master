@@ -247,6 +247,28 @@ const PREGEN_TEXT: Partial<Record<Locale, typeof PREGEN_TEXT_FR>> = {
       backstory: "Şapelde büyüyen bir yetim. Sakin bir sesle sağlam bir elin, uzun bir vaazdan daha çok işe yaradığını öğrendi.",
     },
   },
+  zh: {
+    brakk: {
+      tagline: "布拉克，人类野蛮人",
+      blurb: "先挥斧再问话。舞动巨斧、硬扛重击，挡在同伴身前护住整支小队。",
+      backstory: "在高地隘口长大，牲群死绝后下到低地谋生，从此再没找到回去的理由。",
+    },
+    kara: {
+      tagline: "卡拉，人类战士",
+      blurb: "盾牌、长剑与链甲。队里最稳的一双手：难打中、难撼动，面对每扇门都有预案。",
+      backstory: "曾在河畔男爵麾下守卫十年，男爵破产后遣散。至今仍习惯性地敬礼。",
+    },
+    vex: {
+      tagline: "维克斯，人类游荡者",
+      blurb: "撬锁、阴影与细剑。前出侦察，赶在陷阱伤人前发现它，专挑要害下手。",
+      backstory: "赶在债主找上门前一步离开了城里的行会。随身记着两份名单：别人欠他的，以及更短的一份他欠别人的。",
+    },
+    sera: {
+      tagline: "塞拉，生命领域人类牧师",
+      blurb: "硬头锤、盾牌与疗伤之手。以疗伤术和祝福术稳住小队，必要时也能顶住前线。",
+      backstory: "从小在教堂长大的孤儿，深知沉稳的声音和更稳的双手比布道更能救人。",
+    },
+  },
 };
 
 // What the picker shows: no sheet, nothing to tamper with.

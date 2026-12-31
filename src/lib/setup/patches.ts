@@ -160,13 +160,21 @@ export function namePatch(serverName: string): Patch {
 
 // The welcome step's answers: the name and the language, each only when it
 // changed, so a wizard run again writes nothing the admin did not touch.
+// Never sends "chinese" unless the host has confirmed chineseTableLanguage.
 export function welcomePatch(
   draft: { serverName: string; serverLanguage: TableLanguage | null },
   saved: { serverName: string; serverLanguage?: TableLanguage },
+  options: { acceptsChinese?: boolean } = {},
 ): Patch | null {
   const patch: Patch = {};
   if (draft.serverName.trim() !== saved.serverName.trim()) Object.assign(patch, namePatch(draft.serverName));
-  if (draft.serverLanguage && draft.serverLanguage !== saved.serverLanguage) patch.serverLanguage = draft.serverLanguage;
+  if (
+    draft.serverLanguage &&
+    draft.serverLanguage !== saved.serverLanguage &&
+    (draft.serverLanguage !== "chinese" || options.acceptsChinese === true)
+  ) {
+    patch.serverLanguage = draft.serverLanguage;
+  }
   return Object.keys(patch).length ? patch : null;
 }
 

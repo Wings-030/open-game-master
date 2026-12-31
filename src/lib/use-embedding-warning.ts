@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { EmbeddingLanguageCheck } from "@/lib/embedding-language-logic";
 import { embeddingWarning, type EmbeddingWarning } from "@/lib/embedding-language-text";
 import { useT } from "@/lib/locale";
+import { hostAcceptsTableLanguage } from "@/lib/language/table-language-compat-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { shellHost } from "@/lib/shell-host";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
@@ -22,12 +23,14 @@ export function useEmbeddingWarning(languages: readonly TableLanguage[]): Embedd
   const t = useT();
   const capabilities = useCapabilities();
   const offered = hostOffers(capabilities, "embeddingLanguage");
-  // Older hosts have the route but do not accept English. Wait for a
-  // positive capability before asking them about an English table.
+  // Older hosts have the route but do not accept English or newer enum values
+  // such as Chinese. Wait for positive capability confirmation before probing.
   const checksEnglish = capabilities !== null && hostOffers(capabilities, "embeddingEnglishAvailability");
   // A string, so a new array with the same languages asks nothing again.
   const asked = JSON.stringify(
-    offered ? [...new Set(languages.filter((language) => language !== "english" || checksEnglish))] : [],
+    offered
+      ? [...new Set(languages.filter((language) => (language !== "english" || checksEnglish) && hostAcceptsTableLanguage(capabilities, language)))]
+      : [],
   );
   const [known, setKnown] = useState<{ asked: string; checks: EmbeddingLanguageCheck[] } | null>(null);
   const [localDesktop, setLocalDesktop] = useState(false);

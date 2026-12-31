@@ -201,4 +201,14 @@ await test("a person who runs the game hands out their own treasure, and a table
   assert.equal(listOpenItemProposals(asked.world.campaignId).length, 3);
 });
 
+await test("a Chinese table stores post-combat loot in Chinese without an English prefix", async () => {
+  await import("../src/lib/i18n/zh-catalog.ts");
+  const { notes, win } = await table({ tableLanguage: "chinese" });
+  win([{ monster: "bandit", count: 2 }]);
+  const loot = notes().filter((note) => note.includes("在倒下的敌人身上找到："));
+  assert.equal(loot.length, 1, notes().join(" | "));
+  assert.match(loot[0], /^在倒下的敌人身上找到：\d+ 金币(?: \d+ 银币)?，每人 \d+ 金币(?: \d+ 银币)?。$/);
+  assert.equal(notes().some((note) => note.startsWith("Found on the fallen:")), false, notes().join(" | "));
+});
+
 await finish();

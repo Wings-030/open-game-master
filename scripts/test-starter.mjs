@@ -55,6 +55,17 @@ test("the Turkish one-shot has a Turkish table and the ready-made heroes keep th
   assert.match(pregenById("kara", "tr").sheet.backstory, /muhafızlığını/);
 });
 
+test("the Simplified Chinese one-shot has a Chinese table and the ready-made heroes keep their rules names", () => {
+  const table = getCampaignById(createStarterCampaign(host.id, { solo: true, locale: "zh" }).id);
+  assert.equal(table.title, "髓渡村的无声钟");
+  assert.equal(table.gameSettings.tableLanguage, "chinese");
+  assert.match(table.description, /髓渡村/);
+  assert.match(table.dmOutline, /Aldo Merrin/);
+  assert.equal(pregenSummaries("zh").find((hero) => hero.id === "kara").tagline, "卡拉，人类战士");
+  assert.equal(pregenById("kara", "zh").sheet.class, "fighter");
+  assert.match(pregenById("kara", "zh").sheet.backstory, /男爵/);
+});
+
 test("the one-shot campaign carries its premise, its secret outline and a short length; solo is one seat", () => {
   const table = createStarterCampaign(host.id, { solo: false });
   assert.equal(table.title, STARTER_ONE_SHOT.title);

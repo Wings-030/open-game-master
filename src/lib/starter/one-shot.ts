@@ -67,11 +67,28 @@ const STARTER_ONE_SHOT_TR = {
   ].join("\n\n"),
 };
 
+const STARTER_ONE_SHOT_ZH = {
+  title: "髓渡村的无声钟",
+  tagline: "专为新手准备的一晚短篇冒险，附带预设英雄。",
+  description:
+    "髓渡村是一座只有四十来人的河畔村落，小教堂的钟声两百年来准点报时。三夜前，钟声戛然而止。敲钟人自此下落不明，渡船入夜后不再开行，村议会悬赏每人二十枚金币，请人查明缘由。薄暮时分，河面起雾，你们抵达了村口。",
+  theme: "雾气笼罩的河畔村落、山丘上的小教堂，以及教堂之下的地穴",
+  outline: [
+    "一晚短篇冒险，三幕结构。保持场景紧凑，每隔两三段叙述就给小队一个选择，在第三幕收尾。全程 1 级，不升级。",
+    "真相：敲钟人奥尔多·梅林（Aldo Merrin）为了偿还走私者的债务，自己偷走了教堂大钟。他的妻兄渡夫塔姆（Tam）帮他把钟吊进教堂下方积水的地穴，打算顺流运去卖掉。次夜奥尔多独自折返挪动大钟时惊扰了沉睡的亡灵，丢了性命，如今化作食尸鬼（Ghoul）在地穴游荡。塔姆又怕又愧，满口谎言。",
+    "第一幕，薄暮村口：村议会的委托（赫斯克大妈，精明而疲惫）、空荡的敲钟人小屋（一本划掉债务的账簿，上面留着走私者的鱼钩标记）、渡口边不敢与人对视的塔姆。对塔姆的游说或洞察检定成功可套出债务真相；失败则让小队凭账簿前往教堂。奖励探索与好奇心，绝不堵死推进路线。",
+    "第二幕，教堂与地穴：钟楼绳索被利落割断，拖拽痕迹通向地穴台阶，下层地穴齐膝深的黑水。依次遭遇：骸骨室的巨鼠群、台阶上的套索陷阱（DC 12 察觉发现，触发造成 1d6 伤害），以及钟室大钟旁由奥尔多化作的食尸鬼。四名 1 级英雄可正面应对食尸鬼；两三人小队应有机会把它引入深水或堵门周旋。奥尔多颈间仍挂着敲钟人的钥匙；务必提前预警食尸鬼的麻痹威胁。",
+    "第三幕，清算：大钟寻回，英雄们决定如何向村里交代。若揭发塔姆，村议会将其放逐，渡口需另觅渡夫；若替他隐瞒，钟声重响，但走私者的债务会顺流而下成为下一次冒险的引子。无论哪种选择，黎明时钟声都会再次敲响。以钟声回荡水面作结，问每位玩家他们的英雄打算怎么花这二十枚金币。",
+    "基调：克制的河畔哥特惊悚，雾气与提灯光晕，不血腥。NPC：赫斯克大妈（村议会）、塔姆·里尔（渡夫）、奥尔多·梅林（敲钟人）、佩尔寡妇（经营旅店，消息灵通，帮她照看炉灶就会分享八卦）。",
+  ].join("\n\n"),
+};
+
 // The seed the creator reads: the request’s language, English by default,
 // so an English table’s stored premise and spine stay English.
 export function starterSeedFor(locale: Locale) {
   if (locale === "fr") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_FR };
   if (locale === "tr") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_TR };
+  if (locale === "zh") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_ZH };
   return STARTER_ONE_SHOT;
 }
 
@@ -79,6 +96,8 @@ export function starterSeedFor(locale: Locale) {
 // src/lib/capabilities.ts); unsaid, the table's switch starts on.
 export function createStarterCampaign(userId: string, options: { solo: boolean; narration?: boolean; locale?: Locale }): Campaign {
   const seed = starterSeedFor(options.locale ?? "en");
+  const tableLanguage =
+    options.locale === "tr" ? "turkish" : options.locale === "zh" ? "chinese" : undefined;
   const campaign = createCampaign(userId, {
     title: seed.title,
     description: seed.description,
@@ -93,7 +112,7 @@ export function createStarterCampaign(userId: string, options: { solo: boolean; 
       playUnspoiled: true,
       genre: "high_fantasy",
       campaignLength: "short",
-      ...(options.locale === "tr" ? { tableLanguage: "turkish" } : {}),
+      ...(tableLanguage ? { tableLanguage } : {}),
       ttsEnabled: options.narration ?? true,
       // The outline is written below, before anyone presses Begin, so the
       // setup pass stands aside (src/lib/dm/setup.ts runs only for a table

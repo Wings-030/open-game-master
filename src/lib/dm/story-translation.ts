@@ -13,7 +13,7 @@ import type { Locale } from "@/lib/i18n/translate";
 import { placesShownToPlayers } from "@/lib/overworld/place-visibility";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import spellManifest from "@/lib/srd/manifest/spells.json";
-import { isStoryText, storyLocaleFor, type StoryReader } from "@/lib/story-language-logic";
+import { isStoryText, menuLocaleOf, storyLocaleFor, type StoryReader } from "@/lib/story-language-logic";
 import {
   contentHash,
   localeName,
@@ -123,6 +123,20 @@ export function noteStoryReader(campaign: Campaign, userId: string, reader: Stor
   }
 }
 
+// Table language switched mid-campaign: drop queued translations for the
+// language that is now the table's own, and tell whoever steers the story
+// which other languages are read here now.
+export function onTableLanguageChanged(campaignId: string, tableLanguage: TableLanguage): void {
+  const own = menuLocaleOf(tableLanguage);
+  if (own) {
+    const lane = lanes().get(`${campaignId}|${own}`);
+    if (lane) {
+      lane.waiting = [];
+    }
+  }
+  publishEphemeral(campaignId, "story_languages", { languages: storyLanguages(campaignId, tableLanguage) });
+}
+
 // Whether this table's story is translated: by itself where it costs the
 // host nothing, and on a paid model once the host has said yes.
 export function storyTranslationOf(campaign: Campaign): { cost: HelperCost; active: boolean } {
@@ -213,7 +227,7 @@ function publishTranslation(campaignId: string, messageId: string, locale: Local
 async function translateMessage(messageId: string, locale: Locale): Promise<void> {
   const message = getCampaignMessage(messageId);
   const campaign = message ? getCampaignById(message.campaignId) : null;
-  if (!message || !campaign || !owed(message, locale)) {
+  if (!message || !campaign || !owed(message, locale) || menuLocaleOf(campaign.gameSettings.tableLanguage) === locale) {
     return;
   }
   const hash = contentHash(sourceOf(message));
@@ -227,7 +241,7 @@ async function translateMessage(messageId: string, locale: Locale): Promise<void
   if (!storyTranslationOf(campaign).active) {
     return;
   }
-  const key = `${messageId}|${locale}|${hash}`;
+  const key = `${messageId}|${locale}|${hash}|${campaign.gameSettings.tableLanguage}`;
   let work = making().get(key);
   if (!work) {
     work = makeTranslation(campaign, message, locale, hash).finally(() => making().delete(key));
@@ -236,15 +250,17 @@ async function translateMessage(messageId: string, locale: Locale): Promise<void
   await work;
 }
 
-// Asks the model, stores what it answers and tells the table. The message is
-// read again once the model has answered: one edited, rerolled or taken back
-// meanwhile is not sent the words it no longer says.
+// Asks the model, stores what it answers and tells the table. The message and
+// the campaign's table language are read again once the model has answered:
+// one edited, rerolled, taken back or switched to another language meanwhile
+// is not sent stale words.
 async function makeTranslation(campaign: Campaign, message: CampaignMessage, locale: Locale, hash: string): Promise<void> {
   const messageId = message.id;
+  const startedLanguage = campaign.gameSettings.tableLanguage;
   publishEphemeral(campaign.id, "message_translating", { messageId, locale, state: "working" });
   const translated = await translate(campaign, sourceOf(hiddenFromSeat(campaign.id, false, message)), {
     target: locale,
-    from: message.original ? localeName(message.original.locale) : targetName({ table: campaign.gameSettings.tableLanguage }),
+    from: message.original ? localeName(message.original.locale) : targetName({ table: startedLanguage }),
     kind: message.authorType === "player" ? "player" : "narration",
     // On the storyteller's own machine a translation waits for a turn's
     // calls, as any upkeep does.
@@ -254,7 +270,8 @@ async function makeTranslation(campaign: Campaign, message: CampaignMessage, loc
     kept: (spokenWordsOf([message]).get(messageId) ?? []).map((line) => line.shown),
   });
   const now = getCampaignMessage(messageId);
-  if (!now || contentHash(sourceOf(now)) !== hash) {
+  const current = now ? getCampaignById(now.campaignId) : null;
+  if (!now || !current || contentHash(sourceOf(now)) !== hash || current.gameSettings.tableLanguage !== startedLanguage) {
     return;
   }
   const key = `${messageId}|${locale}|${hash}`;
@@ -427,6 +444,10 @@ export async function lineForTable(
     attempts: 1,
   });
   if (translated === null) {
+    return typed;
+  }
+  const current = getCampaignById(campaign.id);
+  if (!current || current.gameSettings.tableLanguage !== tableLanguage) {
     return typed;
   }
   // Returned as it was: it was already the table's language.

@@ -1242,11 +1242,25 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
               : entry,
           );
           return next;
-        case "campaign_updated":
+        case "campaign_updated": {
+          const prevLocale = storyLocaleOf(state);
           next.campaign = state.campaign
             ? { ...state.campaign, ...(payload as Partial<Campaign>) }
             : state.campaign;
+          const nextLocale = storyLocaleOf(next);
+          if (nextLocale !== prevLocale) {
+            next.translating = {};
+            next.messages = state.messages.map((message) => {
+              if (!message.translation || message.translation.locale === nextLocale) {
+                return message;
+              }
+              const rest = { ...message };
+              delete rest.translation;
+              return rest;
+            });
+          }
           return next;
+        }
         // The party record (purse, pack, travel formation): live for every
         // seat, not only after a reload (issue 230).
         case "party_updated":

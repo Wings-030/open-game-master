@@ -450,4 +450,32 @@ test("a moved clock moves the campaign's own, which the header reads (issue 1607
   assert.equal(campaignReducer(held, event("clock_changed", {}, 11)).campaign.clock.instant, 60, "an event without a clock leaves it");
 });
 
+test("switching tableLanguage clears stale translation spinners and old-locale translations", () => {
+  const base = campaignReducer(loaded, {
+    type: "snapshot",
+    payload: {
+      lastSeq: 10,
+      campaign: { id: "c1", title: "Avernus", gameSettings: { tableLanguage: "english", storyTranslation: true } },
+      storyLanguage: { reader: { locale: "zh", chosen: true, browser: ["zh"] }, cost: "free", languages: [] },
+      messages: [
+        { id: "m1", seq: 1, authorType: "dm", content: "Old line.", translation: { locale: "zh", content: "旧台词。" }, createdAt: "" },
+        { id: "m2", seq: 2, authorType: "dm", content: "In-flight.", createdAt: "" },
+      ],
+      translating: { m2: "working" },
+    },
+  });
+  // Switch english -> chinese: zh reader now reads table's language (storyLocale becomes null).
+  const onZh = campaignReducer(base, event("campaign_updated", { gameSettings: { tableLanguage: "chinese", storyTranslation: true } }, 11));
+  assert.deepEqual(onZh.translating, {}, "in-flight spinner cleared on language switch");
+  assert.equal(onZh.messages[0].translation, undefined, "stale old-locale translation dropped");
+  // Stale message_translated for zh arriving after the switch is ignored.
+  const stale = campaignReducer(onZh, event("message_translated", { messageId: "m2", locale: "zh", content: "译文" }, 12));
+  assert.equal(stale.messages[1].translation, undefined);
+  // Switch back chinese -> english: no stuck spinner remains, and new zh translations apply cleanly.
+  const backEn = campaignReducer(stale, event("campaign_updated", { gameSettings: { tableLanguage: "english", storyTranslation: true } }, 13));
+  assert.deepEqual(backEn.translating, {});
+  const resumed = campaignReducer(backEn, event("message_translated", { messageId: "m2", locale: "zh", content: "恢复译文" }, 14));
+  assert.deepEqual(resumed.messages[1].translation, { locale: "zh", content: "恢复译文" });
+});
+
 console.log(`\n${passed} campaign reducer tests passed.`);

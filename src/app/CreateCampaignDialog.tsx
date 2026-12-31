@@ -22,6 +22,8 @@ import { ReviewStep, type EditTarget } from "@/app/create-campaign/ReviewStep";
 import type { GroupId, StepKey } from "@/app/create-campaign/groups";
 import { useCampaignDefaults } from "@/app/create-campaign/useCampaignDefaults";
 import { offersCampaignBackendProbe, withCapabilities, type ServerCapabilities } from "@/app/create-campaign/capabilities";
+import { hostAcceptsTableLanguage, sanitizeTableLanguageForHost } from "@/lib/language/table-language-compat-logic";
+import { loadCapabilities } from "@/lib/use-capabilities";
 import { narratorVoiceFor } from "@/lib/tts-voices";
 import { campaignPayload } from "@/app/create-campaign/payload";
 import { useT, useTp } from "@/lib/locale";
@@ -162,7 +164,7 @@ export function CreateCampaignDialog({
     const applied = applyDefaults(latest.current, settings, selectedPack, localeRef.current);
     const limits = capabilitiesNow.current;
     // The app's own setup plays in the server's language, as a fresh draft does.
-    const language = source === "mine" ? undefined : limits?.language;
+    const language = source === "mine" ? undefined : limits?.language && hostAcceptsTableLanguage(limits, limits.language) ? limits.language : undefined;
     const base = language
       ? { ...applied.draft, tableLanguage: language, ttsVoice: narratorVoiceFor(language, applied.draft.ttsVoice, limits?.tts?.provider === "openai") }
       : applied.draft;
@@ -216,7 +218,7 @@ export function CreateCampaignDialog({
         setCapabilities(data);
         // A new table plays in the server's language, unless the person
         // already chose one or their saved setup names one.
-        const language = data.language;
+        const language = data.language && hostAcceptsTableLanguage(data, data.language) ? data.language : undefined;
         const start =
           language && !edited.current && !fromSaved.current && latest.current.tableLanguage === DEFAULT_DRAFT.tableLanguage
             ? { ...latest.current, tableLanguage: language, ttsVoice: narratorVoiceFor(language, latest.current.ttsVoice, data.tts?.provider === "openai") }
@@ -259,7 +261,11 @@ export function CreateCampaignDialog({
     setDefaultsMessage(null);
     setDefaultsBusy(true);
     setTimeout(() => {
-      void defaults.save(defaultsFromDraft({ ...latest.current, ...wanted.current })).then((outcome) => {
+      void (async () => {
+        const current = { ...latest.current, ...wanted.current };
+        const caps = capabilitiesNow.current ?? (current.tableLanguage === "chinese" ? await loadCapabilities() : null);
+        const safeDraft = { ...current, tableLanguage: sanitizeTableLanguageForHost(current.tableLanguage, caps) };
+        const outcome = await defaults.save(defaultsFromDraft(safeDraft));
         setDefaultsBusy(false);
         if (outcome.ok) {
           setStartFrom("mine");
@@ -268,7 +274,7 @@ export function CreateCampaignDialog({
         } else {
           setDefaultsMessage({ tone: "error", text: t("{error} Nothing here changed, and you can still create the campaign.", { error: outcome.error }) });
         }
-      });
+      })();
     }, 0);
   };
 
@@ -359,10 +365,12 @@ export function CreateCampaignDialog({
       let left: WorldSetupLeft = followUp?.left ?? { houseRules: latest.current.houseRules, loreDrafts: latest.current.loreDrafts };
       let importDone = followUp?.importDone ?? false;
       if (!campaignId) {
+        const caps = capabilitiesNow.current ?? (latest.current.tableLanguage === "chinese" ? await loadCapabilities() : null);
+        const submitDraft = { ...latest.current, tableLanguage: sanitizeTableLanguageForHost(latest.current.tableLanguage, caps) };
         const response = await fetch("/api/campaigns", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(campaignPayload(latest.current, { solo, aiNarrates: latest.current.dmMode !== "human" })),
+          body: JSON.stringify(campaignPayload(submitDraft, { solo, aiNarrates: submitDraft.dmMode !== "human" })),
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {

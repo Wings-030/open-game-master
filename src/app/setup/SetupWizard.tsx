@@ -1,13 +1,14 @@
 "use client";
 
 import { Loader2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Wizard, type WizardStep } from "@/components/ui/Wizard";
 import { GoldTitle } from "@/components/ui/GoldTitle";
 import { forgetTtsVoices } from "@/lib/tts-voice-list";
 import { navigateTo } from "@/lib/navigation";
 import type { EnvDefaults, MaskedConfig } from "@/app/admin/AdminSettingsFields";
 import { useCapabilities } from "@/lib/use-capabilities";
+import { suggestSetupLanguage } from "@/lib/language/table-language-compat-logic";
 import { draftFromConfig, draftStoryIsOpenAi, draftWithScan, picturesBlocker as picturesStepBlocker, type Draft } from "@/app/setup/draft";
 import { PicturesStep, VoiceStep, withNarration, withPictures } from "@/app/setup/MediaSteps";
 import { PlayersStep } from "@/app/setup/PlayersStep";
@@ -69,8 +70,10 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
   const t = useT();
   const [config, setConfig] = useState(initialConfig);
   const firstRun = !info.state.finishedAt;
-  const acceptsChinese = useCapabilities()?.features?.chineseTableLanguage === true;
+  const capabilities = useCapabilities();
+  const acceptsChinese = capabilities?.features?.chineseTableLanguage === true;
   const [draft, setDraft] = useState<Draft>(() => draftFromConfig(initialConfig, firstRun, acceptsChinese));
+  const languageTouched = useRef(false);
   const [scan, setScan] = useState<ScanResult | null>(null);
   const [scanning, setScanning] = useState(true);
   const [step, setStep] = useState(0);
@@ -84,8 +87,36 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
   const [readyVisit, setReadyVisit] = useState(0);
   const update = (change: (current: Draft) => Draft) => {
     setSaveError("");
-    setDraft(change);
+    setDraft((current) => {
+      const next = change(current);
+      if (next.serverLanguage !== current.serverLanguage) {
+        languageTouched.current = true;
+      }
+      return next;
+    });
   };
+
+  // On a fresh install, capabilities may still be loading when the wizard
+  // mounts. Once a host confirms chineseTableLanguage, apply the Chinese
+  // browser suggestion only if the admin has not moved on or picked a
+  // language themselves.
+  useEffect(() => {
+    if (!firstRun || step !== 0 || languageTouched.current || !acceptsChinese) {
+      return;
+    }
+    const browserTag = typeof navigator !== "undefined" ? navigator.language : null;
+    setDraft((current) => {
+      const nextLanguage = suggestSetupLanguage({
+        firstRun,
+        savedLanguage: config.serverLanguage,
+        currentLanguage: current.serverLanguage,
+        touched: languageTouched.current,
+        browserTag,
+        capabilities,
+      });
+      return nextLanguage !== current.serverLanguage ? { ...current, serverLanguage: nextLanguage } : current;
+    });
+  }, [acceptsChinese, capabilities, config.serverLanguage, firstRun, step]);
 
   // The scan's answer lands in a callback, so the page's opening scan reads
   // as "subscribe to an external system" to React and its effect linter.
@@ -163,7 +194,7 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
   // What Continue saves for the step being left.
   function patchFor(key: StepKey): Patch | { error: string } | null {
     if (key === "welcome") {
-      return welcomePatch(draft, config);
+      return welcomePatch(draft, config, { acceptsChinese });
     }
     if (key === "story") {
       const choice = storyChoice(draft, scan?.text ?? []);

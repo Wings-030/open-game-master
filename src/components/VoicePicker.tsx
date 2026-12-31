@@ -8,7 +8,8 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { NARRATOR_DEFAULTS, voicesFirstIn } from "@/lib/tts-voices";
 import { SHIPPED_VOICES, heldTtsVoices, loadTtsVoices, type VoiceList } from "@/lib/tts-voice-list";
-import { TABLE_LANGUAGE_NAMES, type Genre, type TableLanguage } from "@/lib/schemas/game-settings-options";
+import { tableLanguageLabel } from "@/lib/language/table-language-compat-logic";
+import type { Genre, TableLanguage } from "@/lib/schemas/game-settings-options";
 import { genrePreset } from "@/lib/genres";
 import { useT } from "@/lib/locale";
 
@@ -195,7 +196,7 @@ export function NarratorLanguageNote({ language }: { language: TableLanguage }) 
   }
   return (
     <p className="text-xs text-stone-500">
-      {t("Kokoro has no {language} voice, so the narration is read by a voice of another language.", { language: t(TABLE_LANGUAGE_NAMES[language].english) })}
+      {t("Kokoro has no {language} voice, so the narration is read by a voice of another language.", { language: t(tableLanguageLabel(language).english) })}
     </p>
   );
 }

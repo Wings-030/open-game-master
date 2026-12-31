@@ -355,6 +355,193 @@ await test("a reload asks again for nothing that just failed, and never reaches 
   assert.equal(byHand.status, 200, "the reader's own press still asks");
 });
 
+await test("switching an existing campaign english -> chinese -> english preserves history and drops stale in-flight translations", async () => {
+  const switched = await openWorld({ gameSettings: { tableLanguage: "english", storyTranslation: true, ttsEnabled: false } });
+  const swModel = await fakeModel();
+  await swModel.pointAt(switched);
+  const swHost = switched.owner;
+  const swReader = switched.addUser("zh-player");
+  const swHero = switched.addHero({
+    name: "Severin",
+    user: swReader,
+    class: "wizard",
+    level: 5,
+    gold: 25,
+    equipment: [{ name: "Spellbook", qty: 1, equipped: true }, { name: "Quarterstaff", qty: 1 }],
+    spellcasting: { ability: "int", saveDc: 15, attackBonus: 7, slots: { 1: { max: 4, used: 1 }, 3: { max: 2, used: 1 } } },
+  });
+  pauseDmQueue(switched.campaignId, "test");
+
+  const swSnapshot = await switched.route("campaigns/[campaignId]");
+  const swActions = await switched.route("campaigns/[campaignId]/actions");
+  const swSettings = await switched.route("campaigns/[campaignId]/settings");
+  const { ensureOpenChapter, closeChapterRow, listChaptersForSnapshot } = await import("../src/lib/db/chapters.ts");
+  const swParams = () => ({ params: Promise.resolve({ campaignId: switched.campaignId }) });
+  const swAs = (user, headers, handler, { body, method = "GET" } = {}) => {
+    switched.signIn(user);
+    return handler(new Request("http://localhost/x", { method, headers: { ...headers, ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) }), swParams());
+  };
+  const swPage = async (user, headers) => (await swAs(user, headers, swSnapshot.GET)).json();
+  const swEvents = { host: [], reader: [] };
+  const unsub = [
+    subscribe(switched.campaignId, (chunk) => {
+      const type = /^event: (.+)$/m.exec(chunk)?.[1];
+      swEvents.host.push({ type, payload: JSON.parse(/^data: (.+)$/m.exec(chunk)[1]) });
+    }, swHost.id),
+    subscribe(switched.campaignId, (chunk) => {
+      const type = /^event: (.+)$/m.exec(chunk)?.[1];
+      swEvents.reader.push({ type, payload: JSON.parse(/^data: (.+)$/m.exec(chunk)[1]) });
+    }, swReader.id),
+  ];
+  const swNarrate = (content) => {
+    const seq = allocateSeq(switched.campaignId);
+    const message = insertCampaignMessage({ campaignId: switched.campaignId, seq, authorType: "dm", content });
+    publishWithSeq(switched.campaignId, seq, "message_added", { message });
+    return message;
+  };
+  const swIdle = () => until("switched lanes idle", () => ![...(globalThis.__odmTranslationLanes?.entries() ?? [])]
+    .filter(([key]) => key.startsWith(`${switched.campaignId}|`))
+    .some(([, lane]) => lane.running || lane.waiting.length));
+
+  try {
+    swModel.translator(chinese);
+    await swPage(swHost, EN);
+    await swPage(swReader, ZH);
+
+    // Chapter 1 summary and first English passage before any switch.
+    const ch1 = ensureOpenChapter(switched.campaignId);
+    closeChapterRow(ch1.id, { title: "Before the Crossing", summary: "The party met Leonora at Broken Oar Ferry.", highlights: ["Met Leonora"], seqEnd: 1 });
+    const firstEnglish = swNarrate("Ash drifts across the River Styx.");
+    await until("first English passage translated to zh", () =>
+      swEvents.reader.some((event) => event.type === "message_translated" && event.payload.messageId === firstEnglish.id));
+
+    const sheetBefore = switched.sheet(swHero.id);
+    const chaptersBefore = listChaptersForSnapshot(switched.campaignId);
+
+    // Queue TWO translations into the zh lane and hold the first one in flight,
+    // plus start an in-flight player lineForTable (zh -> en), then switch to chinese.
+    let releaseNarration;
+    let releaseLine;
+    const narrationGate = new Promise((resolve) => (releaseNarration = resolve));
+    const lineGate = new Promise((resolve) => (releaseLine = resolve));
+    swModel.translator(async (text, language) => {
+      if (text === "In-flight passage one.") {
+        await narrationGate;
+        return chinese(text);
+      }
+      if (text === "我举起火把。") {
+        await lineGate;
+        return "I raise the torch.";
+      }
+      return language === "English" ? `English: ${text}` : chinese(text);
+    });
+    const inFlightOne = swNarrate("In-flight passage one.");
+    const queuedTwo = swNarrate("Queued passage two.");
+    await until("in-flight narration reached model", () =>
+      swModel.translationRequests.some((req) => req.messages[1].content.includes("In-flight passage one.")));
+
+    const pendingLine = lineForTable(getCampaignById(switched.campaignId), swReader.id, "我举起火把。");
+    await until("in-flight player line reached model", () =>
+      swModel.translationRequests.some((req) => req.messages[1].content.includes("我举起火把。")));
+
+    // Non-lead player cannot change table language.
+    assert.equal((await swAs(swReader, ZH, swSettings.PATCH, { method: "PATCH", body: { tableLanguage: "chinese" } })).status, 403);
+
+    // Host switches english -> chinese while both translations are in flight.
+    const hostEventsBefore = swEvents.host.length;
+    const readerEventsBefore = swEvents.reader.length;
+    const toZh = await swAs(swHost, EN, swSettings.PATCH, { method: "PATCH", body: { tableLanguage: "chinese" } });
+    assert.equal(toZh.status, 200);
+    assert.equal((await toZh.json()).gameSettings.tableLanguage, "chinese");
+    assert.deepEqual(
+      swEvents.host.slice(hostEventsBefore).find((event) => event.type === "story_languages")?.payload,
+      { languages: ["en"] },
+      "story_languages refreshes live on tableLanguage switch",
+    );
+
+    // Release both in-flight translations after the switch.
+    releaseNarration();
+    releaseLine();
+    const settledLine = await pendingLine;
+    await swIdle();
+    await quiet();
+
+    // In-flight player line falls back to the player's own Chinese words (no English overwrite).
+    assert.deepEqual(settledLine, { content: "我举起火把。", original: null });
+    // Neither the in-flight zh translation nor the queued second message published or saved under chinese.
+    assert.equal(
+      swEvents.reader.slice(readerEventsBefore).some((event) => event.type === "message_translated" && event.payload.locale === "zh"),
+      false,
+      "stale zh translation must not publish after switching to chinese",
+    );
+    assert.equal(
+      getDatabase().prepare(`SELECT COUNT(*) AS n FROM message_translations WHERE message_id IN (?, ?) AND locale = 'zh'`).get(inFlightOne.id, queuedTwo.id).n,
+      0,
+      "stale zh translations must not persist after switching to chinese",
+    );
+    assert.equal(
+      swModel.translationRequests.some((req) => req.messages[1].content.includes("Queued passage two.")),
+      false,
+      "queued zh job behind the in-flight one must be cancelled instead of calling the model",
+    );
+
+    // Refresh as zh reader on chinese table: zero zh translation calls, and new Chinese post stays raw.
+    const zhReqsBefore = swModel.translationRequests.filter((req) => /into Simplified Chinese\./.test(req.messages[0].content)).length;
+    const zhSnap = await swPage(swReader, ZH);
+    assert.equal(zhSnap.campaign.gameSettings.tableLanguage, "chinese");
+    assert.deepEqual(zhSnap.storyLanguage.underWay, []);
+    assert.equal(zhSnap.messages.find((m) => m.id === firstEnglish.id).content, "Ash drifts across the River Styx.");
+    assert.equal(zhSnap.messages.find((m) => m.id === firstEnglish.id).translation, undefined);
+
+    const zhPostRes = await swAs(swReader, ZH, swActions.POST, { method: "POST", body: { content: "我检查船头的锁链。", kind: "do" } });
+    assert.equal(zhPostRes.status, 202);
+    const zhPost = getCampaignMessage((await zhPostRes.json()).messageId);
+    assert.equal(zhPost.content, "我检查船头的锁链。");
+    assert.equal(zhPost.original, undefined);
+
+    const chineseTurn = swNarrate("焦黑的铁链在灰雾中发出低沉的回响。");
+    await swIdle();
+    await quiet();
+    const zhReqsAfter = swModel.translationRequests.filter((req) => /into Simplified Chinese\./.test(req.messages[0].content)).length;
+    assert.equal(zhReqsAfter, zhReqsBefore, "zh reader triggers 0 story_translation calls on a chinese table");
+
+    // Historical messages, summary, character id, items, gold, and spell slots are untouched.
+    assert.equal(getCampaignMessage(firstEnglish.id).content, "Ash drifts across the River Styx.");
+    assert.deepEqual(listChaptersForSnapshot(switched.campaignId), chaptersBefore);
+    assert.deepEqual(switched.sheet(swHero.id), sheetBefore);
+
+    // Switch back chinese -> english: zh translation resumes cleanly without mutating history.
+    swModel.translator((text, language) => (language === "English" ? "I draw my blade." : chinese(text)));
+    const backHostBefore = swEvents.host.length;
+    const toEn = await swAs(swHost, EN, swSettings.PATCH, { method: "PATCH", body: { tableLanguage: "english" } });
+    assert.equal(toEn.status, 200);
+    assert.equal((await toEn.json()).gameSettings.tableLanguage, "english");
+    assert.deepEqual(
+      swEvents.host.slice(backHostBefore).find((event) => event.type === "story_languages")?.payload,
+      { languages: ["zh"] },
+    );
+
+    const afterBackSnap = await swPage(swReader, ZH);
+    assert.equal(afterBackSnap.messages.find((m) => m.id === firstEnglish.id).translation.content, chinese("Ash drifts across the River Styx."));
+    assert.equal(getCampaignMessage(chineseTurn.id).content, "焦黑的铁链在灰雾中发出低沉的回响。");
+    assert.equal(getCampaignMessage(zhPost.id).content, "我检查船头的锁链。");
+
+    const resumedTurn = swNarrate("A lantern flickers on the far bank.");
+    await until("zh translation resumes after switching back to english", () =>
+      swEvents.reader.some((event) => event.type === "message_translated" && event.payload.messageId === resumedTurn.id && event.payload.locale === "zh"));
+    const translatedBackPost = getCampaignMessage((await (await swAs(swReader, ZH, swActions.POST, { method: "POST", body: { content: "我拔出长剑。", kind: "do" } })).json()).messageId);
+    assert.equal(translatedBackPost.content, "I draw my blade.");
+    assert.deepEqual(translatedBackPost.original, { content: "我拔出长剑。", locale: "zh" });
+
+    assert.deepEqual(listChaptersForSnapshot(switched.campaignId), chaptersBefore);
+    assert.deepEqual(switched.sheet(swHero.id), sheetBefore);
+  } finally {
+    for (const leave of unsub) leave();
+    swModel.close();
+    switched.close();
+  }
+});
+
 model.close();
 world.close();
 finish();

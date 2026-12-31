@@ -269,6 +269,9 @@ export async function newContext(browser, viewport, { app, toursSeen = true }) {
   const size = VIEWPORTS[viewport];
   const context = await browser.newContext({
     viewport: { width: size.width, height: size.height },
+    // Scenarios assert English labels before switching language; pin en-US so
+    // non-English host OS locales (e.g. zh-CN Windows) do not start in another UI language.
+    locale: "en-US",
     colorScheme: "dark",
     hasTouch: size.touch,
     isMobile: size.touch && app,

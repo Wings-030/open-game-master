@@ -39,7 +39,8 @@ import { AdminHarnessSection } from "@/app/admin/AdminHarnessSection";
 import { mergeAdminConfigDraft } from "@/app/admin/merge-config-draft";
 import { useT, useTp } from "@/lib/locale";
 import { Lamp, type Tone } from "@/app/setup/SetupParts";
-import { useCapabilities } from "@/lib/use-capabilities";
+import { loadCapabilities, useCapabilities } from "@/lib/use-capabilities";
+import { tableLanguageForAdminSave } from "@/lib/language/table-language-compat-logic";
 import {
   Field,
   SECRET_KEPT,
@@ -234,6 +235,8 @@ export function AdminSettingsPanel() {
     setSaved(false);
     setError("");
     try {
+      const caps = capabilities ?? (config.serverLanguage === "chinese" ? await loadCapabilities() : null);
+      const serverLanguage = tableLanguageForAdminSave(config.serverLanguage, caps);
       const response = await fetch("/api/admin/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -242,8 +245,10 @@ export function AdminSettingsPanel() {
         // stale) copy back would fight it, so those keys stay out entirely
         // and the PATCH route keeps the stored values.
         body: JSON.stringify({
-          // A host older than the language picker sends none, and gets none back.
-          ...(config.serverLanguage ? { serverLanguage: config.serverLanguage } : {}),
+          // A host older than the language picker sends none, and gets none
+          // back; an unconfirmed/unsupported "chinese" is also omitted so an
+          // old host never rejects the save and a new host keeps its value.
+          ...(serverLanguage ? { serverLanguage } : {}),
           ...(deviceWorld
             ? {}
             : {

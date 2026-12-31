@@ -285,6 +285,19 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   }
   m = /^Burned out: ([^\n]+)\.$/.exec(raw);
   if (m) return t("Burned out: {spent}.", { spent: m[1] });
+  // Treasure left by a fight or an act (src/lib/dm/hoard.ts): stored in the
+  // table's language; an English line (or one saved before the catalogs
+  // carried these keys) still reads in the viewer's language here.
+  m = /^Found on the fallen: (.+?)\.( Each player takes their share on their own screen\.)?$/.exec(raw);
+  if (m) {
+    const head = t("Found on the fallen: {finds}.", { finds: m[1] });
+    return m[2] ? `${head} ${t("Each player takes their share on their own screen.")}` : head;
+  }
+  m = /^Treasure of Act ([IVXLCDM\d]+): (.+?)\.( Each player takes their share on their own screen\.)?$/.exec(raw);
+  if (m) {
+    const head = t("Treasure of Act {act}: {finds}.", { act: m[1], finds: m[2] });
+    return m[3] ? `${head} ${t("Each player takes their share on their own screen.")}` : head;
+  }
   m = /^([^.\n]+?) mounts up: (.+)\.$/.exec(raw);
   if (m) {
     return t("{name} mounts up: {mount}.", { name: m[1], mount: translateMountDesc(t, m[2]) });

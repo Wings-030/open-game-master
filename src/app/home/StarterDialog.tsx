@@ -3,7 +3,7 @@
 import { Loader2, Play, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ui } from "@/lib/ui";
-import { odmLocaleHeaders, useT } from "@/lib/locale";
+import { odmLocaleHeaders, useLocale, useT } from "@/lib/locale";
 import { Dialog } from "@/components/ui/Dialog";
 
 type Starter = {
@@ -24,7 +24,9 @@ export function StarterDialog({
   onCreated: (campaignId: string) => void;
 }) {
   const t = useT();
-  const [starter, setStarter] = useState<Starter | null>(null);
+  const locale = useLocale();
+  const [loaded, setLoaded] = useState<{ locale: string; starter: Starter } | null>(null);
+  const starter = loaded?.locale === locale ? loaded.starter : null;
   const [busy, setBusy] = useState<"" | "solo" | "friends">("");
   const [error, setError] = useState("");
 
@@ -32,15 +34,19 @@ export function StarterDialog({
     if (!open || starter) {
       return;
     }
+    let live = true;
     fetch("/api/starter", { headers: odmLocaleHeaders() })
       .then((response) => (response.ok ? response.json() : null))
       .then((data: Starter | null) => {
-        if (data) {
-          setStarter(data);
+        if (live && data) {
+          setLoaded({ locale, starter: data });
         }
       })
       .catch(() => undefined);
-  }, [open, starter]);
+    return () => {
+      live = false;
+    };
+  }, [locale, open, starter]);
 
   async function start(solo: boolean) {
     setBusy(solo ? "solo" : "friends");

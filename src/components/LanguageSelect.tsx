@@ -3,12 +3,9 @@
 import { Select } from "@/components/ui/Select";
 import { LanguageFlag } from "@/components/ui/LanguageFlag";
 import { useT } from "@/lib/locale";
-import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import {
-  TABLE_LANGUAGES,
-  TABLE_LANGUAGE_NAMES,
-  type TableLanguage,
-} from "@/lib/schemas/game-settings-options";
+import { useCapabilities } from "@/lib/use-capabilities";
+import { tableLanguageLabel, visibleTableLanguages } from "@/lib/language/table-language-compat-logic";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 
 // The one language picker: the server's language (setup wizard, Admin >
 // Settings) and a table's (campaign creator, table settings). Each row is the
@@ -32,12 +29,7 @@ export function LanguageSelect({
 }) {
   const t = useT();
   const capabilities = useCapabilities();
-  const languages = TABLE_LANGUAGES.filter((language) => {
-    if (language === value) return true;
-    // A newer client must wait for a host that accepts the new enum value.
-    if (language === "chinese") return capabilities?.features?.chineseTableLanguage === true;
-    return language !== "turkish" || hostOffers(capabilities, "turkishTableLanguage");
-  });
+  const languages = visibleTableLanguages(capabilities, value);
   return (
     <Select<TableLanguage>
       value={value}
@@ -47,7 +39,7 @@ export function LanguageSelect({
       size={size}
       disabled={disabled}
       options={languages.map((language) => {
-        const { english, native } = TABLE_LANGUAGE_NAMES[language];
+        const { english, native } = tableLanguageLabel(language);
         return {
           value: language,
           label: native,

@@ -15,7 +15,8 @@ import type { GameSettings } from "@/lib/schemas/game-settings";
 import { createSaveQueue, type SaveAnswer } from "@/app/campaigns/[campaignId]/settings-save-logic";
 import { rerollChoiceOf } from "@/lib/srd/ability-rerolls";
 import { useServerRerollBelow } from "@/app/characters/builder/useTableRules";
-import { transcribesVoice, useCapabilities } from "@/lib/use-capabilities";
+import { loadCapabilities, transcribesVoice, useCapabilities } from "@/lib/use-capabilities";
+import { hostAcceptsTableLanguage } from "@/lib/language/table-language-compat-logic";
 import { useT } from "@/lib/locale";
 import {
   AiGroup,
@@ -221,6 +222,14 @@ export function GameSettingsPanel({
 
   async function send(edit: Record<string, unknown>): Promise<SaveAnswer<GameSettings>> {
     try {
+      const nextLanguage = typeof edit.tableLanguage === "string" ? (edit.tableLanguage as GameSettings["tableLanguage"]) : null;
+      if (nextLanguage && !hostAcceptsTableLanguage(capabilities, nextLanguage)) {
+        const caps = capabilities ?? (await loadCapabilities());
+        if (!hostAcceptsTableLanguage(caps, nextLanguage)) {
+          setError(t("That change was not saved."));
+          return { ok: false, settings: null };
+        }
+      }
       const response = await fetch(`/api/campaigns/${campaignId}/settings`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },

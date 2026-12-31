@@ -19,7 +19,25 @@ export default {
         const body = await response.json().catch(() => null);
         return { status: response.status, title: body?.page?.title ?? null, vary: response.headers.get("vary") };
       };
-      return { fr: await ask("fr-FR,fr;q=0.9"), es: await ask("es-419,es;q=0.9"), de: await ask("de-DE,de;q=0.9"), zh: await ask("zh-CN,zh;q=0.9"), tr: await ask("tr-TR,tr;q=0.9"), ru: await ask("ru-RU,ru;q=0.9"), en: await ask("en-US,en;q=0.9") };
+      const searchResponse = await fetch(`/api/rulebook/search?q=${encodeURIComponent("火球")}`, {
+        headers: { "accept-language": "zh-CN,zh;q=0.9" },
+        cache: "no-store",
+      });
+      const searchBody = await searchResponse.json().catch(() => null);
+      return {
+        fr: await ask("fr-FR,fr;q=0.9"),
+        es: await ask("es-419,es;q=0.9"),
+        de: await ask("de-DE,de;q=0.9"),
+        zh: await ask("zh-CN,zh;q=0.9"),
+        tr: await ask("tr-TR,tr;q=0.9"),
+        ru: await ask("ru-RU,ru;q=0.9"),
+        en: await ask("en-US,en;q=0.9"),
+        zhSearch: {
+          status: searchResponse.status,
+          vary: searchResponse.headers.get("vary"),
+          hits: (searchBody?.hits ?? []).map((hit) => ({ page: hit.page, title: hit.title })),
+        },
+      };
     });
     check(asked.fr.status === 200 && asked.fr.title === "Boule de feu", `the French ask reads the French book (${JSON.stringify(asked.fr)})`);
     check(asked.es.status === 200 && asked.es.title === "Bola de fuego", `the Spanish ask reads the Spanish book (${JSON.stringify(asked.es)})`);
@@ -28,5 +46,11 @@ export default {
     check(asked.tr.status === 200 && asked.tr.title === "Ateş Topu", `the Turkish ask reads the Turkish book (${JSON.stringify(asked.tr)})`);
     check(asked.ru.status === 200 && asked.ru.title === "Огненный шар", `the Russian ask reads the Russian book (${JSON.stringify(asked.ru)})`);
     check(asked.en.status === 200 && asked.en.title === "Fireball", `the English ask reads the English book (${JSON.stringify(asked.en)})`);
+    check(
+      asked.zhSearch.status === 200 &&
+        /accept-language/i.test(asked.zhSearch.vary ?? "") &&
+        asked.zhSearch.hits.some((hit) => hit.page === "fireball" && /火球/.test(hit.title ?? "")),
+      `the Chinese rulebook search finds Fireball (${JSON.stringify(asked.zhSearch)})`,
+    );
   },
 };

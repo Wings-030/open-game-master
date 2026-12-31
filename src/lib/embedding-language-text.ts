@@ -5,7 +5,8 @@
 // recommends for a table in another language.
 
 import type { EmbeddingLanguageCheck } from "./embedding-language-logic.ts";
-import { TABLE_LANGUAGE_NAMES, type TableLanguage } from "./schemas/game-settings-options.ts";
+import { tableLanguageLabel } from "./language/table-language-compat-logic.ts";
+import type { TableLanguage } from "./schemas/game-settings-options.ts";
 
 type Translator = (key: string, vars?: Record<string, string | number>) => string;
 const passthrough: Translator = (key, vars) =>
@@ -16,7 +17,7 @@ export type EmbeddingWarning = { title: string; body: string; languages: TableLa
 
 // "Italian", "Italian or French", "Italian, French or German".
 function anyOf(languages: readonly TableLanguage[], t: Translator): string {
-  const names = languages.map((language) => t(TABLE_LANGUAGE_NAMES[language].english));
+  const names = languages.map((language) => t(tableLanguageLabel(language).english));
   return [names.slice(0, -1).join(", "), names.slice(-1).join("")].filter(Boolean).join(` ${t("or")} `);
 }
 

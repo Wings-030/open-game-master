@@ -7,7 +7,7 @@ import { campaignThemeLook } from "@/lib/db/custom-themes";
 import { gameSettingsSchema } from "@/lib/schemas/game-settings";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
 import { onlineUserIds, publishPersisted } from "@/lib/events";
-import { storyLanguages, translateRecent } from "@/lib/dm/story-translation";
+import { onTableLanguageChanged, storyLanguages, translateRecent } from "@/lib/dm/story-translation";
 import { requestDmTurn, wakeForWaitingPlayers } from "@/lib/dm/loop";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { ttsBackend } from "@/lib/tts-backend";
@@ -102,6 +102,9 @@ export async function PATCH(
     gameSettings,
     ...(sent.has("appearanceTheme") ? { customTheme: campaignThemeLook({ id: campaignId, gameSettings }) } : {}),
   });
+  if (gameSettings.tableLanguage !== context.campaign.gameSettings.tableLanguage) {
+    onTableLanguageChanged(campaignId, gameSettings.tableLanguage);
+  }
   // The Level Up add-on switched over: what it adds to a creature shows on
   // every sheet and in the fight, or leaves them, for everyone at once
   // (src/lib/db/level-up-switch.ts).

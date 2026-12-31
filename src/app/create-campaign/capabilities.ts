@@ -1,5 +1,7 @@
 import type { CampaignDraft } from "@/app/create-campaign/draft";
+import { hostAcceptsTableLanguage, sanitizeTableLanguageForHost } from "@/lib/language/table-language-compat-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+import { narratorVoiceFor } from "@/lib/tts-voices";
 
 // The slice of /api/capabilities this dialog gates on. null means the
 // endpoint never answered, and the dialog assumes everything is available:
@@ -7,9 +9,11 @@ import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 export type ServerCapabilities = {
   story: { configured: boolean; reachable: boolean; backendProbe?: boolean };
   images: { configured: boolean };
-  tts: { configured: boolean; provider?: string };
+  tts: { configured: boolean; provider?: "kokoro" | "openai" | "off" };
   // The server's language; absent on an older host.
   language?: TableLanguage;
+  // Server feature flags; absent on older hosts.
+  features?: { chineseTableLanguage?: boolean; turkishTableLanguage?: boolean };
 };
 
 // Whether the first step offers Admin's Test backend. Only while the server
@@ -33,7 +37,9 @@ export function offersCampaignBackendProbe(isAdmin: boolean, data: ServerCapabil
 // make every early campaign map-less and keep it so after pictures arrive
 // (src/lib/image-backend-rescue.ts). What the person wanted is returned
 // beside it, so saving defaults during an outage saves their choice, not the
-// outage.
+// outage. An unsupported tableLanguage (e.g. "chinese" on an older host) is
+// stripped rather than remembered in `wanted`, so saving defaults never posts
+// an unknown enum value to that host either.
 export function withCapabilities(draft: CampaignDraft, data: ServerCapabilities) {
   const wanted: Partial<Pick<CampaignDraft, "dmMode" | "ttsEnabled">> = {};
   let next = draft;
@@ -44,6 +50,11 @@ export function withCapabilities(draft: CampaignDraft, data: ServerCapabilities)
   if (!data.tts?.configured && draft.ttsEnabled) {
     wanted.ttsEnabled = true;
     next = { ...next, ttsEnabled: false };
+  }
+  if (!hostAcceptsTableLanguage(data, next.tableLanguage)) {
+    const fallback = data.language && hostAcceptsTableLanguage(data, data.language) ? data.language : "english";
+    const tableLanguage = sanitizeTableLanguageForHost(next.tableLanguage, data, fallback);
+    next = { ...next, tableLanguage, ttsVoice: narratorVoiceFor(tableLanguage, next.ttsVoice, data.tts?.provider === "openai") };
   }
   return { draft: next, wanted };
 }

@@ -4,7 +4,8 @@ import { TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CampaignLanguage } from "@/lib/db/campaigns";
 import { useT } from "@/lib/locale";
-import { TABLE_LANGUAGE_NAMES, type TableLanguage } from "@/lib/schemas/game-settings-options";
+import { tableLanguageLabel } from "@/lib/language/table-language-compat-logic";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { useEmbeddingWarning } from "@/lib/use-embedding-warning";
 
 // The warning under Table language (the campaign creator, the table settings)
@@ -34,7 +35,7 @@ export function EmbeddingLanguageLine({
       <span className="min-w-0 break-words">
         {warning.body}
         {concerned.length
-          ? ` ${t("Campaigns concerned: {list}.", { list: concerned.map((campaign) => `${campaign.title} (${t(TABLE_LANGUAGE_NAMES[campaign.language].english)})`).join(", ") })}`
+          ? ` ${t("Campaigns concerned: {list}.", { list: concerned.map((campaign) => `${campaign.title} (${t(tableLanguageLabel(campaign.language).english)})`).join(", ") })}`
           : null}
       </span>
     </p>

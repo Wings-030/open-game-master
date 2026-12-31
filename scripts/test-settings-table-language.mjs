@@ -22,13 +22,16 @@ register("./lib/register-routes.mjs", import.meta.url);
 
 const { createUser } = await import("../src/lib/db/users.ts");
 const { mintSession } = await import("../src/lib/auth.ts");
-const { createCampaign, getCampaignById, updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+const { createCampaign, getCampaignById, joinByInviteCode, setDmMode, updateGameSettings } = await import("../src/lib/db/campaigns.ts");
 const { closeDatabaseForRestore, getDatabase } = await import("../src/lib/db/core.ts");
 const { getUserSettings, setCampaignDefaults } = await import("../src/lib/db/users.ts");
-const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
+const { getGlobalConfig, saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
+const { readStoredDefaults } = await import("../src/lib/campaign-defaults.ts");
 
 const route = (name) => import(new URL(`../src/app/api/${name}/route.ts`, import.meta.url).href);
+const adminSettingsRoute = await route("admin/settings");
 const campaignsRoute = await route("campaigns");
+const defaultsRoute = await route("profile/campaign-defaults");
 const settingsRoute = await route("campaigns/[campaignId]/settings");
 
 let passed = 0;
@@ -156,6 +159,66 @@ await test("an upgraded server moves each table in a Kokoro language off the Eng
   updateGameSettings(italian, { ttsVoice: "af_heart" });
   closeDatabaseForRestore();
   assert.equal(voice(italian), "af_heart");
+});
+
+await test("server language is admin-only, table language is lead/GM-only, and personal defaults accept chinese", async () => {
+  const player = createUser("ordinary-player", "x", { isAdmin: false });
+  const humanGm = createUser("human-gm", "x", { isAdmin: false });
+
+  // Server language: unauthenticated -> 401, non-admin -> 403, admin -> 200.
+  globalThis.__odmTestToken = undefined;
+  assert.equal((await call(adminSettingsRoute, "PATCH", { serverLanguage: "chinese" })).status, 401);
+  as(player);
+  const nonAdmin = await call(adminSettingsRoute, "PATCH", { serverLanguage: "chinese" });
+  assert.equal(nonAdmin.status, 403);
+  assert.equal(getGlobalConfig().serverLanguage, "english");
+  as(lead);
+  const adminOk = await call(adminSettingsRoute, "PATCH", { serverLanguage: "chinese" });
+  assert.equal(adminOk.status, 200, JSON.stringify(adminOk.json));
+  assert.equal(getGlobalConfig().serverLanguage, "chinese");
+  assert.equal((await call(adminSettingsRoute, "PATCH", { serverLanguage: "english" })).status, 200);
+
+  // Table language in an AI campaign: ordinary player cannot change it; lead can.
+  const aiTableId = await newCampaign({ tableLanguage: "english" });
+  const aiTable = getCampaignById(aiTableId);
+  joinByInviteCode(player.id, aiTable.inviteCode);
+
+  globalThis.__odmTestToken = undefined;
+  assert.equal((await call(settingsRoute, "PATCH", { tableLanguage: "chinese" }, { campaignId: aiTableId })).status, 401);
+  as(player);
+  const playerDenied = await call(settingsRoute, "PATCH", { tableLanguage: "chinese" }, { campaignId: aiTableId });
+  assert.equal(playerDenied.status, 403);
+  assert.equal(getCampaignById(aiTableId).gameSettings.tableLanguage, "english");
+
+  as(lead);
+  const leadAllowed = await call(settingsRoute, "PATCH", { tableLanguage: "chinese" }, { campaignId: aiTableId });
+  assert.equal(leadAllowed.status, 200, JSON.stringify(leadAllowed.json));
+  assert.equal(getCampaignById(aiTableId).gameSettings.tableLanguage, "chinese");
+
+  // Table language in a human-GM campaign: human GM can change it; ordinary player and party lead cannot.
+  const humanTableId = await newCampaign({ tableLanguage: "english", dmMode: "ai" });
+  const humanTable = getCampaignById(humanTableId);
+  joinByInviteCode(player.id, humanTable.inviteCode);
+  joinByInviteCode(humanGm.id, humanTable.inviteCode);
+  setDmMode(humanTableId, "human", humanGm.id);
+
+  as(player);
+  assert.equal((await call(settingsRoute, "PATCH", { tableLanguage: "chinese" }, { campaignId: humanTableId })).status, 403);
+  as(lead);
+  assert.equal((await call(settingsRoute, "PATCH", { tableLanguage: "chinese" }, { campaignId: humanTableId })).status, 403);
+  assert.equal(getCampaignById(humanTableId).gameSettings.tableLanguage, "english");
+  as(humanGm);
+  assert.equal((await call(settingsRoute, "PATCH", { tableLanguage: "chinese" }, { campaignId: humanTableId })).status, 200);
+  assert.equal(getCampaignById(humanTableId).gameSettings.tableLanguage, "chinese");
+
+  // Personal defaults accept chinese and reject unknown values cleanly.
+  as(player);
+  const saved = await call(defaultsRoute, "PUT", { version: 1, settings: { tableLanguage: "chinese", maxPlayers: 4 } });
+  assert.equal(saved.status, 200, JSON.stringify(saved.json));
+  assert.equal((await call(defaultsRoute, "GET")).json.defaults.settings.tableLanguage, "chinese");
+  const bad = await call(defaultsRoute, "PUT", { version: 1, settings: { tableLanguage: "not_a_language" } });
+  assert.equal(bad.status, 400);
+  assert.deepEqual(readStoredDefaults({ version: 1, savedAt: "", settings: { tableLanguage: "not_a_language", maxPlayers: 4 } }).settings, { maxPlayers: 4 });
 });
 
 process.chdir(os.tmpdir());

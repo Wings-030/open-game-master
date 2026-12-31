@@ -176,6 +176,98 @@ await test("a Chinese table stores the player and GM in Chinese without a transl
   }
 });
 
+await test("switching an existing campaign english -> chinese -> english switches new GM turns without mutating history", async () => {
+  const world = await openWorld({ gameSettings: { tableLanguage: "english", storyTranslation: true, ttsEnabled: false } });
+  const hero = world.addHero({
+    name: "Severin",
+    class: "wizard",
+    level: 5,
+    gold: 42,
+    equipment: [{ name: "Quarterstaff", qty: 1, equipped: true }, { name: "Component Pouch", qty: 1 }],
+    spellcasting: { ability: "int", saveDc: 15, attackBonus: 7, slots: { 3: { max: 2, used: 0 } } },
+  });
+  const model = await fakeModel();
+  const params = () => ({ params: Promise.resolve({ campaignId: world.campaignId }) });
+  const actions = await world.route("campaigns/[campaignId]/actions");
+  const settings = await world.route("campaigns/[campaignId]/settings");
+  const snapshot = await world.route("campaigns/[campaignId]");
+  const { ensureOpenChapter, closeChapterRow, listChaptersForSnapshot } = await import("../src/lib/db/chapters.ts");
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const zhHeaders = { cookie: "odm_locale=zh", "accept-language": "zh-CN", "Content-Type": "application/json" };
+  const enHeaders = { "accept-language": "en-US", "Content-Type": "application/json" };
+  try {
+    await model.pointAt(world);
+    model.translator((text) => `${"译".repeat(20)} ${text}`);
+    world.signIn(world.owner);
+
+    // Turn 1: English table (no TABLE LANGUAGE directive).
+    model.script([reply({ text: "Cold mist clings to the ferry dock." })]);
+    const turn1 = await actions.POST(new Request("http://test/", {
+      method: "POST", headers: enHeaders, body: JSON.stringify({ characterId: hero.id, kind: "do", content: "I inspect the ferry dock." }),
+    }), params());
+    assert.equal(turn1.status, 202);
+    await settleQueue(world.campaignId);
+    assert.ok(model.requests.length > 0);
+    assert.equal(model.requests[0].messages[0].content.includes("TABLE LANGUAGE"), false, "english turn carries no directive");
+
+    const ch1 = ensureOpenChapter(world.campaignId);
+    closeChapterRow(ch1.id, { title: "Ferry Crossing", summary: "Severin inspected the dock.", highlights: ["Inspected dock"], seqEnd: listRecentMessages(world.campaignId, 50).at(-1).seq });
+    const historyBeforeSwitch = listRecentMessages(world.campaignId, 50).map((m) => ({ id: m.id, content: m.content }));
+    const chaptersBefore = listChaptersForSnapshot(world.campaignId);
+    const sheetBefore = world.sheet(hero.id);
+
+    // Switch english -> chinese.
+    const toZh = await settings.PATCH(new Request("http://test/", {
+      method: "PATCH", headers: enHeaders, body: JSON.stringify({ tableLanguage: "chinese" }),
+    }), params());
+    assert.equal(toZh.status, 200);
+    assert.equal((await toZh.json()).gameSettings.tableLanguage, "chinese");
+
+    // Refresh as Chinese reader: 0 story_translation calls, new turn uses Chinese directive.
+    const transBeforeZh = model.translationRequests.length;
+    const snapZh = await (await snapshot.GET(new Request("http://test/", { headers: { cookie: "odm_locale=zh" } }), params())).json();
+    assert.equal(snapZh.campaign.gameSettings.tableLanguage, "chinese");
+    model.script([reply({ text: "渡口的木板在灰雾里嘎吱作响。" })]);
+    const turn2 = await actions.POST(new Request("http://test/", {
+      method: "POST", headers: zhHeaders, body: JSON.stringify({ characterId: hero.id, kind: "do", content: "我走向石墙后的骑士。" }),
+    }), params());
+    assert.equal(turn2.status, 202);
+    await settleQueue(world.campaignId);
+    assert.ok(model.requests.length > 0);
+    assert.ok(model.requests.some(({ messages }) => messages.some(({ content }) => content?.includes(languageDirective("chinese")))));
+    assert.equal(model.translationRequests.length, transBeforeZh, "no story_translation call for zh reader on chinese table");
+
+    // Switch back chinese -> english.
+    const toEn = await settings.PATCH(new Request("http://test/", {
+      method: "PATCH", headers: enHeaders, body: JSON.stringify({ tableLanguage: "english" }),
+    }), params());
+    assert.equal(toEn.status, 200);
+    assert.equal((await toEn.json()).gameSettings.tableLanguage, "english");
+
+    model.script([reply({ text: "The chains rattle in the fog." })]);
+    const turn3 = await actions.POST(new Request("http://test/", {
+      method: "POST", headers: enHeaders, body: JSON.stringify({ characterId: hero.id, kind: "do", content: "I step back to the wall." }),
+    }), params());
+    assert.equal(turn3.status, 202);
+    await settleQueue(world.campaignId);
+    assert.ok(model.requests.length > 0);
+    assert.equal(model.requests[0].messages[0].content.includes("TABLE LANGUAGE"), false, "english turn after switch back carries no directive");
+
+    // Historical messages, chapter summary, hero id, equipment, gold, and spell slots are intact.
+    const finalMessages = listRecentMessages(world.campaignId, 50);
+    for (const saved of historyBeforeSwitch) {
+      assert.equal(finalMessages.find((m) => m.id === saved.id)?.content, saved.content);
+    }
+    assert.ok(finalMessages.some((m) => m.content === "我走向石墙后的骑士。"));
+    assert.ok(finalMessages.some((m) => m.content === "渡口的木板在灰雾里嘎吱作响。"));
+    assert.deepEqual(listChaptersForSnapshot(world.campaignId), chaptersBefore);
+    assert.deepEqual(world.sheet(hero.id), sheetBefore);
+  } finally {
+    model.close();
+    world.close();
+  }
+});
+
 await test("A Turkish player message reaches the narrator and both seats read it as written", async () => {
   const world = await openWorld({ gameSettings: { tableLanguage: "turkish", ttsEnabled: false } });
   const hero = world.addHero({ name: "Işıl" });
