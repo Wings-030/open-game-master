@@ -24,7 +24,45 @@ const WORD = new RegExp(`${SIGN}[${WORD_CHAR}]+(?:['’_-][${WORD_CHAR}]+)*`, "g
 // number's sign.
 const KEY_PART = new RegExp(`${SIGN}[${WORD_CHAR}]+`, "gu");
 const SPLIT = new RegExp(`(${WORD.source})`, "u");
-const WORD_CHARACTER = new RegExp(`[${WORD_CHAR}]`, "u");
+const HAN = /\p{Script=Han}/u;
+const HAN_RUN = /((?:\p{Script=Han}\p{M}*)+)/u;
+let hanSegmenter: Intl.Segmenter | null | undefined;
+
+export function hasHan(text: string): boolean {
+  return HAN.test(text);
+}
+
+// Only the Han runs need a dictionary. Sending the rest of the sentence to
+// ICU would also change contractions, hyphenated names and dice expressions.
+function segmented(text: string, search = false): string[] {
+  const parts = text.split(HAN_RUN);
+  const result: string[] = [];
+  for (const [index, part] of parts.entries()) {
+    if (!part) continue;
+    if (index % 2 === 0) {
+      for (const match of part.matchAll(WORD)) result.push(match[0]);
+      continue;
+    }
+    if (hanSegmenter === undefined) {
+      hanSegmenter = typeof Intl.Segmenter === "function" && Intl.Segmenter.supportedLocalesOf("zh-CN").length
+        ? new Intl.Segmenter("zh-CN", { granularity: "word" })
+        : null;
+    }
+    if (hanSegmenter) {
+      for (const { segment } of hanSegmenter.segment(part)) result.push(segment);
+    } else {
+      // Overlapping pairs are for search alone. A view needs each original
+      // character exactly once, including any variation selector it wears.
+      let previous = "";
+      for (const [letter] of part.matchAll(/\p{Script=Han}\p{M}*/gu)) {
+        if (!search) result.push(letter);
+        else if (previous) result.push(previous + letter);
+        previous = letter;
+      }
+    }
+  }
+  return result;
+}
 
 // One Unicode form, compatibility forms included (the ligature "ﬁ" is "fi", a
 // fullwidth "Ａ" is "A"), every apostrophe straight (the typographic ones, the
@@ -39,7 +77,8 @@ function straight(text: string): string {
 // The words of a text, in one Unicode form, every apostrophe straight, case as
 // written.
 export function words(text: string): string[] {
-  return straight(text).match(WORD) ?? [];
+  const normalized = straight(text);
+  return hasHan(normalized) ? segmented(normalized) : normalized.match(WORD) ?? [];
 }
 
 // Turkish has two different I pairs. Apply the locale only to prose being
@@ -51,7 +90,16 @@ export function tableLowerCase(text: string, language: string): string {
 // The text as written, cut at its words: the gaps at even indexes, the words
 // at odd ones, so a view can mark words without moving a character.
 export function splitWords(text: string): string[] {
-  return text.split(SPLIT);
+  if (!hasHan(text)) return text.split(SPLIT);
+  const parts: string[] = [];
+  let end = 0;
+  for (const word of segmented(text)) {
+    const at = text.indexOf(word, end);
+    parts.push(text.slice(end, at), word);
+    end = at + word.length;
+  }
+  parts.push(text.slice(end));
+  return parts;
 }
 
 // What two texts are compared by, as names, searches or map keys: their runs
@@ -196,6 +244,14 @@ export function searchNamed<T>(rows: readonly T[], query: string, spellingsOf: (
   );
 }
 
+// A known spelling can touch Han on either side, even when the dictionary
+// splits the spelling itself. Keep Latin-to-Latin edges strict (Ann / Anna).
+const HAN_EDGE = String.raw`(?<=\p{Script=Han})(?!\p{M})|(?=\p{Script=Han})`;
+const START = `(?:(?<![${WORD_CHAR}])|${HAN_EDGE})`;
+const END = `(?:(?![${WORD_CHAR}])|${HAN_EDGE})`;
+const startEdge = new RegExp(START, "uy");
+const endEdge = new RegExp(END, "uy");
+
 // Where `phrase` stands in `text` as whole words, offsets into textKey(text):
 // "Marla" is in "Marla's sword" and "Oracolo" in "dell'Oracolo", but "José"
 // is not in "Joséphine".
@@ -207,9 +263,9 @@ export function phraseOffsets(text: string, phrase: string): number[] {
   }
   const found: number[] = [];
   for (let at = key.indexOf(wanted); at >= 0; at = key.indexOf(wanted, at + 1)) {
-    const before = at === 0 ? "" : key[at - 1];
-    const after = key[at + wanted.length] ?? "";
-    if (!WORD_CHARACTER.test(before) && !WORD_CHARACTER.test(after)) {
+    startEdge.lastIndex = at;
+    endEdge.lastIndex = at + wanted.length;
+    if (startEdge.test(key) && endEdge.test(key)) {
       found.push(at);
     }
   }
@@ -232,7 +288,7 @@ export function containsPhrase(text: string, phrase: string): boolean {
 // stored one: no speaker for the line, and a hidden creature's name left on
 // the table (audit 2026-12-06, C8).
 export function namesPattern(names: Iterable<string>, flags: string): RegExp {
-  const spellings = [...new Set([...names].flatMap((name) => [name.normalize("NFC"), name.normalize("NFD")]))]
+  const spellings = [...new Set([...names].filter((name) => name.trim()).flatMap((name) => [name.normalize("NFC"), name.normalize("NFD")]))]
     .sort((a, b) => b.length - a.length)
     .map((name) =>
       name
@@ -240,7 +296,7 @@ export function namesPattern(names: Iterable<string>, flags: string): RegExp {
         .replace(/['’‘ʼ´]/g, "['’‘ʼ´]")
         .replace(/[-‐‑–]/g, "[-‐‑–]"),
     );
-  return new RegExp(`(?<![${WORD_CHAR}])(?:${spellings.join("|")})(?![${WORD_CHAR}])`, flags);
+  return new RegExp(spellings.length ? `${START}(?:${spellings.join("|")})${END}` : "(?!)", flags);
 }
 
 // The words a text writes in lower case somewhere: common words ("old",
@@ -258,14 +314,35 @@ export function commonWords(texts: readonly string[]): Set<string> {
   return common;
 }
 
-// The words a search looks for in a text: its keyed words of three letters
-// or more, less the stop words given (src/lib/language/language.ts
+// Two Han characters can be a full search term (钥匙). Other scripts keep
+// their three-letter minimum, less the stop words given (src/lib/language/language.ts
 // stopWordsFor, passed in so a browser module never loads the stemmers). In
 // order, repeats kept.
-export function searchWords(text: string, stopWords: ReadonlySet<string>): string[] {
-  return textKey(text)
-    .split(" ")
-    .filter((word) => word.length >= 3 && !stopWords.has(word));
+export function searchWords(text: string, stopWords: ReadonlySet<string>, knownNames?: Iterable<string>): string[] {
+  // A dictionary can split an invented name into single characters. Keep
+  // the complete spelling when the caller already has visible candidates.
+  if (knownNames && hasHan(text)) {
+    const found: string[] = [];
+    let end = 0;
+    for (const hit of text.matchAll(namesPattern(knownNames, "giu"))) {
+      for (const word of searchTerms(text.slice(end, hit.index), stopWords)) found.push(word);
+      const name = textKey(hit[0]);
+      if (name) found.push(name);
+      end = hit.index + hit[0].length;
+    }
+    for (const word of searchTerms(text.slice(end), stopWords)) found.push(word);
+    return found;
+  }
+  return searchTerms(text, stopWords);
+}
+
+function searchTerms(text: string, stopWords: ReadonlySet<string>): string[] {
+  const key = textKey(text);
+  const mixed = hasHan(key);
+  const tokens = mixed ? segmented(key, true) : key.split(" ");
+  return tokens.filter((word) =>
+    (mixed && hasHan(word) ? /\p{Script=Han}\p{M}*\p{Script=Han}/u.test(word) : word.length >= 3) && !stopWords.has(word),
+  );
 }
 
 // A name made into an id or a file name: its key's words joined by "_", a
@@ -381,7 +458,7 @@ export function unquoted(text: string): string {
 // line adds its own (issue 644).
 export function asSentence(text: string): string {
   const clause = text.trim();
-  return /[.!?…]["”’)]?$/u.test(clause) ? clause : `${clause}.`;
+  return /[.!?…。！？]["”’)」』）]?$/u.test(clause) ? clause : `${clause}.`;
 }
 
 // Lexical hints for spoken questions. Unsupported languages fall back to the

@@ -6,7 +6,7 @@
 
 import * as snowball from "multilingual-stemmer";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
-import { tableLowerCase, words } from "./text-logic.ts";
+import { hasHan, tableLowerCase, words } from "./text-logic.ts";
 import { STOP_LIST as danish } from "./stop-words/danish.ts";
 import { STOP_LIST as dutch } from "./stop-words/dutch.ts";
 import { STOP_LIST as english } from "./stop-words/english.ts";
@@ -103,6 +103,8 @@ const STEM_MEMO_LIMIT = 50_000;
 const stemMemos = new Map<TableLanguage, Map<string, string>>();
 
 function memoStem(word: string, language: TableLanguage): string {
+  // A name written in Han does not inflect in the surrounding language.
+  if (hasHan(word)) return word;
   let memo = stemMemos.get(language);
   if (!memo) {
     memo = new Map();
